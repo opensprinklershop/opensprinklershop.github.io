@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://opensprinklershop.github.io/irrigation-extensions/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Water balance, leak detection, crop steering - OpenSprinkler Shop Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Water balance, leak detection, crop steering";
+        var mkdocs_page_input_path = "irrigation-extensions.md";
+        var mkdocs_page_url = "/irrigation-extensions/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> OpenSprinkler Shop Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Base Manual v2.2.1(4)</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../2.2.1/221_4_manual/">User Manual</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../2.2.1/221_4_api/">API Reference</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">OpenSprinklerPro Extensions</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../opensprinklerpro/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../zigbee/">Zigbee Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../analog-sensor-config/">Analog Sensor Config</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Water balance, leak detection, crop steering</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#using-the-app">Using the app</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#1-water-volume-and-flow-per-station-jl-fs">1. Water volume and flow per station (/jl, /fs)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-leak-detection-lk">2. Leak detection (/lk)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-water-balance-per-zone-wb">3. Water balance per zone (/wb)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-crop-steering-cg">4. Crop steering (/cg)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-matter-jm-matter-firmware-variant-only">5. Matter (/jm, Matter firmware variant only)</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">MCP and AI</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mcp-server/">MCP Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ai-programming/">AI Program Creation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../sensor-automation/">Sensor Automation</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../rainmaker-provisioning/">RainMaker Provisioning</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fyta-sensors/">FYTA Sensors</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Archived</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../archive/">Previous Manuals and API docs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../faq/">FAQ</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">OpenSprinkler Shop Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">OpenSprinklerPro Extensions</li>
+      <li class="breadcrumb-item active">Water balance, leak detection, crop steering</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware/edit/master/docs/irrigation-extensions.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="water-balance-leak-detection-flow-statistics-and-crop-steering">Water balance, leak detection, flow statistics and crop steering</h1>
+<p>Firmware 2.4.0(231) and later, <strong>ESP32 (OpenSprinkler Pro) and OSPi/Linux</strong>. Not available on the ESP8266 (OS 3.x), except for the water volume in the station log.</p>
+<p>All functions are <strong>off until they are configured</strong>. An update keeps programs, options and logs; without configuration the controller behaves exactly as before. The configuration is stored in <code>irrig.json</code>, the water balance state in <code>irrigst.dat</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Versions</p>
+<p><strong>Firmware:</strong> 2.4.0(231) and later. This version is not released yet (as of December 2026); the released version is 2.4.0(230). <strong>App:</strong> the pages shown below come with the app version following 2.4.236. The menu entries only appear when the controller supports the functions. Tested on an ESP32-C5 (OpenSprinkler Pro); OSPi was only compiled.</p>
+</div>
+<h2 id="using-the-app">Using the app</h2>
+<p>Side menu → <strong>Advanced</strong>: <em>Water balance</em>, <em>Leak detection</em>, <em>Crop steering</em> and <em>Water use per station</em>. The screenshots show the German user interface.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>View</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Side menu with the new entries</td>
+<td><img alt="Side menu" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-menu.png" /></td>
+</tr>
+<tr>
+<td><strong>Water balance</strong>: weather data of the day, depletion per zone with threshold and TAW, run time to refill, settings</td>
+<td><img alt="Water balance" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-water-balance.png" /></td>
+</tr>
+<tr>
+<td>Editing a water balance zone</td>
+<td><img alt="Zone editor" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-water-balance-zone.png" /></td>
+</tr>
+<tr>
+<td><strong>Leak detection</strong>: current state, thresholds, delays, actions</td>
+<td><img alt="Leak detection" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-leak.png" /></td>
+</tr>
+<tr>
+<td>Alarm with <strong>acknowledge</strong> (example view)</td>
+<td><img alt="Leak alarm" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-leak-alarm.png" /></td>
+</tr>
+<tr>
+<td><strong>Crop steering</strong>: zones with the window P1/P2/end, phase and shots of the day</td>
+<td><img alt="Crop steering" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-crop-steering.png" /></td>
+</tr>
+<tr>
+<td>Editing a crop steering zone</td>
+<td><img alt="Crop steering zone" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-crop-steering-zone.png" /></td>
+</tr>
+<tr>
+<td><strong>Water use per station</strong>: runs, run time, volume and mean flow (example values)</td>
+<td><img alt="Water use" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-water-use.png" /></td>
+</tr>
+<tr>
+<td>Log: column <em>water volume</em> with the metered volume per run</td>
+<td><img alt="Log" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-log-volume.png" /></td>
+</tr>
+<tr>
+<td>Matter variant: device types in the Matter dialog (example view)</td>
+<td><img alt="Matter options" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-matter-options.png" /></td>
+</tr>
+</tbody>
+</table>
+<p>Everything can also be set up without the app with the API calls below (<code>pw</code> = MD5 hash of the device password, <code>json</code> = URL-encoded JSON object). Every call answers with the configuration and the current state of its section.</p>
+<h2 id="1-water-volume-and-flow-per-station-jl-fs">1. Water volume and flow per station (<code>/jl</code>, <code>/fs</code>)</h2>
+<p>Needs a flow sensor on SN1 (option "Sensor 1 type" = flow).</p>
+<p>Station records in the log (<code>/jl</code>) get a sixth field with the metered volume of the run:</p>
+<pre><code>[program, station, duration, end time, flow rate, volume]
+[3,5,600,1765000000, 4.25,42.00]
+</code></pre>
+<ul>
+<li><code>flow rate</code>: pulses per minute, as before (multiply by the volume per pulse).</li>
+<li><code>volume</code>: pulses of the whole run multiplied by the volume per pulse, in the flow unit configured on the controller (litres or gallons). The pipe-fill phase is included. Records written by older firmware have five fields.</li>
+<li>When several stations run at the same time the meter cannot tell them apart; the volume is booked on the station that was switched on last, the others get <code>0.00</code>.</li>
+<li>MQTT: the <code>station/&lt;n&gt;</code> message for "off" additionally carries <code>"volume"</code>.</li>
+</ul>
+<p>Totals per station and period:</p>
+<p><code>GET /fs?pw=...&amp;hist=30</code> (the past 30 days) or <code>GET /fs?pw=...&amp;start=&lt;epoch&gt;&amp;end=&lt;epoch&gt;</code> (whole days), optional <code>&amp;sid=&lt;station&gt;</code>.</p>
+<pre><code class="language-json">{&quot;start&quot;:1762387200,&quot;end&quot;:1765065599,&quot;fpr&quot;:100,
+ &quot;stations&quot;:[{&quot;sid&quot;:0,&quot;n&quot;:12,&quot;dur&quot;:7200,&quot;vol&quot;:504.00,&quot;avg&quot;:4.20,&quot;est&quot;:0}],
+ &quot;total&quot;:{&quot;n&quot;:12,&quot;dur&quot;:7200,&quot;vol&quot;:504.00}}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code></td>
+<td>number of runs</td>
+</tr>
+<tr>
+<td><code>dur</code></td>
+<td>run time in seconds</td>
+</tr>
+<tr>
+<td><code>vol</code></td>
+<td>water volume in the flow unit</td>
+</tr>
+<tr>
+<td><code>avg</code></td>
+<td>mean flow, volume per minute</td>
+</tr>
+<tr>
+<td><code>est</code></td>
+<td>runs without a volume field (older firmware); their volume is estimated from flow rate × run time</td>
+</tr>
+<tr>
+<td><code>fpr</code></td>
+<td>flow pulse rate × 100, as in <code>/jo</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-leak-detection-lk">2. Leak detection (<code>/lk</code>)</h2>
+<p>Needs a flow sensor on SN1. The firmware already had three checks, which stay as they are: flow alert per station (<code>/cs</code> set point), "no flow" 10 s after a valve opened, and "pipe burst" when a single pulse arrives 10 s after the last valve closed. New are thresholds, delays and actions:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>en</code></td>
+<td>0</td>
+<td>1 = leak detection on</td>
+</tr>
+<tr>
+<td><code>ithr</code></td>
+<td>0</td>
+<td>idle threshold: tolerated flow (volume per minute) while all valves are closed; 0 = off. When set, it replaces the old one-pulse "pipe burst" check.</td>
+</tr>
+<tr>
+<td><code>idly</code></td>
+<td>120</td>
+<td>seconds to wait after the last valve closed (pipes drain, pressure settles)</td>
+</tr>
+<tr>
+<td><code>iwin</code></td>
+<td>300</td>
+<td>measuring window in seconds; the mean flow over the window is compared with <code>ithr</code></td>
+</tr>
+<tr>
+<td><code>hi</code></td>
+<td>0</td>
+<td>allowed excess over the learned station flow in percent; 0 = off</td>
+</tr>
+<tr>
+<td><code>lo</code></td>
+<td>0</td>
+<td>allowed shortfall below the learned station flow in percent; 0 = off</td>
+</tr>
+<tr>
+<td><code>ddly</code></td>
+<td>180</td>
+<td>seconds to ignore the flow after a valve opened or closed (the value right after opening is useless)</td>
+</tr>
+<tr>
+<td><code>hold</code></td>
+<td>30</td>
+<td>the deviation must persist this many seconds</td>
+</tr>
+<tr>
+<td><code>act</code></td>
+<td>0</td>
+<td>action bits: 1 = close the running zone(s) on a deviation, 2 = stop all stations (master valves close with them), 4 = lockout: no program starts until the alarm is cleared</td>
+</tr>
+</tbody>
+</table>
+<p>Example: <code>GET /lk?pw=...&amp;json={"en":1,"ithr":0.5,"hi":30,"lo":60,"act":5}</code></p>
+<p>The learned station flow is the value the controller already keeps per station (<code>favg</code> in <code>/jn</code>, mean of the last runs). A station without a learned value is not checked; with several open stations the learned values are added up. A run that ended with an alarm is not learned.</p>
+<p>Notifications use the existing channels and the existing event switches (MQTT, e-mail, IFTTT, app notifications):</p>
+<ul>
+<li>idle leak: event "pipe burst" (<code>NOTIFY_PIPE_BURST</code>), MQTT topic <code>alert/pipe_burst</code> with <code>{"flow_pulses":n,"flow_rate":x.xx}</code></li>
+<li>deviation: event "flow alert" (<code>NOTIFY_FLOW_ALERT</code>), MQTT topic <code>station/&lt;n&gt;/alert/flow</code> with <code>{"flow_rate":x.xx,"learned":y.yy,"deviation":"high"|"low"}</code></li>
+</ul>
+<p>State (<code>st</code>): <code>alarm</code> (0 none, 1 idle, 2 too high, 3 too low), <code>lock</code>, <code>sid</code>, <code>t</code>, <code>rate</code>, <code>idle</code> (flow of the last idle window), <code>exp</code>/<code>cur</code> (expected and measured flow now), <code>flow</code> (1 = flow sensor configured). <code>GET /lk?pw=...&amp;clr=1</code> clears alarm and lockout. The lockout is kept in RAM; a restart clears it.</p>
+<h2 id="3-water-balance-per-zone-wb">3. Water balance per zone (<code>/wb</code>)</h2>
+<p>Daily soil water balance after FAO-56: the root zone depletion <code>Dr</code> (mm) of every configured zone grows by <code>ET0 × Kc</code> and shrinks by effective rain and irrigation. When a program with <strong>weather adjustment enabled</strong> starts, a managed zone runs just long enough to refill the depletion, or is skipped while the depletion is below the allowed value. For these zones the balance replaces the percentage scaling (weather and sensor adjustment), so rain and ET are not counted twice; a watering restriction still applies. Programs without weather adjustment, manual runs and run-once programs are not changed.</p>
+<p>Global keys:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>en</code></td>
+<td>0</td>
+<td>1 = water balance on</td>
+</tr>
+<tr>
+<td><code>et0</code></td>
+<td>0</td>
+<td>sensor number that delivers ET0 in mm/day (e.g. sensor type 109 "weather service ETO")</td>
+</tr>
+<tr>
+<td><code>rain</code></td>
+<td>0</td>
+<td>sensor number that delivers the rain of the day (e.g. type 106, mm); the highest value of the day counts</td>
+</tr>
+<tr>
+<td><code>temp</code></td>
+<td>0</td>
+<td>air temperature sensor for the fallback: without ET0 sensor the day's minimum and maximum give ET0 after Hargreaves-Samani (needs the device location)</td>
+</tr>
+<tr>
+<td><code>et0d</code></td>
+<td>0</td>
+<td>ET0 in mm/day to use when no source delivers; 0 = no ET that day</td>
+</tr>
+<tr>
+<td><code>reff</code></td>
+<td>80</td>
+<td>effective share of the rain in percent</td>
+</tr>
+<tr>
+<td><code>zones</code></td>
+<td>[]</td>
+<td>list of managed zones</td>
+</tr>
+</tbody>
+</table>
+<p>Per zone:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sid</code></td>
+<td>–</td>
+<td>station index (0-based)</td>
+</tr>
+<tr>
+<td><code>kc</code></td>
+<td>1.0</td>
+<td>crop coefficient (lawn about 0.8)</td>
+</tr>
+<tr>
+<td><code>pr</code></td>
+<td>0</td>
+<td>precipitation rate of the zone in mm/h. Without it the zone is not changed.</td>
+</tr>
+<tr>
+<td><code>area</code></td>
+<td>0</td>
+<td>irrigated area in m². With area and flow sensor the irrigation depth is metered volume (litres) / area instead of run time × <code>pr</code>.</td>
+</tr>
+<tr>
+<td><code>fc</code>, <code>wp</code></td>
+<td>30, 12</td>
+<td>field capacity and wilting point in % VWC</td>
+</tr>
+<tr>
+<td><code>root</code></td>
+<td>200</td>
+<td>root depth in mm; TAW = (fc − wp)/100 × root</td>
+</tr>
+<tr>
+<td><code>mad</code></td>
+<td>50</td>
+<td>allowed depletion in percent of TAW; below it the run is skipped</td>
+</tr>
+<tr>
+<td><code>eff</code></td>
+<td>80</td>
+<td>application efficiency in percent</td>
+</tr>
+<tr>
+<td><code>max</code></td>
+<td>100</td>
+<td>run time limit in percent of the programmed time (0 = no limit)</td>
+</tr>
+<tr>
+<td><code>sn</code></td>
+<td>0</td>
+<td>soil moisture sensor number (VWC in %, e.g. Truebner SMT100)</td>
+</tr>
+<tr>
+<td><code>sw</code></td>
+<td>100</td>
+<td>weight of the sensor in percent: depletion = model × (1 − sw) + (fc − VWC)/100 × root × sw. Readings older than 6 h are ignored.</td>
+</tr>
+</tbody>
+</table>
+<p>Example (lawn, SMT100 as sensor 3, ET0 from sensor 10, rain from sensor 11):</p>
+<pre><code>GET /wb?pw=...&amp;json={&quot;en&quot;:1,&quot;et0&quot;:10,&quot;rain&quot;:11,&quot;zones&quot;:[{&quot;sid&quot;:0,&quot;kc&quot;:0.8,&quot;pr&quot;:15,&quot;fc&quot;:30,&quot;wp&quot;:12,&quot;root&quot;:150,&quot;sn&quot;:3}]}
+</code></pre>
+<p>The day is closed at local midnight. State per zone: <code>d</code> depletion now, <code>dm</code> modelled depletion, <code>taw</code>, <code>raw</code> (threshold), <code>sok</code> (sensor used), <code>rt</code> (run time in seconds that would refill now), <code>lmm</code>/<code>lt</code> (last irrigation). Global state <code>st</code>: <code>et0</code>, <code>rain</code>, <code>src</code> of the last step (0 none, 1 sensor, 2 Hargreaves, 3 manual, 4 default), <code>cet0</code>/<code>crain</code> collected today (-1 = nothing yet). Right after a restart <code>sok</code> is 0 until the soil sensor has been read again; until then the modelled depletion is used.</p>
+<p>Other parameters: <code>&amp;et0=4.2&amp;rain=0</code> feeds today's values by hand (for one day, overrides the sensors), <code>&amp;sid=0&amp;d=12.5</code> sets the depletion of a zone, <code>&amp;step=1</code> closes the day immediately (test).</p>
+<h2 id="4-crop-steering-cg">4. Crop steering (<code>/cg</code>)</h2>
+<p>Irrigation by substrate water content (VWC) in phases, for greenhouse and container crops. Per zone and day:</p>
+<ul>
+<li><strong>Dryback</strong> (outside the window): no irrigation.</li>
+<li><strong>P1 saturation</strong> (from <code>p1</code>): shots until <code>vt</code> is reached, at the latest until <code>p2</code>.</li>
+<li><strong>P2 maintenance</strong> (until <code>p3</code>): a shot whenever the VWC falls below <code>vm</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>en</code></td>
+<td>0</td>
+<td>1 = crop steering on (global)</td>
+</tr>
+<tr>
+<td><code>sid</code></td>
+<td>–</td>
+<td>station index (0-based)</td>
+</tr>
+<tr>
+<td><code>sn</code></td>
+<td>0</td>
+<td>VWC sensor number (%)</td>
+</tr>
+<tr>
+<td><code>ec</code></td>
+<td>0</td>
+<td>EC sensor number, 0 = none</td>
+</tr>
+<tr>
+<td><code>p1</code>, <code>p2</code>, <code>p3</code></td>
+<td>480, 660, 960</td>
+<td>minutes after midnight: start of P1, latest start of P2, end of the window. The window must not cross midnight.</td>
+</tr>
+<tr>
+<td><code>vt</code>, <code>vm</code></td>
+<td>45, 40</td>
+<td>target VWC and maintenance threshold in %</td>
+</tr>
+<tr>
+<td><code>shot</code></td>
+<td>30</td>
+<td>shot size in seconds</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>900</td>
+<td>pause after a shot in seconds</td>
+</tr>
+<tr>
+<td><code>max</code></td>
+<td>20</td>
+<td>at most this many shots per day (0 = no limit)</td>
+</tr>
+<tr>
+<td><code>ecm</code></td>
+<td>0</td>
+<td>EC limit; at or above it the shot is enlarged and the substrate is held at <code>vt</code> (flush). 0 = EC not used</td>
+</tr>
+<tr>
+<td><code>ecb</code></td>
+<td>25</td>
+<td>shot enlargement in percent while the EC is too high</td>
+</tr>
+<tr>
+<td><code>stale</code></td>
+<td>1800</td>
+<td>readings older than this many seconds are not used</td>
+</tr>
+</tbody>
+</table>
+<p>Example: <code>GET /cg?pw=...&amp;json={"en":1,"zones":[{"sid":2,"sn":5,"p1":480,"p2":660,"p3":960,"vt":45,"vm":40,"shot":30,"gap":900}]}</code></p>
+<p>Without a valid VWC reading no shot is given. No shots while the controller is disabled, paused or locked out by a leak alarm. Shots appear in the log with program number 253 (the same number sensor monitors use). Do not put a steered zone into a program as well. State per zone: <code>ph</code> (0 dryback, 1 P1, 2 P2), <code>n</code> shots today, <code>vwc</code>, <code>peak</code>, <code>db</code> (dryback so far in % VWC), <code>next</code>. Counters live in RAM; after a restart the day starts again with zero shots.</p>
+<h2 id="5-matter-jm-matter-firmware-variant-only">5. Matter (<code>/jm</code>, Matter firmware variant only)</h2>
+<p>The Matter variant already exposed every station as Water Valve, programs as On/Off Plug-in Unit and soil moisture sensors as Humidity Sensor. New options, set with <code>GET /jm?pw=...&amp;stn=0|1&amp;flow=0|1&amp;irr=0|1</code> and active after a restart:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stn=1</code></td>
+<td>stations as On/Off Plug-in Unit instead of Water Valve, for controllers that do not show the Water Valve device type</td>
+</tr>
+<tr>
+<td><code>flow=1</code></td>
+<td>additional Flow Sensor endpoint (Flow Measurement in 0.1 m³/h, computed from the flow sensor; assumes the flow unit is litres)</td>
+</tr>
+<tr>
+<td><code>irr=1</code></td>
+<td>additional endpoint with the Matter 1.5 device type Irrigation System (0x0040); Water Valve and Flow Sensor endpoints are attached to it as parts. Not together with <code>stn=1</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The Matter 1.5 Soil Sensor device type is not offered yet: the esp-matter release in the current build libraries has no Soil Measurement cluster support. Each option needs one of the 15 dynamic endpoints.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../rs485-pro-kit/" class="btn btn-neutral float-left" title="RS485 Sensor Kit (Assembly)"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../pro-api-endpoints/" class="btn btn-neutral float-right" title="API and platform addendum">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../rs485-pro-kit/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../pro-api-endpoints/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../custom.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -61,6 +61,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
                   </li>
               </ul>
@@ -174,6 +176,8 @@
 </tr>
 </tbody>
 </table>
+<h2 id="bilan-hydrique-detection-de-fuites-crop-steering-consommation-par-station-a-partir-du-firmware-240231-esp32-et-ospi">Bilan hydrique, détection de fuites, crop steering, consommation par station (à partir du firmware 2.4.0(231), ESP32 et OSPi)</h2>
+<p>Points d’accès <code>/wb</code>, <code>/lk</code>, <code>/cg</code> et <code>/fs</code>, sixième champ (volume d’eau) des enregistrements de station dans <code>/jl</code> et options Matter <code>stn</code>, <code>flow</code>, <code>irr</code> de <code>/jm</code> : voir <a href="../irrigation-extensions/">la page en anglais</a>. Non disponible sur l’ESP8266, sauf le champ dans <code>/jl</code>.</p>
 <h2 id="mise-a-jour-en-ligne-et-sauvegarde">Mise à jour en ligne et sauvegarde</h2>
 <table>
 <thead>

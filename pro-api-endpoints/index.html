@@ -61,11 +61,15 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">API and platform addendum</a>
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#platform-corrections">Platform corrections</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#en-18031-1-compliance-build-option-en18031_compliance-default-on-for-esp32">EN 18031-1 compliance (build option EN18031_COMPLIANCE, default on for ESP32)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#water-balance-leak-detection-crop-steering-flow-statistics-firmware-240231-and-later-esp32-and-ospi">Water balance, leak detection, crop steering, flow statistics (firmware 2.4.0(231) and later, ESP32 and OSPi)</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#online-update-and-backup">Online update and backup</a>
     </li>
@@ -188,7 +192,12 @@
 <tr>
 <td><code>/jm</code>, <code>/mm</code></td>
 <td>ESP32 with <code>ENABLE_MATTER</code></td>
-<td>Matter pairing information and commissioning window.</td>
+<td>Matter pairing information and commissioning window. <code>/jm</code> also reads and sets the presentation options <code>stn</code>, <code>flow</code>, <code>irr</code>.</td>
+</tr>
+<tr>
+<td><code>/wb</code>, <code>/lk</code>, <code>/cg</code>, <code>/fs</code></td>
+<td>ESP32, OSPi</td>
+<td>Water balance per zone, leak detection, crop steering, flow statistics per station. Not on the ESP8266. See <a href="../irrigation-extensions/">Water balance, leak detection, flow statistics and crop steering</a>.</td>
 </tr>
 <tr>
 <td><code>/bd</code>, <code>/bs</code>, <code>/bc</code></td>
@@ -240,6 +249,43 @@
 </tr>
 </tbody>
 </table>
+<h2 id="water-balance-leak-detection-crop-steering-flow-statistics-firmware-240231-and-later-esp32-and-ospi">Water balance, leak detection, crop steering, flow statistics (firmware 2.4.0(231) and later, ESP32 and OSPi)</h2>
+<p>All four are off until configured; keys, defaults and state fields are described in <a href="../irrigation-extensions/">irrigation-extensions.md</a> (<a href="../irrigation-extensions-de/">German</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /wb?pw=...</code></td>
+<td>Water balance (FAO-56): configuration and state per zone. <code>&amp;json={...}</code> replaces the configuration, <code>&amp;et0=x&amp;rain=y</code> feeds today's values in mm, <code>&amp;sid=n&amp;d=x</code> sets the depletion of a zone, <code>&amp;step=1</code> closes the day now.</td>
+</tr>
+<tr>
+<td><code>GET /lk?pw=...</code></td>
+<td>Leak detection: thresholds, delays, actions and alarm state. <code>&amp;json={...}</code> replaces the configuration, <code>&amp;clr=1</code> clears alarm and lockout.</td>
+</tr>
+<tr>
+<td><code>GET /cg?pw=...</code></td>
+<td>Crop steering by VWC/EC: zones, phases and shot counters. <code>&amp;json={...}</code> replaces the configuration.</td>
+</tr>
+<tr>
+<td><code>GET /fs?pw=...&amp;hist=n</code> or <code>&amp;start=..&amp;end=..[&amp;sid=n]</code></td>
+<td>Runs, run time, water volume and mean flow per station over the period, summed from the station log.</td>
+</tr>
+<tr>
+<td><code>GET /jl?pw=...</code></td>
+<td>Station records carry the metered volume of the run as sixth field when a flow sensor is configured (all platforms).</td>
+</tr>
+<tr>
+<td><code>GET /jm?pw=...&amp;stn=0\|1&amp;flow=0\|1&amp;irr=0\|1</code></td>
+<td>Matter variant: stations as On/Off Plug-in Unit instead of Water Valve, Flow Sensor endpoint, Irrigation System endpoint (Matter 1.5). Reported as <code>opts</code>; active after a restart.</td>
+</tr>
+</tbody>
+</table>
+<p><code>json</code> is one URL-encoded JSON object of at most 6 kB; an invalid object answers with result 18 (format error) and changes nothing. A successful call does not answer <code>{"result":1}</code> but always returns the section object.</p>
 <h2 id="online-update-and-backup">Online update and backup</h2>
 <table>
 <thead>
@@ -525,7 +571,7 @@ package at the end of phase 2; <code>manifest.json</code> carries <code>ui_url</
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../rs485-pro-kit/" class="btn btn-neutral float-left" title="RS485 Sensor Kit (Assembly)"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../irrigation-extensions/" class="btn btn-neutral float-left" title="Water balance, leak detection, crop steering"><span class="icon icon-circle-arrow-left"></span> Previous</a>
         <a href="../mcp-server/" class="btn btn-neutral float-right" title="MCP Server">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
@@ -553,7 +599,7 @@ package at the end of phase 2; <code>manifest.json</code> carries <code>ui_url</
         </span>
     
     
-      <span><a href="../rs485-pro-kit/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../irrigation-extensions/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
       <span><a href="../mcp-server/" style="color: #fcfcfc">Next &raquo;</a></span>
