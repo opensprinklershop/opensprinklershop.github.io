@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://opensprinklershop.github.io/irrigation-extensions/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Water balance, leak detection, crop steering - OpenSprinkler Shop Documentation</title>
+    <title>Leak detection, flow statistics, Matter - OpenSprinkler Shop Documentation</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -13,7 +13,7 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Water balance, leak detection, crop steering";
+        var mkdocs_page_name = "Leak detection, flow statistics, Matter";
         var mkdocs_page_input_path = "irrigation-extensions.md";
         var mkdocs_page_url = "/irrigation-extensions/";
       </script>
@@ -61,7 +61,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Leak detection, flow statistics, Matter</a>
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#using-the-app">Using the app</a>
     </li>
@@ -72,6 +76,12 @@
     <li class="toctree-l2"><a class="reference internal" href="#3-water-balance-per-zone-wb">3. Water balance per zone (/wb)</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#4-crop-steering-cg">4. Crop steering (/cg)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#substrate-moisture-sensor-type-70">Substrate moisture from permittivity (sensor type 70)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#mixing-model-calibration-and-limits">Mixing model, calibration and limits</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#5-matter-jm-matter-firmware-variant-only">5. Matter (/jm, Matter firmware variant only)</a>
     </li>
@@ -125,7 +135,7 @@
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
           <li class="breadcrumb-item">OpenSprinklerPro Extensions</li>
-      <li class="breadcrumb-item active">Water balance, leak detection, crop steering</li>
+      <li class="breadcrumb-item active">Leak detection, flow statistics, Matter</li>
     <li class="wy-breadcrumbs-aside">
           <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware/edit/master/docs/irrigation-extensions.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
@@ -135,15 +145,22 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="water-balance-leak-detection-flow-statistics-and-crop-steering">Water balance, leak detection, flow statistics and crop steering</h1>
+                <h1 id="leak-detection-flow-statistics-substrate-sensor-and-matter">Leak detection, flow statistics, substrate sensor and Matter</h1>
+<p>The <strong>water balance</strong> and <strong>crop steering</strong> have their own pages: <a href="../water-balance/">Water balance per zone</a> and <a href="../crop-steering/">Crop steering</a>. This page describes the other extensions of 2.4.0(231) and the technical details of the substrate moisture sensor.</p>
 <p>Firmware 2.4.0(231) and later, <strong>ESP32 (OpenSprinkler Pro) and OSPi/Linux</strong>. Not available on the ESP8266 (OS 3.x), except for the water volume in the station log.</p>
 <p>All functions are <strong>off until they are configured</strong>. An update keeps programs, options and logs; without configuration the controller behaves exactly as before. The configuration is stored in <code>irrig.json</code>, the water balance state in <code>irrigst.dat</code>.</p>
 <div class="admonition note">
 <p class="admonition-title">Versions</p>
-<p><strong>Firmware:</strong> 2.4.0(231) and later. This version is not released yet (as of December 2026); the released version is 2.4.0(230). <strong>App:</strong> the pages shown below come with the app version following 2.4.236. The menu entries only appear when the controller supports the functions. Tested on an ESP32-C5 (OpenSprinkler Pro); OSPi was only compiled.</p>
+<p><strong>Firmware:</strong> 2.4.0(231) and later. <strong>App:</strong> the pages shown below come with the app version following 2.4.236. The menu entries only appear when the controller supports the functions. Tested on an ESP32-C5 (OpenSprinkler Pro); OSPi was only compiled.</p>
 </div>
 <h2 id="using-the-app">Using the app</h2>
-<p>Side menu → <strong>Advanced</strong>: <em>Water balance</em>, <em>Leak detection</em>, <em>Crop steering</em> and <em>Water use per station</em>. The screenshots show the German user interface.</p>
+<ul>
+<li><strong>Main Functions</strong> (side menu → <strong>Advanced</strong> → <em>Main Functions</em>): select <em>Zones and Programs</em>, <em>Crop Steering</em>, <em>Water Balance</em> and <em>Sensors</em>. The choice switches the water balance and crop steering on or off in the controller and decides what the start page shows; water balance and crop steering are opened from the start page.</li>
+<li><strong>Leak Detection</strong>: side menu → <strong>Advanced</strong> → <em>Leak Detection</em>.</li>
+<li><strong>Water Use per Station</strong>: menu at the bottom right of the start page.</li>
+<li><strong>Crop Steering Setup</strong>: from the crop steering page (<em>Set up tables and phases</em>); only with firmware without the crop steering page the entry is in the side menu.</li>
+</ul>
+<p>The screenshots show the German user interface.</p>
 <table>
 <thead>
 <tr>
@@ -153,32 +170,12 @@
 </thead>
 <tbody>
 <tr>
-<td>Side menu with the new entries</td>
-<td><img alt="Side menu" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-menu.png" /></td>
-</tr>
-<tr>
-<td><strong>Water balance</strong>: weather data of the day, depletion per zone with threshold and TAW, run time to refill, settings</td>
-<td><img alt="Water balance" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-water-balance.png" /></td>
-</tr>
-<tr>
-<td>Editing a water balance zone</td>
-<td><img alt="Zone editor" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-water-balance-zone.png" /></td>
-</tr>
-<tr>
 <td><strong>Leak detection</strong>: current state, thresholds, delays, actions</td>
 <td><img alt="Leak detection" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-leak.png" /></td>
 </tr>
 <tr>
 <td>Alarm with <strong>acknowledge</strong> (example view)</td>
 <td><img alt="Leak alarm" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-leak-alarm.png" /></td>
-</tr>
-<tr>
-<td><strong>Crop steering</strong>: zones with the window P1/P2/end, phase and shots of the day</td>
-<td><img alt="Crop steering" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-crop-steering.png" /></td>
-</tr>
-<tr>
-<td>Editing a crop steering zone</td>
-<td><img alt="Crop steering zone" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-crop-steering-zone.png" /></td>
 </tr>
 <tr>
 <td><strong>Water use per station</strong>: runs, run time, volume and mean flow (example values)</td>
@@ -314,206 +311,153 @@
 </ul>
 <p>State (<code>st</code>): <code>alarm</code> (0 none, 1 idle, 2 too high, 3 too low), <code>lock</code>, <code>sid</code>, <code>t</code>, <code>rate</code>, <code>idle</code> (flow of the last idle window), <code>exp</code>/<code>cur</code> (expected and measured flow now), <code>flow</code> (1 = flow sensor configured). <code>GET /lk?pw=...&amp;clr=1</code> clears alarm and lockout. The lockout is kept in RAM; a restart clears it.</p>
 <h2 id="3-water-balance-per-zone-wb">3. Water balance per zone (<code>/wb</code>)</h2>
-<p>Daily soil water balance after FAO-56: the root zone depletion <code>Dr</code> (mm) of every configured zone grows by <code>ET0 × Kc</code> and shrinks by effective rain and irrigation. When a program with <strong>weather adjustment enabled</strong> starts, a managed zone runs just long enough to refill the depletion, or is skipped while the depletion is below the allowed value. For these zones the balance replaces the percentage scaling (weather and sensor adjustment), so rain and ET are not counted twice; a watering restriction still applies. Programs without weather adjustment, manual runs and run-once programs are not changed.</p>
-<p>Global keys:</p>
-<table>
-<thead>
-<tr>
-<th>Key</th>
-<th>Default</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>en</code></td>
-<td>0</td>
-<td>1 = water balance on</td>
-</tr>
-<tr>
-<td><code>et0</code></td>
-<td>0</td>
-<td>sensor number that delivers ET0 in mm/day (e.g. sensor type 109 "weather service ETO")</td>
-</tr>
-<tr>
-<td><code>rain</code></td>
-<td>0</td>
-<td>sensor number that delivers the rain of the day (e.g. type 106, mm); the highest value of the day counts</td>
-</tr>
-<tr>
-<td><code>temp</code></td>
-<td>0</td>
-<td>air temperature sensor for the fallback: without ET0 sensor the day's minimum and maximum give ET0 after Hargreaves-Samani (needs the device location)</td>
-</tr>
-<tr>
-<td><code>et0d</code></td>
-<td>0</td>
-<td>ET0 in mm/day to use when no source delivers; 0 = no ET that day</td>
-</tr>
-<tr>
-<td><code>reff</code></td>
-<td>80</td>
-<td>effective share of the rain in percent</td>
-</tr>
-<tr>
-<td><code>zones</code></td>
-<td>[]</td>
-<td>list of managed zones</td>
-</tr>
-</tbody>
-</table>
-<p>Per zone:</p>
-<table>
-<thead>
-<tr>
-<th>Key</th>
-<th>Default</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>sid</code></td>
-<td>–</td>
-<td>station index (0-based)</td>
-</tr>
-<tr>
-<td><code>kc</code></td>
-<td>1.0</td>
-<td>crop coefficient (lawn about 0.8)</td>
-</tr>
-<tr>
-<td><code>pr</code></td>
-<td>0</td>
-<td>precipitation rate of the zone in mm/h. Without it the zone is not changed.</td>
-</tr>
-<tr>
-<td><code>area</code></td>
-<td>0</td>
-<td>irrigated area in m². With area and flow sensor the irrigation depth is metered volume (litres) / area instead of run time × <code>pr</code>.</td>
-</tr>
-<tr>
-<td><code>fc</code>, <code>wp</code></td>
-<td>30, 12</td>
-<td>field capacity and wilting point in % VWC</td>
-</tr>
-<tr>
-<td><code>root</code></td>
-<td>200</td>
-<td>root depth in mm; TAW = (fc − wp)/100 × root</td>
-</tr>
-<tr>
-<td><code>mad</code></td>
-<td>50</td>
-<td>allowed depletion in percent of TAW; below it the run is skipped</td>
-</tr>
-<tr>
-<td><code>eff</code></td>
-<td>80</td>
-<td>application efficiency in percent</td>
-</tr>
-<tr>
-<td><code>max</code></td>
-<td>100</td>
-<td>run time limit in percent of the programmed time (0 = no limit)</td>
-</tr>
-<tr>
-<td><code>sn</code></td>
-<td>0</td>
-<td>soil moisture sensor number (VWC in %, e.g. Truebner SMT100)</td>
-</tr>
-<tr>
-<td><code>sw</code></td>
-<td>100</td>
-<td>weight of the sensor in percent: depletion = model × (1 − sw) + (fc − VWC)/100 × root × sw. Readings older than 6 h are ignored.</td>
-</tr>
-</tbody>
-</table>
-<p>Example (lawn, SMT100 as sensor 3, ET0 from sensor 10, rain from sensor 11):</p>
-<pre><code>GET /wb?pw=...&amp;json={&quot;en&quot;:1,&quot;et0&quot;:10,&quot;rain&quot;:11,&quot;zones&quot;:[{&quot;sid&quot;:0,&quot;kc&quot;:0.8,&quot;pr&quot;:15,&quot;fc&quot;:30,&quot;wp&quot;:12,&quot;root&quot;:150,&quot;sn&quot;:3}]}
-</code></pre>
-<p>The day is closed at local midnight. State per zone: <code>d</code> depletion now, <code>dm</code> modelled depletion, <code>taw</code>, <code>raw</code> (threshold), <code>sok</code> (sensor used), <code>rt</code> (run time in seconds that would refill now), <code>lmm</code>/<code>lt</code> (last irrigation). Global state <code>st</code>: <code>et0</code>, <code>rain</code>, <code>src</code> of the last step (0 none, 1 sensor, 2 Hargreaves, 3 manual, 4 default), <code>cet0</code>/<code>crain</code> collected today (-1 = nothing yet). Right after a restart <code>sok</code> is 0 until the soil sensor has been read again; until then the modelled depletion is used.</p>
-<p>Other parameters: <code>&amp;et0=4.2&amp;rain=0</code> feeds today's values by hand (for one day, overrides the sensors), <code>&amp;sid=0&amp;d=12.5</code> sets the depletion of a zone, <code>&amp;step=1</code> closes the day immediately (test).</p>
+<p>Daily soil water balance after FAO-56 per zone; programs with weather adjustment skip a managed zone while the depletion is below the threshold and otherwise refill it exactly. Guide, guide values, worked example and API: <strong><a href="../water-balance/">Water balance per zone</a></strong>.</p>
 <h2 id="4-crop-steering-cg">4. Crop steering (<code>/cg</code>)</h2>
-<p>Irrigation by substrate water content (VWC) in phases, for greenhouse and container crops. Per zone and day:</p>
-<ul>
-<li><strong>Dryback</strong> (outside the window): no irrigation.</li>
-<li><strong>P1 saturation</strong> (from <code>p1</code>): shots until <code>vt</code> is reached, at the latest until <code>p2</code>.</li>
-<li><strong>P2 maintenance</strong> (until <code>p3</code>): a shot whenever the VWC falls below <code>vm</code>.</li>
-</ul>
+<p>Irrigation by substrate moisture (VWC) in the phases P1 saturation, P2 maintenance and dryback, with strategy (vegetative/generative), interventions, course of the day and 7-day history. Guide, sensor assistant and API: <strong><a href="../crop-steering/">Crop steering</a></strong>.</p>
+<h2 id="substrate-moisture-sensor-type-70">Substrate moisture from permittivity (sensor type 70)</h2>
+<p>Use from the grower's point of view, substrates, calibration and installation: <a href="../crop-steering/#substrate-sensor">Crop steering, section 6</a>. Here the keys and the model.</p>
+<p>The VWC of the SMT100 (moisture mode) is factory calibrated for mineral soils (Topp equation). In peat, coco coir, rock wool and other growing media it reads far too low in the wet range: coir at ε = 35 holds about 61 % water, the factory value shows 48 %. For crop steering in substrates use the sensor type <strong>"Substrate moisture from permittivity"</strong> and enter its number as <code>sn</code>.</p>
+<p>Setup in the app (add sensor):</p>
+<ol>
+<li>Add the SMT100 in <strong>permittivity mode</strong> as well (same Modbus ID as the moisture sensor).</li>
+<li>Add a sensor of type <em>Substrate moisture from permittivity</em>, choose the substrate, select the permittivity sensor and optionally a temperature sensor in the medium (e.g. the SMT100 in temperature mode).</li>
+<li>Use this sensor as the VWC sensor of the crop steering zone.</li>
+</ol>
 <table>
 <thead>
 <tr>
-<th>Key</th>
+<th>Key (<code>/sc</code>)</th>
 <th>Default</th>
 <th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>en</code></td>
-<td>0</td>
-<td>1 = crop steering on (global)</td>
-</tr>
-<tr>
-<td><code>sid</code></td>
+<td><code>psn</code></td>
 <td>–</td>
-<td>station index (0-based)</td>
+<td>number of the permittivity sensor (required)</td>
 </tr>
 <tr>
-<td><code>sn</code></td>
+<td><code>tsn</code></td>
 <td>0</td>
-<td>VWC sensor number (%)</td>
+<td>number of a temperature sensor in the medium (°C or °F), 0 = 20 °C</td>
 </tr>
 <tr>
-<td><code>ec</code></td>
-<td>0</td>
-<td>EC sensor number, 0 = none</td>
+<td><code>sub</code></td>
+<td>2</td>
+<td>substrate: 0 mineral soil (factory calibration), 1 peat, 2 coco coir, 3 bark, 4 perlite, 5 rock wool, 6 living soil, 7 grow soil, 8 potting soil, 9 sand, 10 pumice, 11 expanded clay, 255 custom</td>
 </tr>
 <tr>
-<td><code>p1</code>, <code>p2</code>, <code>p3</code></td>
-<td>480, 660, 960</td>
-<td>minutes after midnight: start of P1, latest start of P2, end of the window. The window must not cross midnight.</td>
+<td><code>edry</code></td>
+<td>1.1</td>
+<td><code>sub=255</code> only: permittivity of the dry medium</td>
 </tr>
 <tr>
-<td><code>vt</code>, <code>vm</code></td>
-<td>45, 40</td>
-<td>target VWC and maintenance threshold in %</td>
+<td><code>por</code></td>
+<td>90</td>
+<td><code>sub=255</code> only: porosity in %, upper bound of the VWC</td>
 </tr>
 <tr>
-<td><code>shot</code></td>
-<td>30</td>
-<td>shot size in seconds</td>
+<td><code>alpha</code></td>
+<td>0.5</td>
+<td>exponent α of the mixing model, 0.05 ≤ |α| ≤ 1. 0.5 = CRIM, 0.33 = Looyenga</td>
 </tr>
 <tr>
-<td><code>gap</code></td>
-<td>900</td>
-<td>pause after a shot in seconds</td>
+<td><code>tc</code></td>
+<td>1</td>
+<td>1 = the permittivity of water follows the temperature of <code>tsn</code>, 0 = fixed 20 °C. An existing configuration without the key keeps the correction; the app creates new sensors with 0</td>
 </tr>
 <tr>
-<td><code>max</code></td>
-<td>20</td>
-<td>at most this many shots per day (0 = no limit)</td>
-</tr>
-<tr>
-<td><code>ecm</code></td>
-<td>0</td>
-<td>EC limit; at or above it the shot is enlarged and the substrate is held at <code>vt</code> (flush). 0 = EC not used</td>
-</tr>
-<tr>
-<td><code>ecb</code></td>
-<td>25</td>
-<td>shot enlargement in percent while the EC is too high</td>
-</tr>
-<tr>
-<td><code>stale</code></td>
-<td>1800</td>
-<td>readings older than this many seconds are not used</td>
+<td><code>cal</code></td>
+<td>empty</td>
+<td>calibration points <code>ε:VWC[:T];…</code>, at most 6. Empty = none</td>
 </tr>
 </tbody>
 </table>
-<p>Example: <code>GET /cg?pw=...&amp;json={"en":1,"zones":[{"sid":2,"sn":5,"p1":480,"p2":660,"p3":960,"vt":45,"vm":40,"shot":30,"gap":900}]}</code></p>
-<p>Without a valid VWC reading no shot is given. No shots while the controller is disabled, paused or locked out by a leak alarm. Shots appear in the log with program number 253 (the same number sensor monitors use). Do not put a steered zone into a program as well. State per zone: <code>ph</code> (0 dryback, 1 P1, 2 P2), <code>n</code> shots today, <code>vwc</code>, <code>peak</code>, <code>db</code> (dryback so far in % VWC), <code>next</code>. Counters live in RAM; after a restart the day starts again with zero shots.</p>
+<p>Read only in <code>/sl</code>: <code>fa</code>, <code>fed</code>, <code>fn</code> = exponent, dry permittivity and number of calibration points the conversion runs with.</p>
+<p>Model (CRIM mixing): θ = (√ε − √ε_dry) / (√ε_water(T) − 1), limited to 0 … porosity. The slope depends on water only (ε_water = 80.1 at 20 °C, temperature dependent after Malmberg &amp; Maryott); the medium enters through ε_dry = ((1 − φ)·√ε_solid + φ)² and the porosity φ.</p>
+<table>
+<thead>
+<tr>
+<th>Substrate</th>
+<th>Porosity φ</th>
+<th>ε solid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peat</td>
+<td>92 %</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td>Coco coir</td>
+<td>94 %</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td>Bark</td>
+<td>80 %</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td>Perlite</td>
+<td>65 %</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>Rock wool</td>
+<td>95 %</td>
+<td>5.0</td>
+</tr>
+<tr>
+<td>Living soil</td>
+<td>65 %</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>Grow soil</td>
+<td>85 %</td>
+<td>3.0</td>
+</tr>
+<tr>
+<td>Potting soil</td>
+<td>80 %</td>
+<td>3.0</td>
+</tr>
+<tr>
+<td>Sand</td>
+<td>38 %</td>
+<td>4.7</td>
+</tr>
+<tr>
+<td>Pumice</td>
+<td>70 %</td>
+<td>5.0</td>
+</tr>
+<tr>
+<td>Expanded clay</td>
+<td>50 %</td>
+<td>5.0</td>
+</tr>
+</tbody>
+</table>
+<p>These are typical values. For better accuracy use <strong>Custom</strong>: put the probe into the dry medium, enter the displayed permittivity as <code>edry</code> and the porosity from the substrate data sheet as <code>por</code>. Fine-tune with the sensor's linear correction (<code>lscale</code>/<code>loffset</code>). High salinity (EC) raises the measured permittivity and thus the displayed moisture.</p>
+<p>Some SMT100 interfaces deliver the permittivity as register value (ε × 100, e.g. 624 instead of 6.24); values of 100 and above are divided by 100 automatically. The raw value <code>nativedata</code> of the substrate sensor is ε × 100.</p>
+<h3 id="mixing-model-calibration-and-limits">Mixing model, calibration and limits</h3>
+<p>CRIM is the case α = ½ of the power law ε^α = θ·ε_water^α + (1 − φ)·ε_solid^α + (φ − θ) (Kaatze/Hübner, <em>Electromagnetic Moisture Measurement</em>, 2016, eq. 176/177), solved: θ = (ε^α − ε_dry^α) / (ε_water^α − 1). No fixed model fits every medium. So α can be set, and the sensor can be calibrated with measured points:</p>
+<ol>
+<li>Take a sample of known volume (for example a 100 ml core) and note the reading – "capture point" in the app.</li>
+<li>Weigh the sample, dry it (105 °C to constant weight), weigh again. Vol. % = weight loss in g / volume in ml × 100.</li>
+<li>Enter the value for the point.</li>
+</ol>
+<p>One point fixes the dry permittivity (the curve passes through the point). From two points at least 5 vol. % apart α is fitted as well (search 0.20 … 1.00, least squares). A point above the pore volume of the preset moves the upper bound. With points "mineral soil" uses the power law too instead of Topp. According to the data sheet the SMT100 reaches ±3 % with the factory calibration (mineral soils) and ±1 % with a material specific calibration.</p>
+<p>Limits, as stated by the manufacturer:</p>
+<ul>
+<li><strong>Temperature</strong>: the SMT100 does not compensate temperature. The correction <code>tc</code> holds for free water; water bound to the medium (much of it in peat and coir) behaves differently, a general compensation does not exist. When in doubt use <code>tc=0</code>.</li>
+<li><strong>Conductivity</strong>: nutrient solution of 2–4 mS/cm raises the measured permittivity noticeably; neither the sensor nor the firmware corrects that. Calibrate with the nutrient solution in use.</li>
+<li><strong>Installation</strong>: the measuring field reaches about 1 litre. Pot or slab of at least 1 litre, at least 5 cm of medium around the sensor; small rock wool cubes are too small. No air gaps; coarse material (coco chips, expanded clay) distorts. Mount the sensor horizontally and on edge, the black housing with the temperature probe inside the medium, no cable joint below the surface. No valid moisture in frost.</li>
+</ul>
 <h2 id="5-matter-jm-matter-firmware-variant-only">5. Matter (<code>/jm</code>, Matter firmware variant only)</h2>
 <p>The Matter variant already exposed every station as Water Valve, programs as On/Off Plug-in Unit and soil moisture sensors as Humidity Sensor. New options, set with <code>GET /jm?pw=...&amp;stn=0|1&amp;flow=0|1&amp;irr=0|1</code> and active after a restart:</p>
 <table>
@@ -543,7 +487,7 @@
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../rs485-pro-kit/" class="btn btn-neutral float-left" title="RS485 Sensor Kit (Assembly)"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../crop-steering/" class="btn btn-neutral float-left" title="Crop steering"><span class="icon icon-circle-arrow-left"></span> Previous</a>
         <a href="../pro-api-endpoints/" class="btn btn-neutral float-right" title="API and platform addendum">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
@@ -571,7 +515,7 @@
         </span>
     
     
-      <span><a href="../rs485-pro-kit/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../crop-steering/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
       <span><a href="../pro-api-endpoints/" style="color: #fcfcfc">Next &raquo;</a></span>

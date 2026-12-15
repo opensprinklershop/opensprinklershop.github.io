@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://opensprinklershop.github.io/crop-steering-de/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Crop Steering - OpenSprinkler Shop Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Crop Steering";
+        var mkdocs_page_input_path = "crop-steering-de.md";
+        var mkdocs_page_url = "/crop-steering-de/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> OpenSprinkler Shop Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Base Manual v2.2.1(4)</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../2.2.1/221_4_manual/">User Manual</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../2.2.1/221_4_api/">API Reference</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">OpenSprinklerPro Extensions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../opensprinklerpro/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../zigbee/">Zigbee Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../analog-sensor-config/">Analog Sensor Config</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">MCP and AI</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mcp-server/">MCP Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ai-programming/">AI Program Creation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../sensor-automation/">Sensor Automation</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../rainmaker-provisioning/">RainMaker Provisioning</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fyta-sensors/">FYTA Sensors</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Archived</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../archive/">Previous Manuals and API docs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../faq/">FAQ</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">OpenSprinkler Shop Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Crop Steering</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware/edit/master/docs/crop-steering-de.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="crop-steering">Crop Steering</h1>
+<p>Ab Firmware 2.4.0(231), <strong>ESP32 (OpenSprinkler Pro) und OSPi/Linux</strong>. Nicht auf dem ESP8266 (OS 3.x).</p>
+<p>Crop Steering bewässert Gewächshaus- und Topfkulturen in Substrat (Steinwolle, Kokos, Torf, Living Soil …) nach dem gemessenen Wassergehalt des Substrats (VWC) statt nach festem Zeitplan. Jeder Tag läuft in denselben Phasen ab: Morgens wird das Substrat in kleinen Shots gesättigt, tagsüber in einem Zielbereich gehalten und über Nacht abtrocknen gelassen (Dryback). Wie weit es abtrocknet, lenkt die Pflanze in Richtung Blatt- und Wurzelwachstum (vegetativ) oder Blüte und Fruchtansatz (generativ).</p>
+<div class="admonition note">
+<p class="admonition-title">Versionen</p>
+<p><strong>Firmware:</strong> ab 2.4.0(231). <strong>App:</strong> Die unten beschriebenen Seiten kommen mit der App-Version, die auf 2.4.236 folgt. Sie erscheinen nur, wenn der Controller Crop Steering unterstützt. Auf einem ESP32-C5 (OpenSprinkler Pro) getestet; OSPi wurde nur übersetzt. Die Bildschirmfotos zeigen einen früheren Stand der deutschen Oberfläche.</p>
+</div>
+<p>Crop Steering ist <strong>aus, bis es eingerichtet wird</strong>.</p>
+<h2 id="1-der-tag-eines-tisches">1. Der Tag eines Tisches</h2>
+<p>Die App nennt einen gesteuerten Bewässerungskreis <strong>Tisch</strong> (ein Ventil, eine oder mehrere Matten oder Töpfe mit demselben Substrat, ein VWC-Sensor). Für jeden Tisch teilen drei Uhrzeiten den Tag ein:</p>
+<pre><code>VWC %
+ 50 ┤              Ziel ───────────────────────────
+ 45 ┤          ┌─┐┌──┐  ┌─┐  ┌─┐  ┌─┐  ┌─┐
+ 40 ┤      ┌─┐ │ └┘  └──┘ └──┘ └──┘ └──┘ └─┐  Erhaltungsschwelle
+ 35 ┤  ┌─┐ │ └─┘                            └──────┐
+ 30 ┤──┘ └─┘                                       └──── Dryback ──
+    └──┬──────────┬────────────────────────┬─────────────────────
+       P1         P2                       Ende des Fensters
+     08:00      11:00                    16:00
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Zeit</th>
+<th>Was passiert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P1 Sättigung</strong></td>
+<td>ab <em>Beginn P1</em></td>
+<td>ein Shot, dann die Pause, dann der nächste Shot, bis der Ziel-VWC erreicht ist; längstens bis <em>Beginn P2</em></td>
+</tr>
+<tr>
+<td><strong>P2 Erhaltung</strong></td>
+<td>bis <em>Ende des Fensters</em></td>
+<td>ein Shot, sobald der VWC unter die Erhaltungsschwelle fällt</td>
+</tr>
+<tr>
+<td><strong>Dryback</strong></td>
+<td>außerhalb des Fensters</td>
+<td>keine Bewässerung, das Substrat trocknet bis zum nächsten Morgen ab</td>
+</tr>
+</tbody>
+</table>
+<p>Standardwerte: P1 08:00, P2 spätestens 11:00, Ende 16:00, Ziel 45 %, Erhaltung 40 %, Shot 30 s, Pause 15 min, höchstens 20 Shots am Tag. Das Fenster darf nicht über Mitternacht reichen.</p>
+<p><strong>Sicherheitsregeln</strong></p>
+<ul>
+<li>Ohne gültigen VWC-Messwert gibt es keinen Shot (Messwerte älter als <em>Messwert gültig für</em>, Standard 30 min, zählen nicht).</li>
+<li>Keine Shots, solange der Controller deaktiviert oder pausiert ist oder ein Leckalarm sperrt.</li>
+<li>Nach einem Neustart wartet jeder Tisch zuerst seine Pause ab, bevor er den ersten Shot gibt; eine Neustart-Schleife kann so nicht im Takt der Neustarts gießen.</li>
+<li>Shots erscheinen im Protokoll mit Programmnummer 253 (dieselbe Nummer wie bei Sensor-Monitoren). Einen gesteuerten Bewässerungskreis nicht zusätzlich in ein Programm aufnehmen.</li>
+</ul>
+<p><strong>EC (optional).</strong> Mit EC-Sensor und EC-Grenzwert wird jeder Shot um einen Prozentsatz vergrößert (Standard 25 %), solange die EC den Grenzwert erreicht oder überschreitet, und das Substrat wird auf dem Ziel-VWC gehalten (Spülen).</p>
+<h2 id="2-strategie-und-dryback-uber-nacht">2. Strategie und Dryback über Nacht</h2>
+<p>Der Dryback über Nacht ist der Rückgang vom Höchstwert des VWC am Vortag bis zum VWC zu Beginn von P1, in Prozent dieses Höchstwerts. Beispiel: Höchstwert 50 %, 41 % bei P1 → Dryback (50 − 41) / 50 = 18 %.</p>
+<table>
+<thead>
+<tr>
+<th>Strategie</th>
+<th>Zielband des Drybacks (Standard)</th>
+<th>Typisches Ziel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>keine</td>
+<td>10–20 % (nicht bewertet)</td>
+<td></td>
+</tr>
+<tr>
+<td>Vegetativ</td>
+<td>10–20 %</td>
+<td>geringer Dryback, häufige kleine Shots in P2: Blatt- und Wurzelwachstum</td>
+</tr>
+<tr>
+<td>Generativ</td>
+<td>25–35 %</td>
+<td>kräftiger Dryback, wenige größere Shots in P2: Blüte und Fruchtansatz</td>
+</tr>
+</tbody>
+</table>
+<p>Das Band lässt sich je Tisch ändern (<em>Dryback über Nacht von / bis</em>). Der Controller stellt den Dryback einmal am Tag fest, vor dem ersten Shot und innerhalb der ersten Stunde von P1, und bewertet ihn: <strong>unter dem Ziel</strong>, <strong>im Ziel</strong> oder <strong>über dem Ziel</strong>. Fehlt der Messwert dann, oder gab es vorher schon einen Shot, bleibt die Nacht unbewertet.</p>
+<p>Die Strategie <strong>bewertet nur</strong>; sie ändert weder Shot-Länge noch Erhaltungsschwelle noch Fenster. Den Dryback steuern Sie selbst mit diesen Einstellungen:</p>
+<ul>
+<li>stärkerer Dryback: Ende des Fensters früher, Erhaltungsschwelle niedriger, weniger oder kleinere Shots in P2;</li>
+<li>schwächerer Dryback: Ende des Fensters später, Erhaltungsschwelle höher.</li>
+</ul>
+<p>Die 7-Tage-Historie auf der Crop-Steering-Seite zeigt, ob die Änderung gewirkt hat.</p>
+<h2 id="3-was-sie-brauchen">3. Was Sie brauchen</h2>
+<ul>
+<li>Ein Ventil (Bewässerungskreis) je Tisch. Tropfer mit gleichem Durchfluss in jeder Matte bzw. jedem Topf.</li>
+<li>Einen VWC-Sensor je Tisch, in einer repräsentativen Matte. Für Substrate den <strong>Substratfeuchte-Sensor</strong> (Sensortyp 70, Abschnitt 6) an einem Truebner SMT100 verwenden; der Werks-Feuchtewert des SMT100 ist für Mineralboden kalibriert und zeigt in Substraten viel zu wenig.</li>
+<li>Optional: EC-Sensor, Durchflusssensor an SN1 (die Shot-Liste zeigt dann die gemessene Menge je Shot).</li>
+</ul>
+<h2 id="4-einrichten-in-der-app">4. Einrichten in der App</h2>
+<ol>
+<li>Seitenmenü → <strong>Erweitert</strong> → <strong>Hauptfunktionen</strong>: <em>Crop Steering</em> auswählen. Damit wird Crop Steering im Controller eingeschaltet und die Crop-Steering-Seite auf der Startseite angezeigt. <em>Crop Steering als Startseite</em> öffnet sie direkt nach dem Start der App. Ist Crop Steering die einzige Hauptfunktion, werden Stationsliste und Programme ausgeblendet (sie laufen weiter; auf Wunsch werden alle Programme deaktiviert).</li>
+<li>Den Sensor mit dem <strong>Sensor-Assistenten</strong> anschließen (Knopf <em>Sensor-Assistent: neuen SMT100 einrichten</em> auf der Crop-Steering-Seite oder <em>Neuen Sensor mit dem Assistenten einrichten</em>):<ol>
+<li><strong>Sensor anschließen</strong> an den RS485-Anschluss des Controllers und der Messstelle einen Namen geben. Die Sensoren werden danach benannt.</li>
+<li><strong>Adresse am RS485-Bus</strong>: <em>Neuer Sensor</em> (Werkszustand oder Adresse unbekannt, die Adresse wird per Rundruf gesetzt; dabei darf nur dieser eine Sensor am Bus angeschlossen sein) oder <em>Sensor hat eine bekannte Adresse</em> (andere Sensoren dürfen angeschlossen bleiben; Adresse übernehmen oder auf eine neue umstellen).</li>
+<li><strong>Sensoren anlegen</strong>: Der Assistent legt Permittivitäts-, Temperatur- und Substratfeuchte-Sensor an und prüft die Messung. Das <strong>Substrat</strong> wählen.</li>
+<li><strong>Tisch zuordnen</strong>: neuer Tisch, vorhandener Tisch (er bekommt diesen Sensor anstelle des bisherigen) oder nicht zuordnen. Optional Crop Steering einschalten. <strong>Speichern und abschließen</strong>.</li>
+</ol>
+</li>
+<li><strong>Tische und Phasen einrichten</strong> (Seite <em>Crop Steering einrichten</em>): je Tisch Bewässerungskreis, VWC-Sensor, Zeiten und Schwellen (Abschnitt 5). <strong>Speichern</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Seite</th>
+<th>Ansicht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crop Steering einrichten: Tische mit Fenster P1/P2/Ende, Phase und Shots des Tages</td>
+<td><img alt="Crop Steering" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-crop-steering.png" /></td>
+</tr>
+<tr>
+<td>Tisch bearbeiten</td>
+<td><img alt="Crop-Steering-Tisch" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-crop-steering-zone.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-einstellungen-eines-tisches">5. Einstellungen eines Tisches</h2>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Standard</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bewässerungskreis</td>
+<td>–</td>
+<td>das Ventil des Tisches</td>
+</tr>
+<tr>
+<td>VWC-Sensor (%)</td>
+<td>–</td>
+<td>Substratfeuchte-Sensor</td>
+</tr>
+<tr>
+<td>Strategie</td>
+<td>keine</td>
+<td>keine / vegetativ / generativ, legt das Zielband fest</td>
+</tr>
+<tr>
+<td>Dryback über Nacht von / bis (%)</td>
+<td>10 / 20 bzw. 25 / 35</td>
+<td>Zielband des Drybacks über Nacht in % des Höchstwerts</td>
+</tr>
+<tr>
+<td>Beginn P1 (Sättigung)</td>
+<td>08:00</td>
+<td>erster Shot des Tages</td>
+</tr>
+<tr>
+<td>Beginn P2 spätestens</td>
+<td>11:00</td>
+<td>Ende von P1, auch wenn das Ziel nicht erreicht wurde</td>
+</tr>
+<tr>
+<td>Ende des Fensters</td>
+<td>16:00</td>
+<td>letzter möglicher Shot in P2</td>
+</tr>
+<tr>
+<td>Max. Shots pro Tag (0 = unbegrenzt)</td>
+<td>20</td>
+<td>automatische, manuelle und Auffüll-Shots zusammen</td>
+</tr>
+<tr>
+<td>Ziel-VWC (%)</td>
+<td>45</td>
+<td>Ende von P1, Ziel beim Auffüllen</td>
+</tr>
+<tr>
+<td>Erhaltungsschwelle (%)</td>
+<td>40</td>
+<td>Shot in P2 unter diesem Wert; darf nicht über dem Ziel liegen</td>
+</tr>
+<tr>
+<td>Shot-Länge (s)</td>
+<td>30</td>
+<td>Öffnungszeit des Ventils je Shot</td>
+</tr>
+<tr>
+<td>Pause nach einem Shot (s)</td>
+<td>900</td>
+<td>das Substrat braucht Zeit, das Wasser aufzunehmen, bevor der nächste Messwert zählt</td>
+</tr>
+<tr>
+<td>EC-Sensor</td>
+<td>keiner</td>
+<td>optional</td>
+</tr>
+<tr>
+<td>EC-Grenzwert (0 = nicht verwendet)</td>
+<td>0</td>
+<td>ab dieser EC werden Shots vergrößert</td>
+</tr>
+<tr>
+<td>Größerer Shot bei hohem EC (%)</td>
+<td>25</td>
+<td>Vergrößerung</td>
+</tr>
+<tr>
+<td>Messwert gültig für (s)</td>
+<td>1800</td>
+<td>ältere Messwerte zählen nicht</td>
+</tr>
+<tr>
+<td>Max. Shots eines Auffüll-Laufs</td>
+<td>6</td>
+<td>1–30</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Shot-Länge finden.</strong> Mit dem Standardwert beginnen und die Shot-Liste des Tages ansehen: Sie zeigt VWC vor und nach jedem Shot. Ein Shot sollte den VWC um etwa 1–3 Punkte anheben. Bewegt sich der VWC kaum, ist der Shot zu klein oder die Pause zu kurz, als dass sich das Wasser verteilen kann; springt er um 5 Punkte und mehr, ist der Shot zu groß. Die Menge eines Shots ist der Durchfluss aller Tropfer des Tisches × Shot-Länge; mit Durchflusssensor zeigt die Liste sie gemessen.</p>
+<p><strong>Pause.</strong> Die Pause muss so lang sein, dass sich der Messwert nach einem Shot beruhigt. In Steinwolle sind 10–20 Minuten üblich, in langsam benetzenden Substraten (trockenes Kokos, Torf) länger.</p>
+<h2 id="substrate-sensor">6. Substratfeuchte-Sensor (Sensortyp 70)</h2>
+<p>Der VWC des SMT100 (Feuchte-Modus) ist ab Werk für Mineralböden kalibriert (Topp-Gleichung). In Torf, Kokos, Steinwolle und anderen Substraten zeigt er im feuchten Bereich viel zu wenig: Kokos bei ε = 35 enthält etwa 61 % Wasser, der Werkswert zeigt 48 %. Der Sensortyp <strong>Substratfeuchte</strong> rechnet die Permittivität eines SMT100 im Permittivitäts-Modus in den Wassergehalt des gewählten Substrats um. Der Sensor-Assistent legt ihn an; von Hand in der Sensorliste:</p>
+<ol>
+<li>Den SMT100 im <strong>Permittivitäts-Modus</strong> anlegen (gleiche Modbus-ID wie der Feuchtesensor).</li>
+<li>Einen Sensor vom Typ <em>Substratfeuchte</em> anlegen, Substrat wählen, den Permittivitäts-Sensor und optional einen Temperatursensor im Medium (z. B. den SMT100 im Temperatur-Modus) auswählen.</li>
+<li>Diesen Sensor als VWC-Sensor des Tisches verwenden.</li>
+</ol>
+<p>Substrate: Mineralboden (Werkskalibrierung), Torf, Kokos, Rinde, Perlite, Steinwolle, Living Soil, Grow-Erde, Blumenerde, Sand, Bims, Blähton oder <strong>eigene Werte</strong> (Permittivität des trockenen Substrats und Porosität aus dem Datenblatt).</p>
+<table>
+<thead>
+<tr>
+<th>Substrat</th>
+<th>Porosität φ</th>
+<th>ε Feststoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Torf</td>
+<td>92 %</td>
+<td>2,5</td>
+</tr>
+<tr>
+<td>Kokos</td>
+<td>94 %</td>
+<td>2,5</td>
+</tr>
+<tr>
+<td>Rinde</td>
+<td>80 %</td>
+<td>2,5</td>
+</tr>
+<tr>
+<td>Perlite</td>
+<td>65 %</td>
+<td>3,5</td>
+</tr>
+<tr>
+<td>Steinwolle</td>
+<td>95 %</td>
+<td>5,0</td>
+</tr>
+<tr>
+<td>Living Soil</td>
+<td>65 %</td>
+<td>3,5</td>
+</tr>
+<tr>
+<td>Grow-Erde</td>
+<td>85 %</td>
+<td>3,0</td>
+</tr>
+<tr>
+<td>Blumenerde</td>
+<td>80 %</td>
+<td>3,0</td>
+</tr>
+<tr>
+<td>Sand</td>
+<td>38 %</td>
+<td>4,7</td>
+</tr>
+<tr>
+<td>Bims</td>
+<td>70 %</td>
+<td>5,0</td>
+</tr>
+<tr>
+<td>Blähton</td>
+<td>50 %</td>
+<td>5,0</td>
+</tr>
+</tbody>
+</table>
+<p>Das sind typische Werte. Genauer wird es mit <strong>eigenen Werten</strong>: den Sensor in das trockene Medium stecken, die angezeigte Permittivität eintragen und die Porosität aus dem Datenblatt des Substrats.</p>
+<p><strong>Kalibrierung mit Messpunkten.</strong> Für genaue Werte den Sensor im Sensor-Editor kalibrieren:</p>
+<ol>
+<li>Neben dem Sensor eine Probe bekannten Volumens entnehmen (z. B. einen 100-ml-Stechzylinder) und <em>Messpunkt erfassen</em> drücken; die aktuelle Permittivität (und Temperatur) wird gespeichert.</li>
+<li>Probe wiegen, trocknen (105 °C bis zur Gewichtskonstanz), erneut wiegen. Vol.-% = Gewichtsverlust in g / Volumen in ml × 100.</li>
+<li>Den Wert für den Punkt eintragen.</li>
+</ol>
+<p>Ein Punkt legt die Trockenpermittivität fest. Ab zwei Punkten mit mindestens 5 Vol.-% Abstand wird zusätzlich der Exponent α des Mischmodells angepasst (0,5 = CRIM, 0,33 = Looyenga). Höchstens 6 Punkte. Laut Datenblatt erreicht der SMT100 ±3 % mit der Werkskalibrierung (mineralische Böden) und ±1 % mit einer materialspezifischen Kalibrierung.</p>
+<p><strong>Grenzen</strong> (nach Angaben des Sensorherstellers):</p>
+<ul>
+<li><strong>Temperatur</strong>: Der SMT100 kompensiert die Temperatur nicht. Die Option <em>Wasser-Permittivität mit der Temperatur korrigieren</em> gilt für freies Wasser; an das Medium gebundenes Wasser (in Torf und Kokos ein großer Teil) verhält sich anders. Im Zweifel ausgeschaltet lassen (Standard bei neuen Sensoren).</li>
+<li><strong>Dünger (EC)</strong>: Nährlösung mit 2–4 mS/cm erhöht die gemessene Permittivität deutlich; weder der Sensor noch die Firmware korrigieren das. Mit der verwendeten Nährlösung kalibrieren.</li>
+<li><strong>Einbau</strong>: Das Messfeld reicht etwa 1 Liter weit. Topf oder Matte mit mindestens 1 Liter, mindestens 5 cm Medium um den Sensor; kleine Steinwollwürfel sind zu klein. Keine Luftspalte (Substrat fest an den Sensor andrücken); grobes Material (Kokos-Chips, Blähton) verfälscht. Sensor waagerecht und hochkant einbauen, das schwarze Gehäuse mit dem Temperaturfühler im Medium, kein Kabelstoß unter der Oberfläche. Bei Frost gibt es keine gültige Feuchte.</li>
+</ul>
+<p>Technische Einzelheiten (Modell, Schlüssel <code>psn</code>, <code>tsn</code>, <code>sub</code>, <code>edry</code>, <code>por</code>, <code>alpha</code>, <code>tc</code>, <code>cal</code>): <a href="../irrigation-extensions-de/#substrate-moisture-sensor-type-70">Leckerkennung, Durchfluss-Statistik, Substratsensor, Matter</a>.</p>
+<h2 id="7-im-alltag-die-crop-steering-seite">7. Im Alltag: die Crop-Steering-Seite</h2>
+<p>Die Crop-Steering-Seite (Startseite oder <em>Hauptfunktionen</em>) zeigt je Tisch eine Karte:</p>
+<ul>
+<li><strong>Phase</strong> (Dryback, P1 Sättigung, P2 Erhaltung) mit den Zeiten des Fensters,</li>
+<li><strong>VWC jetzt</strong>, <strong>Ziel / Erhaltung</strong>, <strong>EC Substrat</strong>,</li>
+<li><strong>Shots heute</strong> mit Sekunden je Shot, <strong>Wasser heute</strong> (gemessen am Durchflusssensor oder nur Laufzeit),</li>
+<li><strong>Höchstwert heute</strong> (und des Vortags), <strong>Dryback bisher</strong>,</li>
+<li><strong>Nächster Shot frühestens</strong>,</li>
+<li><strong>Dryback über Nacht</strong> mit der Bewertung unter / im / über dem Ziel,</li>
+<li><strong>Verlauf heute</strong>: VWC-Verlauf des Tages mit Zielband und Shots sowie die Liste der letzten Shots (Uhrzeit, Art P1 / P2 / manuell / Auffüllen, VWC vorher und nachher, Dauer, Menge),</li>
+<li><strong>Dryback und EC, 7 Tage</strong>: Balken des Drybacks über Nacht in % des Tageshöchstwerts, grün im Zielbereich, darunter die EC.</li>
+</ul>
+<p>Warnungen erscheinen auf der Karte: kein gültiger Messwert (keine Shots, bis der Sensor wieder liefert – Sensor und Kabel prüfen), Tisch pausiert, Auffüllen läuft, Controller deaktiviert.</p>
+<p><strong>Eingriffe</strong> je Tisch:</p>
+<table>
+<thead>
+<tr>
+<th>Knopf</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shot jetzt</strong></td>
+<td>sofort ein Shot, auch außerhalb des Fensters. Zählt zu den Shots des Tages und startet die Pause nach einem Shot neu.</td>
+</tr>
+<tr>
+<td><strong>Pausieren bis (Uhrzeit)</strong></td>
+<td>keine Shots bis zur Uhrzeit (heute, oder morgen, wenn die Uhrzeit schon vorbei ist). Die Messung läuft weiter, ein laufendes Auffüllen endet.</td>
+</tr>
+<tr>
+<td><strong>Fortsetzen</strong></td>
+<td>beendet die Pause</td>
+</tr>
+<tr>
+<td><strong>Zum Ziel auffüllen</strong></td>
+<td>Shots im Abstand der Pause, bis der Ziel-VWC erreicht ist, höchstens <em>Max. Shots eines Auffüll-Laufs</em>, auch außerhalb des Fensters. Endet beim Tageswechsel.</td>
+</tr>
+<tr>
+<td><strong>Auffüllen abbrechen</strong></td>
+<td>beendet das Auffüllen</td>
+</tr>
+</tbody>
+</table>
+<p>Lehnt der Controller einen Eingriff ab, nennt die App den Grund: kein gültiger Messwert; der Bewässerungskreis läuft oder steht in der Warteschlange, oder der Controller ist deaktiviert oder pausiert; Shots für heute aufgebraucht; Tisch pausiert; Shot-Länge 0; Ziel schon erreicht; kein Crop-Steering-Tisch; Crop Steering ausgeschaltet; Leck-Sperre aktiv; Warteschlange voll.</p>
+<p>Shots des Tages, Höchstwerte, Pause und die 7-Tage-Historie überstehen einen Neustart (Datei <code>irrigcs.dat</code>). Der Tagesverlauf liegt im RAM (etwa 1,1 KB je Tisch, nur die ersten 16 Tische) und beginnt nach einem Neustart leer.</p>
+<h2 id="8-fehlersuche">8. Fehlersuche</h2>
+<ul>
+<li><strong>Gar keine Shots</strong>: Crop Steering ausgeschaltet (<em>Hauptfunktionen</em>), kein gültiger VWC-Messwert, außerhalb des Fensters, Controller deaktiviert/pausiert, Leck-Sperre oder die Shots für heute aufgebraucht.</li>
+<li><strong>P1 erreicht das Ziel nie</strong>: Shots zu klein, Pause zu kurz, Ziel für das Substrat zu hoch oder <em>Max. Shots pro Tag</em> erreicht. VWC vorher/nachher in der Shot-Liste ansehen.</li>
+<li><strong>VWC springt</strong>: Luftspalte am Sensor, Sensor am Rand der Matte oder ein Tropfer direkt neben dem Sensor.</li>
+<li><strong>VWC in Kokos oder Steinwolle viel zu niedrig</strong>: Der Tisch verwendet den Werks-Feuchtewert des SMT100 statt des Substratfeuchte-Sensors.</li>
+<li><strong>Nacht bleibt unbewertet</strong>: kein Messwert zu Beginn von P1 oder ein manueller Shot vor dem ersten automatischen.</li>
+</ul>
+<h2 id="9-api-cg">9. API (<code>/cg</code>)</h2>
+<p><code>pw</code> = MD5-Hash des Gerätepassworts, <code>json</code> = URL-kodiertes JSON-Objekt (höchstens 6 kB). Die Antwort enthält immer Konfiguration und Stand.</p>
+<table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /cg?pw=...</code></td>
+<td>Konfiguration und Stand</td>
+</tr>
+<tr>
+<td><code>GET /cg?pw=...&amp;json={...}</code></td>
+<td>Konfiguration ersetzen</td>
+</tr>
+<tr>
+<td><code>GET /cg?pw=...&amp;sid=2&amp;shot=1</code></td>
+<td>Shot jetzt</td>
+</tr>
+<tr>
+<td><code>GET /cg?pw=...&amp;sid=2&amp;pause=1080</code></td>
+<td>Pause bis 18:00 (Minute des Tages), <code>pause=-1</code> setzt fort</td>
+</tr>
+<tr>
+<td><code>GET /cg?pw=...&amp;sid=2&amp;fill=1</code></td>
+<td>Zum Ziel auffüllen, <code>fill=0</code> bricht ab</td>
+</tr>
+<tr>
+<td><code>GET /cg?pw=...&amp;sid=2&amp;trace=1</code></td>
+<td>Tagesverlauf und 7-Tage-Historie eines Tisches</td>
+</tr>
+</tbody>
+</table>
+<p>Schlüssel: <code>en</code> (global, 1 = ein), <code>zones</code> (Liste). Je Tisch: <code>sid</code> (Stationsindex ab 0), <code>sn</code> (VWC-Sensor), <code>ec</code> (EC-Sensor, 0 = keiner), <code>p1</code> / <code>p2</code> / <code>p3</code> (Minuten nach Mitternacht, 480 / 660 / 960), <code>vt</code> / <code>vm</code> (45 / 40 %), <code>shot</code> (30 s), <code>gap</code> (900 s), <code>max</code> (20, 0 = keine Grenze), <code>ecm</code> (EC-Grenze, 0 = aus), <code>ecb</code> (25 %), <code>stale</code> (1800 s), <code>str</code> (0 keine, 1 vegetativ, 2 generativ), <code>dbl</code> / <code>dbh</code> (Dryback-Band in %), <code>fmax</code> (6).</p>
+<p>Beispiel: <code>GET /cg?pw=...&amp;json={"en":1,"zones":[{"sid":2,"sn":5,"p1":480,"p2":660,"p3":960,"vt":45,"vm":40,"shot":30,"gap":900,"str":2}]}</code></p>
+<p>Stand je Tisch: <code>ph</code> (0 Dryback, 1 P1, 2 P2), <code>n</code> (Shots heute), <code>ok</code> / <code>vwc</code>, <code>peak</code> / <code>db</code> (Höchstwert und bisheriger Dryback in %-Punkten), <code>next</code> (frühester nächster Shot, Ortszeit als Epoch, 0 = noch keiner), <code>ecok</code> / <code>ecv</code>, <code>pk1</code> (Höchstwert des Vortags), <code>ndb</code> (Dryback über Nacht in %, -1 = unbekannt), <code>dbr</code> (-1 darunter, 0 im Band, 1 darüber, 2 nicht bewertet), <code>pau</code> (pausiert bis, 0 = nicht pausiert), <code>fill</code> (verbleibende Shots eines Auffüll-Laufs).</p>
+<p>Ein Eingriff ergänzt <code>"act":{"sid":2,"r":0}</code>: <code>r</code> = 0 erledigt; 1 kein gültiger Messwert, 2 Bewässerungskreis läuft oder Controller deaktiviert/pausiert, 3 Shots des Tages aufgebraucht, 4 Tisch pausiert, 5 Shot-Länge 0, 6 Ziel schon erreicht, 100 kein Crop-Steering-Tisch, 101 Crop Steering aus, 102 Leck-Sperre, 103 Warteschlange voll.</p>
+<p><code>trace=1</code> liefert <code>vwc</code> (ein Wert je <code>int</code> Minuten ab 0:00, -1 = kein Messwert), <code>shots</code> (<code>[Minute, Art, VWC vorher, VWC nachher, Dauer s, Menge]</code>, Art 1 P1, 2 P2, 3 manuell, 4 Auffüllen; höchstens 32 am Tag, <code>drop</code> zählt den Rest), <code>hist</code> (bis zu 7 Tage <code>[Tag, Dryback über Nacht %, mittlere EC]</code>), <code>tr</code> (0 = für diesen Tisch wird kein Verlauf geführt).</p>
+<p>Siehe auch: <a href="../water-balance-de/">Wasserbilanz</a> · <a href="../irrigation-extensions-de/">Leckerkennung, Durchfluss-Statistik, Matter</a> · <a href="../rs485-pro-kit-de/">RS485-Sensor-Kit</a> · <a href="../pro-api-endpoints-de/">API-Ergänzung</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../custom.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

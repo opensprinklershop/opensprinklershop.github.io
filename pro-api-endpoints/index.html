@@ -61,7 +61,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
                   </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">API and platform addendum</a>
     <ul class="current">
@@ -143,7 +147,7 @@
               
                 <h1 id="opensprinklerpro-api-and-platform-addendum">OpenSprinklerPro API and platform addendum</h1>
 <p>This addendum documents firmware endpoints and platform details that were added after the original 2.2.1 manual pages.</p>
-<p>The OpenSprinklerShop firmware, including OpenSprinklerPro, uses its own firmware version numbering independent of upstream OpenSprinkler releases. Current OpenSprinklerShop firmware version: <strong>2.4.0(230)</strong>.</p>
+<p>The OpenSprinklerShop firmware, including OpenSprinklerPro, uses its own firmware version numbering independent of upstream OpenSprinkler releases. Current OpenSprinklerShop firmware version: <strong>2.4.0(231)</strong>.</p>
 <h2 id="platform-corrections">Platform corrections</h2>
 <table>
 <thead>
@@ -197,7 +201,7 @@
 <tr>
 <td><code>/wb</code>, <code>/lk</code>, <code>/cg</code>, <code>/fs</code></td>
 <td>ESP32, OSPi</td>
-<td>Water balance per zone, leak detection, crop steering, flow statistics per station. Not on the ESP8266. See <a href="../irrigation-extensions/">Water balance, leak detection, flow statistics and crop steering</a>.</td>
+<td>Water balance per zone, leak detection, crop steering, flow statistics per station. Not on the ESP8266. See <a href="../water-balance/">Water balance</a>, <a href="../crop-steering/">Crop steering</a> and <a href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>.</td>
 </tr>
 <tr>
 <td><code>/bd</code>, <code>/bs</code>, <code>/bc</code></td>
@@ -250,7 +254,7 @@
 </tbody>
 </table>
 <h2 id="water-balance-leak-detection-crop-steering-flow-statistics-firmware-240231-and-later-esp32-and-ospi">Water balance, leak detection, crop steering, flow statistics (firmware 2.4.0(231) and later, ESP32 and OSPi)</h2>
-<p>All four are off until configured; keys, defaults and state fields are described in <a href="../irrigation-extensions/">irrigation-extensions.md</a> (<a href="../irrigation-extensions-de/">German</a>).</p>
+<p>All four are off until configured; keys, defaults and state fields are described in <a href="../water-balance/">Water balance</a>, <a href="../crop-steering/">Crop steering</a> and <a href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>.</p>
 <table>
 <thead>
 <tr>
@@ -269,7 +273,7 @@
 </tr>
 <tr>
 <td><code>GET /cg?pw=...</code></td>
-<td>Crop steering by VWC/EC: zones, phases and shot counters. <code>&amp;json={...}</code> replaces the configuration.</td>
+<td>Crop steering by VWC/EC: zones, phases and shot counters. <code>&amp;json={...}</code> replaces the configuration.  <code>&amp;sid=n&amp;shot=1</code> shot now, <code>&amp;pause=&lt;minute of day&gt;</code> / <code>pause=-1</code> pause and resume, <code>&amp;fill=1</code> / <code>fill=0</code> fill to target, <code>&amp;trace=1</code> course of the day and 7-day history of one table.</td>
 </tr>
 <tr>
 <td><code>GET /fs?pw=...&amp;hist=n</code> or <code>&amp;start=..&amp;end=..[&amp;sid=n]</code></td>
@@ -571,7 +575,7 @@ package at the end of phase 2; <code>manifest.json</code> carries <code>ui_url</
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../irrigation-extensions/" class="btn btn-neutral float-left" title="Water balance, leak detection, crop steering"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../irrigation-extensions/" class="btn btn-neutral float-left" title="Leak detection, flow statistics, Matter"><span class="icon icon-circle-arrow-left"></span> Previous</a>
         <a href="../mcp-server/" class="btn btn-neutral float-right" title="MCP Server">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 

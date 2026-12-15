@@ -61,7 +61,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
                   </li>
@@ -280,6 +284,14 @@ Adresse. Empfohlene Belegung:</p>
 <li>Neue Adresse in <strong>Modbus-ID</strong> eintragen und <strong>Legen Sie die SMT100-Modbus-ID fest</strong> (Set SMT100 Modbus ID) drücken, bestätigen.</li>
 <li>Sensorkabel mit der Adresse beschriften, nächsten Sensor anschließen, wiederholen.</li>
 </ol>
+<div class="admonition tip">
+<p class="admonition-title">Ab Firmware 2.4.0(231): Adresse eines einzelnen Sensors ändern</p>
+<p>Ein Sensor mit bekannter aktueller Adresse lässt sich umadressieren, während die anderen
+Sensoren angeschlossen bleiben: mit dem <strong>Sensor-Assistenten</strong> der App (Auswahl <em>Sensor hat eine
+bekannte Adresse</em>) oder <code>/sa?pw=...&amp;nr=&lt;Sensor&gt;&amp;id=&lt;neu&gt;&amp;from=&lt;aktuell&gt;</code>. Nur der Rundruf für einen
+Sensor im Werkszustand oder mit unbekannter Adresse verlangt weiterhin, dass er allein am Bus hängt.
+Für den SMT100 im Substrat legt der Assistent auch den Substratfeuchte-Sensor an, siehe <a href="../crop-steering-de/">Crop Steering</a>.</p>
+</div>
 <h3 id="52-sensoren-anlegen">5.2 Sensoren anlegen</h3>
 <table>
 <thead>

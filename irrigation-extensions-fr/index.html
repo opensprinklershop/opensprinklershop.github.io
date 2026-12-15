@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://opensprinklershop.github.io/irrigation-extensions-fr/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Détection de fuites, statistiques de débit, capteur de substrat et Matter - OpenSprinkler Shop Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "D\u00e9tection de fuites, statistiques de d\u00e9bit, capteur de substrat et Matter";
+        var mkdocs_page_input_path = "irrigation-extensions-fr.md";
+        var mkdocs_page_url = "/irrigation-extensions-fr/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> OpenSprinkler Shop Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Base Manual v2.2.1(4)</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../2.2.1/221_4_manual/">User Manual</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../2.2.1/221_4_api/">API Reference</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">OpenSprinklerPro Extensions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../opensprinklerpro/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../zigbee/">Zigbee Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../analog-sensor-config/">Analog Sensor Config</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">MCP and AI</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mcp-server/">MCP Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ai-programming/">AI Program Creation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../sensor-automation/">Sensor Automation</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../rainmaker-provisioning/">RainMaker Provisioning</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fyta-sensors/">FYTA Sensors</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Archived</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../archive/">Previous Manuals and API docs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../faq/">FAQ</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">OpenSprinkler Shop Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Détection de fuites, statistiques de débit, capteur de substrat et Matter</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware/edit/master/docs/irrigation-extensions-fr.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="detection-de-fuites-statistiques-de-debit-capteur-de-substrat-et-matter">Détection de fuites, statistiques de débit, capteur de substrat et Matter</h1>
+<p>Le <strong>bilan hydrique</strong> et le <strong>Crop Steering</strong> ont leurs propres pages : <a href="../water-balance-fr/">Bilan hydrique par zone</a> et <a href="../crop-steering-fr/">Crop Steering</a>. Cette page décrit les autres extensions de la 2.4.0(231) ainsi que les détails techniques du capteur d'humidité du substrat.</p>
+<p>Firmware 2.4.0(231) et ultérieur, <strong>ESP32 (OpenSprinkler Pro) et OSPi/Linux</strong>. Non disponible sur l'ESP8266 (OS 3.x), sauf pour le volume d'eau dans le journal des stations.</p>
+<p>Toutes les fonctions sont <strong>désactivées tant qu'elles ne sont pas configurées</strong>. Une mise à jour conserve les programmes, les options et les journaux ; sans configuration, le contrôleur se comporte exactement comme avant. La configuration est enregistrée dans <code>irrig.json</code>, l'état du bilan hydrique dans <code>irrigst.dat</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Versions</p>
+<p><strong>Firmware :</strong> 2.4.0(231) et ultérieur. <strong>App :</strong> les pages présentées ci-dessous sont fournies avec la version de l'app qui suit la 2.4.236. Les entrées de menu n'apparaissent que si le contrôleur prend en charge les fonctions. Testé sur un ESP32-C5 (OpenSprinkler Pro) ; OSPi a seulement été compilé.</p>
+</div>
+<h2 id="utilisation-de-lapp">Utilisation de l'app</h2>
+<ul>
+<li><strong>Fonctions principales</strong> (menu latéral → <strong>Avancé</strong> → <em>Fonctions principales</em>) : sélectionnez <em>Zones et programmes</em>, <em>Crop Steering</em>, <em>Bilan hydrique</em> et <em>Capteurs</em>. Ce choix active ou désactive le bilan hydrique et le Crop Steering dans le contrôleur et détermine ce que la page de démarrage affiche ; le bilan hydrique et le Crop Steering s'ouvrent depuis la page de démarrage.</li>
+<li><strong>Détection de fuites</strong> : menu latéral → <strong>Avancé</strong> → <em>Détection de fuites</em>.</li>
+<li><strong>Consommation d'eau par circuit</strong> : menu en bas à droite de la page de démarrage.</li>
+<li><strong>Configuration du Crop Steering</strong> : depuis la page Crop Steering (<em>Configurer les tables et les phases</em>) ; seulement avec un firmware sans la page Crop Steering, l'entrée se trouve dans le menu latéral.</li>
+</ul>
+<p>Les captures d'écran montrent l'interface utilisateur allemande.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Vue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Détection de fuites</strong> : état actuel, seuils, délais, actions</td>
+<td><img alt="Détection de fuites" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-leak.png" /></td>
+</tr>
+<tr>
+<td>Alarme avec <strong>acquittement</strong> (exemple)</td>
+<td><img alt="Alarme de fuite" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-leak-alarm.png" /></td>
+</tr>
+<tr>
+<td><strong>Consommation d'eau par circuit</strong> : exécutions, durée, volume et débit moyen (valeurs d'exemple)</td>
+<td><img alt="Consommation d'eau" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-water-use.png" /></td>
+</tr>
+<tr>
+<td>Journal : colonne <em>volume d'eau</em> avec le volume mesuré par exécution</td>
+<td><img alt="Journal" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-log-volume.png" /></td>
+</tr>
+<tr>
+<td>Variante Matter : types d'appareil dans la boîte de dialogue Matter (exemple)</td>
+<td><img alt="Options Matter" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-matter-options.png" /></td>
+</tr>
+</tbody>
+</table>
+<p>Tout peut aussi être configuré sans l'app avec les appels d'API ci-dessous (<code>pw</code> = hash MD5 du mot de passe de l'appareil, <code>json</code> = objet JSON encodé en URL). Chaque appel répond avec la configuration et l'état actuel de sa section.</p>
+<h2 id="1-volume-deau-et-debit-par-station-jl-fs">1. Volume d'eau et débit par station (<code>/jl</code>, <code>/fs</code>)</h2>
+<p>Nécessite un capteur de débit sur SN1 (option « Type du capteur 1 » = débit).</p>
+<p>Les enregistrements de station du journal (<code>/jl</code>) reçoivent un sixième champ avec le volume mesuré de l'exécution :</p>
+<pre><code>[program, station, duration, end time, flow rate, volume]
+[3,5,600,1765000000, 4.25,42.00]
+</code></pre>
+<ul>
+<li><code>flow rate</code> : impulsions par minute, comme avant (à multiplier par le volume par impulsion).</li>
+<li><code>volume</code> : impulsions de l'exécution entière multipliées par le volume par impulsion, dans l'unité de débit configurée sur le contrôleur (litres ou gallons). La phase de remplissage des conduites est incluse. Les enregistrements écrits par un firmware plus ancien ont cinq champs.</li>
+<li>Lorsque plusieurs stations fonctionnent en même temps, le compteur ne peut pas les distinguer ; le volume est imputé à la station mise en marche en dernier, les autres reçoivent <code>0.00</code>.</li>
+<li>MQTT : le message <code>station/&lt;n&gt;</code> pour « off » contient en plus <code>"volume"</code>.</li>
+</ul>
+<p>Totaux par station et par période :</p>
+<p><code>GET /fs?pw=...&amp;hist=30</code> (les 30 derniers jours) ou <code>GET /fs?pw=...&amp;start=&lt;epoch&gt;&amp;end=&lt;epoch&gt;</code> (jours entiers), avec en option <code>&amp;sid=&lt;station&gt;</code>.</p>
+<pre><code class="language-json">{&quot;start&quot;:1762387200,&quot;end&quot;:1765065599,&quot;fpr&quot;:100,
+ &quot;stations&quot;:[{&quot;sid&quot;:0,&quot;n&quot;:12,&quot;dur&quot;:7200,&quot;vol&quot;:504.00,&quot;avg&quot;:4.20,&quot;est&quot;:0}],
+ &quot;total&quot;:{&quot;n&quot;:12,&quot;dur&quot;:7200,&quot;vol&quot;:504.00}}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n</code></td>
+<td>nombre d'exécutions</td>
+</tr>
+<tr>
+<td><code>dur</code></td>
+<td>durée de fonctionnement en secondes</td>
+</tr>
+<tr>
+<td><code>vol</code></td>
+<td>volume d'eau dans l'unité de débit</td>
+</tr>
+<tr>
+<td><code>avg</code></td>
+<td>débit moyen, volume par minute</td>
+</tr>
+<tr>
+<td><code>est</code></td>
+<td>exécutions sans champ de volume (firmware plus ancien) ; leur volume est estimé à partir du débit × durée</td>
+</tr>
+<tr>
+<td><code>fpr</code></td>
+<td>débit par impulsion × 100, comme dans <code>/jo</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-detection-de-fuites-lk">2. Détection de fuites (<code>/lk</code>)</h2>
+<p>Nécessite un capteur de débit sur SN1. Le firmware disposait déjà de trois contrôles, qui restent inchangés : alerte de débit par station (valeur de consigne <code>/cs</code>), « pas de débit » 10 s après l'ouverture d'une vanne, et « rupture de conduite » lorsqu'une seule impulsion arrive 10 s après la fermeture de la dernière vanne. Les nouveautés sont les seuils, les délais et les actions :</p>
+<table>
+<thead>
+<tr>
+<th>Clé</th>
+<th>Par défaut</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>en</code></td>
+<td>0</td>
+<td>1 = détection de fuites active</td>
+</tr>
+<tr>
+<td><code>ithr</code></td>
+<td>0</td>
+<td>seuil au repos : débit toléré (volume par minute) lorsque toutes les vannes sont fermées ; 0 = désactivé. S'il est défini, il remplace l'ancien contrôle « rupture de conduite » à une impulsion.</td>
+</tr>
+<tr>
+<td><code>idly</code></td>
+<td>120</td>
+<td>secondes d'attente après la fermeture de la dernière vanne (les conduites se vident, la pression se stabilise)</td>
+</tr>
+<tr>
+<td><code>iwin</code></td>
+<td>300</td>
+<td>fenêtre de mesure en secondes ; le débit moyen sur la fenêtre est comparé à <code>ithr</code></td>
+</tr>
+<tr>
+<td><code>hi</code></td>
+<td>0</td>
+<td>dépassement autorisé par rapport au débit appris de la station, en pourcentage ; 0 = désactivé</td>
+</tr>
+<tr>
+<td><code>lo</code></td>
+<td>0</td>
+<td>déficit autorisé par rapport au débit appris de la station, en pourcentage ; 0 = désactivé</td>
+</tr>
+<tr>
+<td><code>ddly</code></td>
+<td>180</td>
+<td>secondes pendant lesquelles ignorer le débit après l'ouverture ou la fermeture d'une vanne (la valeur juste après l'ouverture est inutilisable)</td>
+</tr>
+<tr>
+<td><code>hold</code></td>
+<td>30</td>
+<td>l'écart doit persister pendant ce nombre de secondes</td>
+</tr>
+<tr>
+<td><code>act</code></td>
+<td>0</td>
+<td>bits d'action : 1 = fermer la ou les zones en cours en cas d'écart, 2 = arrêter toutes les stations (les vannes maîtresses se ferment avec elles), 4 = verrouillage : aucun programme ne démarre tant que l'alarme n'est pas acquittée</td>
+</tr>
+</tbody>
+</table>
+<p>Exemple : <code>GET /lk?pw=...&amp;json={"en":1,"ithr":0.5,"hi":30,"lo":60,"act":5}</code></p>
+<p>Le débit appris d'une station est la valeur que le contrôleur conserve déjà par station (<code>favg</code> dans <code>/jn</code>, moyenne des dernières exécutions). Une station sans valeur apprise n'est pas contrôlée ; lorsque plusieurs stations sont ouvertes, les valeurs apprises sont additionnées. Une exécution qui s'est terminée par une alarme n'est pas apprise.</p>
+<p>Les notifications utilisent les canaux existants et les commutateurs d'événements existants (MQTT, e-mail, IFTTT, notifications de l'app) :</p>
+<ul>
+<li>fuite au repos : événement « rupture de conduite » (<code>NOTIFY_PIPE_BURST</code>), sujet MQTT <code>alert/pipe_burst</code> avec <code>{"flow_pulses":n,"flow_rate":x.xx}</code></li>
+<li>écart : événement « alerte de débit » (<code>NOTIFY_FLOW_ALERT</code>), sujet MQTT <code>station/&lt;n&gt;/alert/flow</code> avec <code>{"flow_rate":x.xx,"learned":y.yy,"deviation":"high"|"low"}</code></li>
+</ul>
+<p>État (<code>st</code>) : <code>alarm</code> (0 aucune, 1 au repos, 2 trop élevé, 3 trop bas), <code>lock</code>, <code>sid</code>, <code>t</code>, <code>rate</code>, <code>idle</code> (débit de la dernière fenêtre au repos), <code>exp</code>/<code>cur</code> (débit attendu et mesuré actuellement), <code>flow</code> (1 = capteur de débit configuré). <code>GET /lk?pw=...&amp;clr=1</code> efface l'alarme et le verrouillage. Le verrouillage est conservé en RAM ; un redémarrage l'efface.</p>
+<h2 id="3-bilan-hydrique-par-zone-wb">3. Bilan hydrique par zone (<code>/wb</code>)</h2>
+<p>Bilan hydrique quotidien du sol selon FAO-56 par zone ; les programmes avec ajustement météo ignorent une zone gérée tant que l'épuisement est inférieur au seuil et la rechargent sinon exactement. Guide, valeurs indicatives, exemple détaillé et API : <strong><a href="../water-balance-fr/">Bilan hydrique par zone</a></strong>.</p>
+<h2 id="4-crop-steering-cg">4. Crop Steering (<code>/cg</code>)</h2>
+<p>Irrigation selon l'humidité du substrat (VWC) dans les phases P1 saturation, P2 entretien et dryback, avec stratégie (végétatif/génératif), interventions, déroulement de la journée et historique sur 7 jours. Guide, assistant de capteur et API : <strong><a href="../crop-steering-fr/">Crop Steering</a></strong>.</p>
+<h2 id="substrate-moisture-sensor-type-70">Humidité du substrat à partir de la permittivité (type de capteur 70)</h2>
+<p>Utilisation du point de vue du cultivateur, substrats, étalonnage et installation : <a href="../crop-steering-fr/#substrate-sensor">Crop Steering, section 6</a>. Ici, les clés et le modèle.</p>
+<p>Le VWC du SMT100 (mode humidité) est étalonné en usine pour les sols minéraux (équation de Topp). Dans la tourbe, la fibre de coco, la laine de roche et d'autres milieux de culture, il lit beaucoup trop bas dans la plage humide : la coco à ε = 35 contient environ 61 % d'eau, la valeur d'usine affiche 48 %. Pour le Crop Steering sur substrats, utilisez le type de capteur <strong>« Humidité du substrat à partir de la permittivité »</strong> et saisissez son numéro comme <code>sn</code>.</p>
+<p>Configuration dans l'app (ajout d'un capteur) :</p>
+<ol>
+<li>Ajoutez aussi le SMT100 en <strong>mode permittivité</strong> (même ID Modbus que le capteur d'humidité).</li>
+<li>Ajoutez un capteur de type <em>Humidité du substrat à partir de la permittivité</em>, choisissez le substrat, sélectionnez le capteur de permittivité et, facultativement, un capteur de température dans le milieu (p. ex. le SMT100 en mode température).</li>
+<li>Utilisez ce capteur comme capteur VWC de la zone de Crop Steering.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Clé (<code>/sc</code>)</th>
+<th>Par défaut</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>psn</code></td>
+<td>–</td>
+<td>numéro du capteur de permittivité (obligatoire)</td>
+</tr>
+<tr>
+<td><code>tsn</code></td>
+<td>0</td>
+<td>numéro d'un capteur de température dans le milieu (°C ou °F), 0 = 20 °C</td>
+</tr>
+<tr>
+<td><code>sub</code></td>
+<td>2</td>
+<td>substrat : 0 sol minéral (étalonnage d'usine), 1 tourbe, 2 fibre de coco, 3 écorce, 4 perlite, 5 laine de roche, 6 sol vivant, 7 terreau de culture, 8 terreau, 9 sable, 10 pierre ponce, 11 argile expansée, 255 personnalisé</td>
+</tr>
+<tr>
+<td><code>edry</code></td>
+<td>1.1</td>
+<td>seulement <code>sub=255</code> : permittivité du milieu sec</td>
+</tr>
+<tr>
+<td><code>por</code></td>
+<td>90</td>
+<td>seulement <code>sub=255</code> : porosité en %, borne supérieure du VWC</td>
+</tr>
+<tr>
+<td><code>alpha</code></td>
+<td>0.5</td>
+<td>exposant α du modèle de mélange, 0,05 ≤ |α| ≤ 1. 0,5 = CRIM, 0,33 = Looyenga</td>
+</tr>
+<tr>
+<td><code>tc</code></td>
+<td>1</td>
+<td>1 = la permittivité de l'eau suit la température de <code>tsn</code>, 0 = 20 °C fixe. Une configuration existante sans la clé conserve la correction ; l'app crée les nouveaux capteurs avec 0</td>
+</tr>
+<tr>
+<td><code>cal</code></td>
+<td>vide</td>
+<td>points d'étalonnage <code>ε:VWC[:T];…</code>, 6 au maximum. Vide = aucun</td>
+</tr>
+</tbody>
+</table>
+<p>En lecture seule dans <code>/sl</code> : <code>fa</code>, <code>fed</code>, <code>fn</code> = exposant, permittivité sèche et nombre de points d'étalonnage avec lesquels la conversion fonctionne.</p>
+<p>Modèle (mélange CRIM) : θ = (√ε − √ε_dry) / (√ε_water(T) − 1), limité à 0 … porosité. La pente ne dépend que de l'eau (ε_water = 80,1 à 20 °C, dépendant de la température selon Malmberg &amp; Maryott) ; le milieu intervient par ε_dry = ((1 − φ)·√ε_solid + φ)² et la porosité φ.</p>
+<table>
+<thead>
+<tr>
+<th>Substrat</th>
+<th>Porosité φ</th>
+<th>ε solide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tourbe</td>
+<td>92 %</td>
+<td>2,5</td>
+</tr>
+<tr>
+<td>Fibre de coco</td>
+<td>94 %</td>
+<td>2,5</td>
+</tr>
+<tr>
+<td>Écorce</td>
+<td>80 %</td>
+<td>2,5</td>
+</tr>
+<tr>
+<td>Perlite</td>
+<td>65 %</td>
+<td>3,5</td>
+</tr>
+<tr>
+<td>Laine de roche</td>
+<td>95 %</td>
+<td>5,0</td>
+</tr>
+<tr>
+<td>Sol vivant</td>
+<td>65 %</td>
+<td>3,5</td>
+</tr>
+<tr>
+<td>Terreau de culture</td>
+<td>85 %</td>
+<td>3,0</td>
+</tr>
+<tr>
+<td>Terreau</td>
+<td>80 %</td>
+<td>3,0</td>
+</tr>
+<tr>
+<td>Sable</td>
+<td>38 %</td>
+<td>4,7</td>
+</tr>
+<tr>
+<td>Pierre ponce</td>
+<td>70 %</td>
+<td>5,0</td>
+</tr>
+<tr>
+<td>Argile expansée</td>
+<td>50 %</td>
+<td>5,0</td>
+</tr>
+</tbody>
+</table>
+<p>Ce sont des valeurs typiques. Pour une meilleure précision, utilisez <strong>Personnalisé</strong> : placez la sonde dans le milieu sec, saisissez la permittivité affichée comme <code>edry</code> et la porosité d'après la fiche technique du substrat comme <code>por</code>. Affinez avec la correction linéaire du capteur (<code>lscale</code>/<code>loffset</code>). Une salinité (CE) élevée augmente la permittivité mesurée et donc l'humidité affichée.</p>
+<p>Certaines interfaces SMT100 fournissent la permittivité sous forme de valeur de registre (ε × 100, p. ex. 624 au lieu de 6,24) ; les valeurs de 100 et plus sont automatiquement divisées par 100. La valeur brute <code>nativedata</code> du capteur de substrat est ε × 100.</p>
+<h3 id="modele-de-melange-etalonnage-et-limites">Modèle de mélange, étalonnage et limites</h3>
+<p>CRIM est le cas α = ½ de la loi de puissance ε^α = θ·ε_water^α + (1 − φ)·ε_solid^α + (φ − θ) (Kaatze/Hübner, <em>Electromagnetic Moisture Measurement</em>, 2016, éq. 176/177), résolue : θ = (ε^α − ε_dry^α) / (ε_water^α − 1). Aucun modèle fixe ne convient à tous les milieux. C'est pourquoi α peut être réglé et le capteur peut être étalonné avec des points mesurés :</p>
+<ol>
+<li>Prélevez un échantillon de volume connu (par exemple une carotte de 100 ml) et notez la mesure – « enregistrer le point de mesure » dans l'app.</li>
+<li>Pesez l'échantillon, séchez-le (105 °C jusqu'à poids constant), pesez-le de nouveau. Vol. % = perte de poids en g / volume en ml × 100.</li>
+<li>Saisissez la valeur du point.</li>
+</ol>
+<p>Un point fixe la permittivité sèche (la courbe passe par le point). À partir de deux points distants d'au moins 5 vol. %, α est aussi ajusté (recherche 0,20 … 1,00, moindres carrés). Un point au-dessus du volume des pores du préréglage déplace la borne supérieure. Avec des points, « sol minéral » utilise aussi la loi de puissance au lieu de Topp. Selon la fiche technique, le SMT100 atteint ±3 % avec l'étalonnage d'usine (sols minéraux) et ±1 % avec un étalonnage spécifique au matériau.</p>
+<p>Limites, selon les indications du fabricant :</p>
+<ul>
+<li><strong>Température</strong> : le SMT100 ne compense pas la température. La correction <code>tc</code> vaut pour l'eau libre ; l'eau liée au milieu (en grande partie dans la tourbe et la coco) se comporte différemment, une compensation générale n'existe pas. En cas de doute, utilisez <code>tc=0</code>.</li>
+<li><strong>Conductivité</strong> : une solution nutritive de 2 à 4 mS/cm augmente nettement la permittivité mesurée ; ni le capteur ni le firmware ne corrigent cela. Étalonnez avec la solution nutritive utilisée.</li>
+<li><strong>Installation</strong> : le champ de mesure atteint environ 1 litre. Pot ou sac d'au moins 1 litre, au moins 5 cm de milieu autour du capteur ; les petits cubes de laine de roche sont trop petits. Pas de poches d'air ; les matériaux grossiers (copeaux de coco, argile expansée) faussent la mesure. Montez le capteur horizontalement et sur la tranche, le boîtier noir avec la sonde de température à l'intérieur du milieu, aucun raccord de câble sous la surface. Pas d'humidité valide en cas de gel.</li>
+</ul>
+<h2 id="5-matter-jm-variante-de-firmware-matter-uniquement">5. Matter (<code>/jm</code>, variante de firmware Matter uniquement)</h2>
+<p>La variante Matter exposait déjà chaque station comme Water Valve, les programmes comme On/Off Plug-in Unit et les capteurs d'humidité du sol comme Humidity Sensor. Nouvelles options, définies avec <code>GET /jm?pw=...&amp;stn=0|1&amp;flow=0|1&amp;irr=0|1</code> et actives après un redémarrage :</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stn=1</code></td>
+<td>stations comme On/Off Plug-in Unit au lieu de Water Valve, pour les contrôleurs qui n'affichent pas le type d'appareil Water Valve</td>
+</tr>
+<tr>
+<td><code>flow=1</code></td>
+<td>point d'accès supplémentaire Flow Sensor (Flow Measurement en 0,1 m³/h, calculé à partir du capteur de débit ; suppose que l'unité de débit est le litre)</td>
+</tr>
+<tr>
+<td><code>irr=1</code></td>
+<td>point d'accès supplémentaire avec le type d'appareil Matter 1.5 Irrigation System (0x0040) ; les points d'accès Water Valve et Flow Sensor y sont rattachés comme parties. Pas avec <code>stn=1</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Le type d'appareil Matter 1.5 Soil Sensor n'est pas encore proposé : la version d'esp-matter des bibliothèques de compilation actuelles ne prend pas en charge le cluster Soil Measurement. Chaque option nécessite l'un des 15 points d'accès dynamiques.</p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../custom.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

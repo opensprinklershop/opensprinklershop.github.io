@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://opensprinklershop.github.io/water-balance/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Water balance - OpenSprinkler Shop Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Water balance";
+        var mkdocs_page_input_path = "water-balance.md";
+        var mkdocs_page_url = "/water-balance/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> OpenSprinkler Shop Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Base Manual v2.2.1(4)</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../2.2.1/221_4_manual/">User Manual</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../2.2.1/221_4_api/">API Reference</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">OpenSprinklerPro Extensions</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../opensprinklerpro/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../zigbee/">Zigbee Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../analog-sensor-config/">Analog Sensor Config</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Water balance</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-how-it-works">1. How it works</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-data-sources">2. Data sources</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-setting-up-in-the-app">3. Setting up in the app</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-zone-data-and-how-to-find-good-values">4. Zone data and how to find good values</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-example">5. Example</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-checking-and-troubleshooting">6. Checking and troubleshooting</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-api-wb">7. API (/wb)</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">MCP and AI</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mcp-server/">MCP Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ai-programming/">AI Program Creation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../sensor-automation/">Sensor Automation</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../rainmaker-provisioning/">RainMaker Provisioning</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fyta-sensors/">FYTA Sensors</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Archived</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../archive/">Previous Manuals and API docs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../faq/">FAQ</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">OpenSprinkler Shop Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">OpenSprinklerPro Extensions</li>
+      <li class="breadcrumb-item active">Water balance</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware/edit/master/docs/water-balance.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="water-balance-per-zone-fao-56">Water balance per zone (FAO-56)</h1>
+<p>Firmware 2.4.0(231) and later, <strong>ESP32 (OpenSprinkler Pro) and OSPi/Linux</strong>. Not available on the ESP8266 (OS 3.x).</p>
+<p>The water balance waters a zone only when its soil actually needs water, and then exactly as much as it has lost. Instead of scaling a fixed run time by a weather percentage, the controller keeps a daily account of the water in the root zone of every managed zone: evaporation is debited, rain and irrigation are credited.</p>
+<div class="admonition note">
+<p class="admonition-title">Versions</p>
+<p><strong>Firmware:</strong> 2.4.0(231) and later. <strong>App:</strong> the pages shown below come with the app version following 2.4.236. They only appear when the controller supports the water balance. Tested on an ESP32-C5 (OpenSprinkler Pro); OSPi was only compiled.</p>
+</div>
+<p>The water balance is <strong>off until it is configured</strong>. Without configuration the controller behaves exactly as before.</p>
+<h2 id="1-how-it-works">1. How it works</h2>
+<p>Think of the root zone as a tank. When it is full, the soil holds as much water as it can (field capacity). Plants and sun empty it day by day; rain and irrigation fill it again.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TAW</strong> (total available water)</td>
+<td>Size of the tank in mm: the water between field capacity and wilting point within the root depth. TAW = (field capacity − wilting point) / 100 × root depth.</td>
+</tr>
+<tr>
+<td><strong>Depletion</strong></td>
+<td>How much is missing from a full tank, in mm. 0 mm = field capacity.</td>
+</tr>
+<tr>
+<td><strong>ET0</strong></td>
+<td>Reference evapotranspiration in mm/day: how much water a short, well-watered grass surface loses to sun, warmth, wind and dry air.</td>
+</tr>
+<tr>
+<td><strong>Kc</strong></td>
+<td>Crop coefficient: the water use of your planting relative to ET0 (lawn about 0.8).</td>
+</tr>
+<tr>
+<td><strong>MAD</strong> (allowed depletion)</td>
+<td>Threshold in percent of TAW. Below it the plants still find enough water and the zone is skipped.</td>
+</tr>
+</tbody>
+</table>
+<p>Every day at local midnight each zone is settled:</p>
+<pre><code>depletion(new) = depletion + ET0 × Kc − rain × effective share − irrigation × efficiency
+</code></pre>
+<p>limited to 0 … TAW. Rain above field capacity runs off or drains away; it is not stored.</p>
+<p>When a <strong>program with weather adjustment enabled</strong> starts, every zone managed by the water balance is decided individually:</p>
+<ul>
+<li>depletion <strong>below</strong> MAD × TAW → the zone is <strong>skipped</strong>,</li>
+<li>otherwise it runs <strong>depletion / (precipitation rate × efficiency)</strong>, so that the tank is full again, at most <code>max</code> percent of the time programmed for it.</li>
+</ul>
+<p>For these zones the balance replaces the percentage scaling (weather and sensor program adjustment), so rain and evaporation are not counted twice. A watering restriction still applies. Programs without weather adjustment, manual runs and run-once programs are not changed. Zones that are not in the water balance keep the normal weather adjustment.</p>
+<div class="admonition warning">
+<p class="admonition-title">The programmed time is the upper limit</p>
+<p>With the default <code>max</code> = 100 % a zone never runs longer than its programmed time. Set the time in the program to the longest run you would accept, for example 60 or 90 minutes for a lawn, not the 20 minutes you would water every day. Otherwise the balance cannot refill the deficit in one run and catches up over the following days.</p>
+</div>
+<h2 id="2-data-sources">2. Data sources</h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Source</th>
+<th>Fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ET0</td>
+<td>a sensor that delivers ET0 in mm/day, e.g. sensor type 109 <em>Weather service ETO</em></td>
+<td>without ET0 sensor: daily minimum and maximum of an air temperature sensor, ET0 after Hargreaves-Samani (needs the device location for the latitude); else a fixed default ET0</td>
+</tr>
+<tr>
+<td>Rain</td>
+<td>a sensor that delivers the rain of the day in mm, e.g. type 106; the highest value of the day counts</td>
+<td>entered by hand for today</td>
+</tr>
+<tr>
+<td>Irrigation</td>
+<td>run time × precipitation rate of the zone</td>
+<td>with area and flow sensor: metered litres / area (1 l/m² = 1 mm)</td>
+</tr>
+<tr>
+<td>Soil moisture (optional)</td>
+<td>VWC sensor in %, e.g. Truebner SMT100</td>
+<td>model only</td>
+</tr>
+</tbody>
+</table>
+<p>A soil moisture sensor corrects the model: the depletion is computed from the reading as (field capacity − VWC) / 100 × root depth and mixed with the model according to its weight (100 % = sensor only). Readings older than 6 hours are ignored. Right after a restart the modelled depletion is used until the sensor has been read again.</p>
+<p>Values collected during the day (ET0, rain, temperature range) and the depletion of every zone survive a restart (file <code>irrigst.dat</code>).</p>
+<h2 id="3-setting-up-in-the-app">3. Setting up in the app</h2>
+<ol>
+<li>Side menu → <strong>Advanced</strong> → <strong>Main Functions</strong>: select <em>Water Balance</em>. This switches the water balance on in the controller (same as the checkbox <em>Enable water balance</em> on its page) and shows it on the start page. You can also choose the position on the start page or make it the only main function.</li>
+<li>
+<p>Open the <strong>Water Balance</strong> page (start page or <em>Main Functions</em>). Under <strong>Settings</strong> choose the data sources:</p>
+<ul>
+<li><strong>ET0 sensor (mm/day)</strong>, <strong>Rain sensor (mm per day)</strong>,</li>
+<li><strong>Air temperature sensor (fallback)</strong> for days without ET0 sensor value,</li>
+<li><strong>Default ET0 (mm/day)</strong> for days without any source (0 = no evaporation on such days),</li>
+<li><strong>Effective rain (%)</strong>, default 80.</li>
+</ul>
+<p>Then <strong>Save</strong>.
+3. <strong>Add Zone</strong> for every station the balance should manage and fill in the zone data (section 4).
+4. Check that the programs which water these zones have <strong>weather adjustment</strong> switched on, and set their run times as the upper limit (see the warning above).</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>View</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Water balance</strong>: weather data of the day, depletion per zone with threshold and TAW, run time to refill, settings</td>
+<td><img alt="Water balance" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-water-balance.png" /></td>
+</tr>
+<tr>
+<td>Editing a zone</td>
+<td><img alt="Zone editor" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-water-balance-zone.png" /></td>
+</tr>
+</tbody>
+</table>
+<p>The screenshots show the German user interface.</p>
+<p>Per zone the page shows the depletion as bar with threshold and TAW, a badge (<em>Irrigation due</em> / <em>Enough water</em>), the modelled depletion, the soil sensor and whether it is used, the <strong>run time to refill now</strong>, the last irrigation and the zone data. <strong>Set Depletion</strong> sets the depletion by hand, for example to 0 after a thorough soaking. <strong>Enter ET0 and Rain</strong> feeds today's values by hand (they override the sensors for that day).</p>
+<h2 id="4-zone-data-and-how-to-find-good-values">4. Zone data and how to find good values</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crop coefficient (Kc)</td>
+<td>1.0</td>
+<td>water use relative to ET0</td>
+</tr>
+<tr>
+<td>Precipitation rate (mm/h)</td>
+<td>0</td>
+<td>how many mm per hour the zone applies. <strong>Required</strong>: without it the zone is not changed.</td>
+</tr>
+<tr>
+<td>Irrigated area (m²)</td>
+<td>0</td>
+<td>with area and flow sensor the irrigation depth is measured instead of computed</td>
+</tr>
+<tr>
+<td>Root depth (mm)</td>
+<td>200</td>
+<td>depth the roots take water from</td>
+</tr>
+<tr>
+<td>Field capacity / wilting point (% VWC)</td>
+<td>30 / 12</td>
+<td>soil water content when full and when plants wilt</td>
+</tr>
+<tr>
+<td>Allowed depletion (% of TAW)</td>
+<td>50</td>
+<td>MAD, skip threshold</td>
+</tr>
+<tr>
+<td>Application efficiency (%)</td>
+<td>80</td>
+<td>share of the applied water that reaches the root zone</td>
+</tr>
+<tr>
+<td>Run time limit (% of program time, 0 = none)</td>
+<td>100</td>
+<td>upper limit of a run</td>
+</tr>
+<tr>
+<td>Soil moisture sensor (VWC in %)</td>
+<td>none</td>
+<td>optional correction</td>
+</tr>
+<tr>
+<td>Sensor weight (%)</td>
+<td>100</td>
+<td>share of the sensor in the depletion</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Precipitation rate.</strong> Measure it: put a few straight-sided cups or tins on the lawn, run the zone for 15 minutes, measure the water depth in mm and multiply by 4. With a flow sensor: litres per minute × 60 / area in m² = mm/h. Typical values are 10–15 mm/h for rotors and spray heads and 2–6 mm/h for drip lines over the bed area. If you enter the area and have a flow sensor (SN1), the applied depth is the metered volume divided by the area, so the precipitation rate is only needed to compute the run time.</p>
+<p><strong>Field capacity and wilting point</strong> (guide values in % by volume, FAO-56 table 19):</p>
+<table>
+<thead>
+<tr>
+<th>Soil</th>
+<th>Field capacity</th>
+<th>Wilting point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sand</td>
+<td>7–17</td>
+<td>2–7</td>
+</tr>
+<tr>
+<td>Loamy sand</td>
+<td>11–19</td>
+<td>3–10</td>
+</tr>
+<tr>
+<td>Sandy loam</td>
+<td>18–28</td>
+<td>6–16</td>
+</tr>
+<tr>
+<td>Loam</td>
+<td>20–30</td>
+<td>7–17</td>
+</tr>
+<tr>
+<td>Silt loam</td>
+<td>22–36</td>
+<td>9–21</td>
+</tr>
+<tr>
+<td>Clay</td>
+<td>32–40</td>
+<td>20–24</td>
+</tr>
+</tbody>
+</table>
+<p>With a soil moisture sensor you can read the field capacity yourself: water thoroughly, wait one day, note the VWC.</p>
+<p><strong>Crop coefficient, root depth, allowed depletion</strong> (guide values):</p>
+<table>
+<thead>
+<tr>
+<th>Planting</th>
+<th>Kc</th>
+<th>Root depth</th>
+<th>Allowed depletion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lawn</td>
+<td>0.8</td>
+<td>100–200 mm</td>
+<td>40–50 %</td>
+</tr>
+<tr>
+<td>Vegetable beds</td>
+<td>0.7–1.05 (with growth)</td>
+<td>200–400 mm</td>
+<td>30–50 %</td>
+</tr>
+<tr>
+<td>Established shrubs and perennials</td>
+<td>0.5–0.7</td>
+<td>300–600 mm</td>
+<td>50–60 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Efficiency.</strong> Drip irrigation reaches 85–90 %, spray heads and rotors 70–80 % depending on wind and overlap.</p>
+<h2 id="5-example">5. Example</h2>
+<p>Lawn on loam: field capacity 30 %, wilting point 12 %, root depth 150 mm, Kc 0.8, precipitation rate 15 mm/h, efficiency 80 %, allowed depletion 50 %.</p>
+<ul>
+<li>TAW = (30 − 12) / 100 × 150 = <strong>27 mm</strong>, threshold = 50 % = <strong>13.5 mm</strong>.</li>
+<li>A sunny week with ET0 = 4 mm/day: the lawn uses 4 × 0.8 = 3.2 mm/day.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Morning of day</th>
+<th>Depletion</th>
+<th>Program at 06:00</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3.2 mm</td>
+<td>skipped</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6.4 mm</td>
+<td>skipped</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9.6 mm</td>
+<td>skipped</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12.8 mm</td>
+<td>skipped</td>
+</tr>
+<tr>
+<td>5</td>
+<td>16.0 mm</td>
+<td>runs 16 / (15 × 0.8) h = <strong>80 min</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>3.2 mm</td>
+<td>skipped</td>
+</tr>
+</tbody>
+</table>
+<p>The lawn is watered once in five days, deeply, instead of 20 minutes every day. For the 80 minutes the program time of this zone must be at least 80 minutes (with <code>max</code> = 100 %); with a program time of 30 minutes the zone would run 30 minutes and leave 10 mm depletion for the next days. If it rains 10 mm on day 3, 8 mm count (80 % effective), the depletion drops to 1.6 mm and the next run moves back by two to three days.</p>
+<h2 id="6-checking-and-troubleshooting">6. Checking and troubleshooting</h2>
+<ul>
+<li><strong>The zone is never changed</strong>: precipitation rate 0, water balance switched off, or the program has no weather adjustment.</li>
+<li><strong>The zone always runs the full program time</strong>: the deficit needs more time than programmed; raise the program time or <code>max</code>.</li>
+<li><strong>ET0 source "none"</strong> under weather data: no ET0 sensor value, no temperature sensor and no default ET0. Without ET0 the depletion only changes with rain and irrigation.</li>
+<li><strong>Run time is too long or too short</strong> compared to what you see: check the precipitation rate first (cup test), then field capacity, root depth and efficiency.</li>
+<li><strong>Rain is counted too low</strong>: the rain sensor must deliver the rain of the day (cumulative); the highest value of the day is used.</li>
+<li><strong>Sensor marked "not used"</strong>: no reading within 6 hours, or no reading yet after a restart.</li>
+</ul>
+<h2 id="7-api-wb">7. API (<code>/wb</code>)</h2>
+<p>All settings are also available without the app (<code>pw</code> = MD5 hash of the device password, <code>json</code> = URL-encoded JSON object, at most 6 kB). The reply always contains configuration and state.</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /wb?pw=...</code></td>
+<td>configuration and state</td>
+</tr>
+<tr>
+<td><code>GET /wb?pw=...&amp;json={...}</code></td>
+<td>replace the configuration</td>
+</tr>
+<tr>
+<td><code>GET /wb?pw=...&amp;et0=4.2&amp;rain=0</code></td>
+<td>today's values by hand (one day, override the sensors)</td>
+</tr>
+<tr>
+<td><code>GET /wb?pw=...&amp;sid=0&amp;d=12.5</code></td>
+<td>set the depletion of a zone</td>
+</tr>
+<tr>
+<td><code>GET /wb?pw=...&amp;step=1</code></td>
+<td>close the day now (test)</td>
+</tr>
+</tbody>
+</table>
+<p>Global keys: <code>en</code> (1 = on), <code>et0</code> (ET0 sensor number), <code>rain</code> (rain sensor number), <code>temp</code> (temperature sensor for Hargreaves-Samani), <code>et0d</code> (default ET0 mm/day, 0 = none), <code>reff</code> (effective rain share %, default 80), <code>zones</code> (list).</p>
+<p>Zone keys: <code>sid</code> (station index, 0-based), <code>kc</code> (1.0), <code>pr</code> (mm/h), <code>area</code> (m²), <code>fc</code> / <code>wp</code> (30 / 12 % VWC), <code>root</code> (200 mm), <code>mad</code> (50 %), <code>eff</code> (80 %), <code>max</code> (100 %, 0 = no limit), <code>sn</code> (soil moisture sensor number), <code>sw</code> (sensor weight, 100 %).</p>
+<p>Example (lawn, SMT100 as sensor 3, ET0 from sensor 10, rain from sensor 11):</p>
+<pre><code>GET /wb?pw=...&amp;json={&quot;en&quot;:1,&quot;et0&quot;:10,&quot;rain&quot;:11,&quot;zones&quot;:[{&quot;sid&quot;:0,&quot;kc&quot;:0.8,&quot;pr&quot;:15,&quot;fc&quot;:30,&quot;wp&quot;:12,&quot;root&quot;:150,&quot;sn&quot;:3}]}
+</code></pre>
+<p>State per zone: <code>d</code> depletion now, <code>dm</code> modelled depletion, <code>taw</code>, <code>raw</code> (threshold), <code>sok</code> (sensor used), <code>rt</code> (run time in seconds that would refill now), <code>lmm</code> / <code>lt</code> (last irrigation in mm and time). Global state <code>st</code>: <code>et0</code>, <code>rain</code>, <code>src</code> of the last day step (0 none, 1 sensor, 2 Hargreaves, 3 manual, 4 default), <code>cet0</code> / <code>crain</code> collected today (-1 = nothing yet).</p>
+<p>Related: <a href="../crop-steering/">Crop steering</a> · <a href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a> · <a href="../pro-api-endpoints/">API addendum</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../rs485-pro-kit/" class="btn btn-neutral float-left" title="RS485 Sensor Kit (Assembly)"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../crop-steering/" class="btn btn-neutral float-right" title="Crop steering">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../rs485-pro-kit/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../crop-steering/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../custom.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

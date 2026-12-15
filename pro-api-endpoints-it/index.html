@@ -61,7 +61,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
                   </li>
@@ -121,9 +125,8 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="appendice-api-e-piattaforme-opensprinklerpro">Appendice API e piattaforme OpenSprinklerPro</h1>
-<p>Versione italiana completa dell’appendice API e piattaforme OpenSprinklerPro. Percorsi API e parametri restano invariati.</p>
-<p>This addendum documents firmware endpoints and platform details that were added after the original 2.2.1 manual pages.</p>
-<p>The OpenSprinklerShop firmware, including OpenSprinklerPro, uses its own firmware version numbering independent of upstream OpenSprinkler releases. Current OpenSprinklerShop firmware version: <strong>2.4.0(230)</strong>.</p>
+<p>Questa appendice documenta endpoint del firmware e dettagli di piattaforma aggiunti dopo le pagine originali del manuale 2.2.1.</p>
+<p>Il firmware OpenSprinklerShop, incluso OpenSprinklerPro, usa una propria numerazione di versione indipendente dalle release OpenSprinkler upstream. Versione attuale del firmware OpenSprinklerShop: <strong>2.4.0(231)</strong>.</p>
 <h2 id="correzioni-piattaforma">Correzioni piattaforma</h2>
 <table>
 <thead>
@@ -137,47 +140,135 @@
 <tr>
 <td><code>/uc</code>, <code>/uu</code>, <code>/us</code>, <code>/ub</code></td>
 <td>ESP32, ESP8266</td>
-<td>Firmware online update and full backup endpoints. Not available on OSPi/Linux builds.</td>
+<td>Endpoint per l’aggiornamento firmware online e il backup completo. Non disponibili nelle build OSPi/Linux.</td>
 </tr>
 <tr>
 <td><code>/sx</code></td>
 <td>ESP32, ESP8266, OSPi</td>
-<td>Sensor-only configuration backup/import. Distinct from <code>/ub</code>.</td>
+<td>Backup/importazione della sola configurazione dei sensori. Distinto da <code>/ub</code>.</td>
+</tr>
+<tr>
+<td><code>/ul</code>, <code>/uf</code>, <code>/ui/*</code></td>
+<td>ESP32, OSPi</td>
+<td>Web UI sul dispositivo: stato/installazione, caricamento del pacchetto (solo ESP32, porta 8080), file statici della UI. Non su ESP8266 (manca lo spazio).</td>
 </tr>
 <tr>
 <td><code>/jw</code></td>
 <td>ESP32, ESP8266, OSPi</td>
-<td>Monthly water-usage data.</td>
+<td>Dati mensili del consumo d’acqua.</td>
+</tr>
+<tr>
+<td><code>/db?lp=1\|2\|3</code></td>
+<td>ESP32</td>
+<td>Diagnostica: profiler del ciclo principale (<code>lp=1</code> lettura, <code>lp=2</code> lettura e azzeramento, <code>lp=3</code> benchmark del filesystem, blocca 1-3 s). Senza <code>lp</code> il solito oggetto diagnostico <code>/db</code>.</td>
 </tr>
 <tr>
 <td><code>/tg</code>, <code>/tl</code>, <code>/ta</code>, <code>/tc</code>, <code>/tx</code></td>
 <td>ESP32</td>
-<td>HTTPS certificate and ACME/Let's Encrypt management.</td>
+<td>Gestione certificati HTTPS e ACME/Let’s Encrypt.</td>
 </tr>
 <tr>
 <td><code>/rk</code>, <code>/rp</code>, <code>/ru</code></td>
-<td>ESP32 with <code>ENABLE_RAINMAKER</code></td>
-<td>ESP RainMaker status, provisioning and unlink/reset flows.</td>
+<td>ESP32 con <code>ENABLE_RAINMAKER</code></td>
+<td>Stato ESP RainMaker, provisioning e flussi di scollegamento/reset.</td>
 </tr>
 <tr>
 <td><code>/jm</code>, <code>/mm</code></td>
-<td>ESP32 with <code>ENABLE_MATTER</code></td>
-<td>Matter pairing information and commissioning window.</td>
+<td>ESP32 con <code>ENABLE_MATTER</code></td>
+<td>Informazioni di abbinamento Matter e finestra di commissioning. <code>/jm</code> legge e imposta anche le opzioni di presentazione <code>stn</code>, <code>flow</code>, <code>irr</code>.</td>
+</tr>
+<tr>
+<td><code>/wb</code>, <code>/lk</code>, <code>/cg</code>, <code>/fs</code></td>
+<td>ESP32, OSPi</td>
+<td>Bilancio idrico per zona, rilevamento perdite, Crop Steering, statistiche di flusso per stazione. Non su ESP8266. Vedi <a href="../water-balance-it/">Bilancio idrico</a>, <a href="../crop-steering-it/">Crop Steering</a> e <a href="../irrigation-extensions-it/">Rilevamento perdite, statistiche di flusso, Matter</a>.</td>
 </tr>
 <tr>
 <td><code>/bd</code>, <code>/bs</code>, <code>/bc</code></td>
-<td>ESP32 with <code>OS_ENABLE_BLE</code></td>
-<td>BLE scan and discovered-device management.</td>
+<td>ESP32 con <code>OS_ENABLE_BLE</code></td>
+<td>Scansione BLE e gestione dei dispositivi rilevati.</td>
 </tr>
 <tr>
 <td><code>/ir</code>, <code>/iw</code>, <code>/zj</code>, <code>/zs</code>, <code>/zg</code>, <code>/zd</code>, <code>/zo</code>, <code>/zc</code></td>
-<td>ESP32-C5 with Zigbee/IEEE 802.15.4 support</td>
-<td>Radio mode and Zigbee gateway/client endpoints.</td>
+<td>ESP32-C5 con supporto Zigbee/IEEE 802.15.4</td>
+<td>Modalità radio ed endpoint gateway/client Zigbee.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="bilancio-idrico-rilevamento-perdite-crop-steering-consumo-per-stazione-dal-firmware-240231-esp32-e-ospi">Bilancio idrico, rilevamento perdite, crop steering, consumo per stazione (dal firmware 2.4.0(231), ESP32 e OSPi)</h2>
-<p>Endpoint <code>/wb</code>, <code>/lk</code>, <code>/cg</code> e <code>/fs</code>, sesto campo (volume d’acqua) nei record di stazione di <code>/jl</code> e opzioni Matter <code>stn</code>, <code>flow</code>, <code>irr</code> di <code>/jm</code>: vedi <a href="../irrigation-extensions/">la pagina in inglese</a>. Non disponibile su ESP8266, tranne il campo in <code>/jl</code>.</p>
+<h2 id="conformita-en-18031-1-opzione-di-build-en18031_compliance-attiva-di-default-su-esp32">Conformità EN 18031-1 (opzione di build <code>EN18031_COMPLIANCE</code>, attiva di default su ESP32)</h2>
+<p>Misure richieste da RED 2014/53/UE art. 3.3 d (EN 18031-1). Si disattivano con <code>-D EN18031_COMPLIANCE=0</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Comportamento</th>
+<th>Piattaforme</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opzione “Ignora password” forzata a off</td>
+<td>ESP32</td>
+<td><code>ipas</code> in <code>/jo</code> è sempre 0 e <code>/co?ipas=1</code> non ha effetto. Ogni chiamata API richiede <code>pw</code>.</td>
+</tr>
+<tr>
+<td>Password del dispositivo generata</td>
+<td>ESP32</td>
+<td>All’avvio dell’AP di configurazione WiFi viene generata una password casuale di 12 caratteri. Viene mostrata sul display (riga <code>PW:</code>) e nella pagina di configurazione; <code>/jsap</code> la restituisce come <code>"gpw"</code>. Resta valida finché non viene cambiata con <code>/sp</code>; un ripristino di fabbrica ne assegna una nuova al successivo avvio dell’AP.</td>
+</tr>
+<tr>
+<td>Campo <code>pwdef</code> di <code>/jo</code></td>
+<td>ESP32</td>
+<td><code>1</code> finché è ancora attiva la password di fabbrica (<code>opendoor</code>) (dispositivi aggiornati da firmware più vecchi). La UI dovrebbe chiedere all’utente di impostare una nuova password.</td>
+</tr>
+<tr>
+<td>Limite di tentativi di login</td>
+<td>ESP32</td>
+<td>5 controlli password falliti in 5 minuti bloccano l’API e <code>/update</code> per 30 secondi (risultato 2, non autorizzato).</td>
+</tr>
+<tr>
+<td>Banda dell’AP di configurazione</td>
+<td>ESP32-C5</td>
+<td>L’AP di configurazione è sempre a 2,4 GHz (canale 1); la modalità station può usare 2,4 GHz e 5 GHz. Codice paese WiFi <code>DE</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bilancio-idrico-rilevamento-perdite-crop-steering-statistiche-di-flusso-dal-firmware-240231-esp32-e-ospi">Bilancio idrico, rilevamento perdite, Crop Steering, statistiche di flusso (dal firmware 2.4.0(231), ESP32 e OSPi)</h2>
+<p>Tutte e quattro le funzioni sono disattivate finché non vengono configurate; chiavi, valori predefiniti e campi di stato sono descritti in <a href="../water-balance-it/">Bilancio idrico</a>, <a href="../crop-steering-it/">Crop Steering</a> e <a href="../irrigation-extensions-it/">Rilevamento perdite, statistiche di flusso, Matter</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Scopo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /wb?pw=...</code></td>
+<td>Bilancio idrico (FAO-56): configurazione e stato per zona. <code>&amp;json={...}</code> sostituisce la configurazione, <code>&amp;et0=x&amp;rain=y</code> inserisce i valori di oggi in mm, <code>&amp;sid=n&amp;d=x</code> imposta l’esaurimento di una zona, <code>&amp;step=1</code> chiude subito il giorno.</td>
+</tr>
+<tr>
+<td><code>GET /lk?pw=...</code></td>
+<td>Rilevamento perdite: soglie, ritardi, azioni e stato di allarme. <code>&amp;json={...}</code> sostituisce la configurazione, <code>&amp;clr=1</code> cancella allarme e blocco.</td>
+</tr>
+<tr>
+<td><code>GET /cg?pw=...</code></td>
+<td>Crop Steering tramite VWC/CE: zone, fasi e contatori degli shot. <code>&amp;json={...}</code> sostituisce la configurazione. <code>&amp;sid=n&amp;shot=1</code> shot ora, <code>&amp;pause=&lt;minuto del giorno&gt;</code> / <code>pause=-1</code> pausa e ripresa, <code>&amp;fill=1</code> / <code>fill=0</code> riempimento fino al target, <code>&amp;trace=1</code> andamento del giorno e cronologia di 7 giorni di un bancale.</td>
+</tr>
+<tr>
+<td><code>GET /fs?pw=...&amp;hist=n</code> oppure <code>&amp;start=..&amp;end=..[&amp;sid=n]</code></td>
+<td>Esecuzioni, tempo di esecuzione, volume d’acqua e portata media per stazione nel periodo, sommati dal log delle stazioni.</td>
+</tr>
+<tr>
+<td><code>GET /jl?pw=...</code></td>
+<td>I record di stazione contengono il volume misurato dell’esecuzione come sesto campo quando è configurato un sensore di flusso (tutte le piattaforme).</td>
+</tr>
+<tr>
+<td><code>GET /jm?pw=...&amp;stn=0\|1&amp;flow=0\|1&amp;irr=0\|1</code></td>
+<td>Variante Matter: stazioni come On/Off Plug-in Unit invece di Water Valve, endpoint Flow Sensor, endpoint Irrigation System (Matter 1.5). Riportate come <code>opts</code>; attive dopo un riavvio.</td>
+</tr>
+</tbody>
+</table>
+<p><code>json</code> è un solo oggetto JSON codificato come URL di al massimo 6 kB; un oggetto non valido risponde con il risultato 18 (errore di formato) e non modifica nulla. Una chiamata riuscita non risponde <code>{"result":1}</code> ma restituisce sempre l’oggetto della sezione.</p>
 <h2 id="aggiornamento-online-e-backup">Aggiornamento online e backup</h2>
 <table>
 <thead>
@@ -189,22 +280,80 @@
 <tbody>
 <tr>
 <td><code>GET /uc?pw=...</code></td>
-<td>Check update manifest and report whether a newer firmware is available.</td>
+<td>Controlla il manifest di aggiornamento e indica se è disponibile un firmware più recente.</td>
 </tr>
 <tr>
 <td><code>GET /uu?pw=...</code></td>
-<td>Start firmware update. Advanced parameters can override URLs and hashes: <code>zu</code>, <code>mu</code>, <code>fu</code>, <code>zs</code>, <code>ms</code>; <code>vt</code> selects <code>zigbee</code> or <code>matter</code>.</td>
+<td>Avvia l’aggiornamento del firmware. Parametri avanzati possono sostituire URL e hash: <code>zu</code>, <code>mu</code>, <code>fu</code>, <code>zs</code>, <code>ms</code>; <code>vt</code> seleziona <code>zigbee</code> o <code>matter</code>.</td>
 </tr>
 <tr>
 <td><code>GET /us?pw=...</code></td>
-<td>Read update status and progress.</td>
+<td>Legge stato e avanzamento dell’aggiornamento.</td>
 </tr>
 <tr>
 <td><code>GET /ub?pw=...</code></td>
-<td>Export full controller configuration for app-side backup before update.</td>
+<td>Esporta la configurazione completa del controller per il backup lato app prima dell’aggiornamento.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="web-ui-sul-dispositivo-dal-firmware-240231-esp32-e-ospi">Web UI sul dispositivo (dal firmware 2.4.0(231), ESP32 e OSPi)</h2>
+<p>L’interfaccia web può essere memorizzata sul controller e servita dal controller stesso
+(ESP32: LittleFS esterno, OSPi: <code>&lt;data dir&gt;/ui/</code>). Un pacchetto UI
+(<code>ui.tar</code>, creato da <code>tools/mkuipack.py</code>, firmato ECDSA P-256) viene installato per ogni
+versione del firmware in <code>/ui/&lt;version&gt;/</code>; la copia locale viene usata solo se la sua
+versione coincide con il firmware in esecuzione. È il ripiego per il funzionamento offline / isolato:
+senza accesso a Internet il dispositivo serve comunque la propria UI.</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Scopo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /ul?pw=...</code></td>
+<td>Stato: <code>fw</code>, <code>installed</code> (versione servita localmente), <code>exact</code>, <code>use</code>, <code>stale</code>, <code>src</code> (0 dispositivo/auto, 1 solo dispositivo, 2 esterno), <code>fb</code> (ripiego), <code>versions</code>, <code>state</code> (0 inattivo, 1 download, 2 verifica, 3 attivazione, 4 fatto, 5 errore), <code>progress</code>, <code>received</code>, <code>total</code>, <code>free</code>, <code>fs</code>, <code>busy</code>, <code>url</code> (URL del pacchetto d’archivio per questo firmware), <code>msg</code>.</td>
+</tr>
+<tr>
+<td><code>GET /ul?pw=...&amp;install=1[&amp;url=...]</code></td>
+<td>Scarica <code>&lt;url&gt;</code> e <code>&lt;url&gt;.sig</code> (predefinito: <code>upgrade/archive/v&lt;fw&gt;_&lt;minor&gt;/ui.tar</code>) in un task in background, verifica la firma e attiva. <code>action</code> nella risposta vale 1 quando il task è stato avviato.</td>
+</tr>
+<tr>
+<td><code>GET /ul?pw=...&amp;remove=1[&amp;ver=x.y.z.n]</code></td>
+<td>Rimuove una o tutte le versioni UI installate; la home page torna all’URL esterno.</td>
+</tr>
+<tr>
+<td><code>GET /ul?pw=...&amp;check=1</code></td>
+<td>Avvia subito il controllo automatico di installazione (altrimenti 2 min dopo il boot, poi con backoff di 1 h / 6 h / 24 h).</td>
+</tr>
+<tr>
+<td><code>POST :8080/uf</code> (multipart <code>file</code>, campi <code>pw</code>, <code>sig</code>)</td>
+<td>Carica un pacchetto per dispositivi senza accesso a Internet. <code>sig</code> è la firma in base64 (<code>ui.tar.sig</code>). I pacchetti non firmati o estranei vengono rifiutati. Solo ESP32.</td>
+</tr>
+<tr>
+<td><code>GET /ui/...</code></td>
+<td>File statici della versione UI attiva (<code>/ui/js/home.js</code>, <code>/ui/versions.json</code>, <code>/ui/&lt;version&gt;/js/...</code>), serviti con codifica gzip e caching immutabile per i percorsi versionati.</td>
+</tr>
+<tr>
+<td><code>GET /su</code>, <code>GET /cu?pw=...&amp;uis=0\|2&amp;uifb=0\|1&amp;jsp=...</code></td>
+<td>Pagina di impostazioni propria del firmware e relativo target del modulo: sorgente UI, ripiego, URL esterno, URL meteo.</td>
+</tr>
+</tbody>
+</table>
+<p>La UI esterna è più veloce, quindi resta quella predefinita: nella modalità 0 la home page
+carica il loader esterno con un gestore di errori e un watchdog e si ricarica
+come <code>/?ui=local</code> (copia sul dispositivo) quando il loader fallisce o non è partito dopo
+<code>uifb</code> secondi; <code>/?ui=ext</code> forza il loader esterno. Opzioni correlate (<code>/jo</code>,
+<code>/co</code>): <code>uisr</code> (0 prima l’esterna / copia sul dispositivo se offline, 1 sempre la copia
+sul dispositivo, 2 solo esterna, nessun pacchetto installato), <code>uifb</code> (secondi prima che il
+browser passi alla copia sul dispositivo, predefinito 6, 0 = solo in caso di errore di caricamento). <code>/jo</code> riporta inoltre <code>uiv</code> (versione installata
+servita localmente), <code>uia</code> (1 = la home page usa la copia locale) e <code>uist</code> (1 = una
+versione locale più vecchia viene servita nella modalità “solo dispositivo”). Al primo avvio dopo
+l’aggiornamento un URL <code>jsp</code> personalizzato mantiene la sorgente esterna (<code>uisr=2</code>), l’URL
+predefinito passa alla copia sul dispositivo (<code>uisr=0</code>). L’aggiornamento OTA installa il pacchetto
+corrispondente al termine della fase 2; <code>manifest.json</code> contiene <code>ui_url</code>, <code>ui_version</code>,
+<code>ui_size</code>, <code>ui_sha256</code>, <code>ui_sig</code>.</p>
 <h2 id="certificati-https-e-acme">Certificati HTTPS e ACME</h2>
 <table>
 <thead>
@@ -216,23 +365,23 @@
 <tbody>
 <tr>
 <td><code>GET /tg?pw=...</code></td>
-<td>Read active certificate type, subject, issuer and validity.</td>
+<td>Legge tipo, soggetto, emittente e validità del certificato attivo.</td>
 </tr>
 <tr>
 <td><code>POST /tl?pw=...</code></td>
-<td>Upload custom PEM certificate and key. Reboot afterwards.</td>
+<td>Carica certificato PEM e chiave personalizzati. Riavviare dopo.</td>
 </tr>
 <tr>
 <td><code>GET /ta?pw=...</code></td>
-<td>Read ACME configuration and status.</td>
+<td>Legge configurazione e stato ACME.</td>
 </tr>
 <tr>
 <td><code>POST /tc?pw=...</code></td>
-<td>Save ACME settings and optionally request a certificate.</td>
+<td>Salva le impostazioni ACME e facoltativamente richiede un certificato.</td>
 </tr>
 <tr>
 <td><code>GET /tx?pw=...</code></td>
-<td>Delete ACME data and return to the internal certificate.</td>
+<td>Elimina i dati ACME e torna al certificato interno.</td>
 </tr>
 </tbody>
 </table>
@@ -247,23 +396,23 @@
 <tbody>
 <tr>
 <td><code>GET /rk?pw=...</code></td>
-<td>Read RainMaker status. Optional <code>reset_mapping=1</code> or <code>factory_reset=1</code> perform maintenance actions.</td>
+<td>Legge lo stato di RainMaker. I parametri opzionali <code>reset_mapping=1</code> o <code>factory_reset=1</code> eseguono azioni di manutenzione.</td>
 </tr>
 <tr>
 <td><code>GET /rp?pw=...&amp;uid=...&amp;key=...</code></td>
-<td>Start RainMaker provisioning.</td>
+<td>Avvia il provisioning RainMaker.</td>
 </tr>
 <tr>
 <td><code>GET /ru?pw=...</code></td>
-<td>Unlink RainMaker account and trigger reset/reboot behavior.</td>
+<td>Scollega l’account RainMaker e avvia il comportamento di reset/riavvio.</td>
 </tr>
 <tr>
 <td><code>GET /jm?pw=...</code></td>
-<td>Read Matter commissioning state, QR-code URL and manual pairing code.</td>
+<td>Legge lo stato di commissioning Matter, l’URL del codice QR e il codice di abbinamento manuale.</td>
 </tr>
 <tr>
 <td><code>GET /mm?pw=...&amp;t=300</code></td>
-<td>Open Matter commissioning window; <code>t</code> is optional timeout in seconds, max <code>900</code>.</td>
+<td>Apre la finestra di commissioning Matter; <code>t</code> è il timeout opzionale in secondi, massimo <code>900</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -278,19 +427,23 @@
 <tbody>
 <tr>
 <td><code>GET /jw?pw=...</code></td>
-<td>Read monthly water usage: pulse rate, current month and stored records.</td>
+<td>Legge il consumo d’acqua mensile: frequenza degli impulsi, mese corrente e record memorizzati.</td>
 </tr>
 <tr>
 <td><code>GET /sf?pw=...</code></td>
-<td>List supported sensor types for the current build.</td>
+<td>Elenca i tipi di sensore supportati dalla build corrente.</td>
 </tr>
 <tr>
 <td><code>GET /sx?pw=...</code></td>
-<td>Export/import sensor configuration only.</td>
+<td>Esporta/importa solo la configurazione dei sensori.</td>
 </tr>
 <tr>
 <td><code>GET /mc</code>, <code>/ml</code>, <code>/mt</code></td>
-<td>Configure, list and discover monitor types.</td>
+<td>Configura, elenca e rileva i tipi di monitor.</td>
+</tr>
+<tr>
+<td><code>GET /mc?type=5&amp;monitor=N&amp;master=1\|2</code></td>
+<td>Monitor di tipo 5 <em>SET MASTER</em> (commutazione della fonte d’acqua, 2.4.0(231)): finché il monitor <code>N</code> è attivo, le stazioni assegnate a <code>master</code> funzionano con l’altro master. Riportato da <code>/ml</code> come <code>monitor</code>/<code>master</code>; <code>master</code> fuori da 1..2 viene rifiutato (risultato 18). Il reindirizzamento attivo è in <code>/jc</code> come <code>masrd</code> (0/1/2). Tutte le piattaforme.</td>
 </tr>
 </tbody>
 </table>

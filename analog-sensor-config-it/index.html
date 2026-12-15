@@ -61,7 +61,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
                   </li>
@@ -123,7 +127,7 @@
                 <h1 id="configurazione-sensori-analogici">Configurazione sensori analogici</h1>
 <p><strong>Analog Sensor Configuration</strong> è l’area UI OpenSprinklerPro per definire sorgenti sensore e usare i valori nell’automazione dell’irrigazione. Si apre dal menu inferiore con <strong>Analog Sensor Configuration</strong>.</p>
 <p><img alt="Configurazione sensori" class="mobile-screenshot" src="../assets/screenshots/pro/it/sensor-config.png" /></p>
-<p>Pagine correlate: <a href="../sensor-automation-it/">Automazione sensori e monitor</a>, <a href="../fyta-sensors/">Sensori FYTA</a>, <a href="../opensprinklerpro_it/#monitor-e-alert-locali">Estensione OpenSprinklerPro</a>, <a href="../pro-api-endpoints/">addendum API e piattaforme</a>.</p>
+<p>Pagine correlate: <a href="../sensor-automation-it/">Automazione sensori e monitor</a>, <a href="../fyta-sensors/">Sensori FYTA</a>, <a href="../opensprinklerpro_it/#monitor-e-alert-locali">Estensione OpenSprinklerPro</a>, <a href="../pro-api-endpoints-it/">addendum API e piattaforme</a>.</p>
 <h2 id="definizioni-sensori">Definizioni sensori</h2>
 <p>La prima sezione definisce la lista sensori. Ogni riga contiene numero, nome, valore corrente e stato attivo. <strong>Add Sensor</strong> apre l’editor di un nuovo sensore; i sensori esistenti si modificano toccando il nome.</p>
 <p><img alt="Nuovo sensore" class="mobile-screenshot" src="../assets/screenshots/pro/it/analog-sensor-editor.png" /></p>
@@ -191,6 +195,10 @@
 <tr>
 <td>Truebner SMT100 RS485 Modbus, modalità permittività</td>
 <td>Legge la permittività dielettrica dell’SMT100 per diagnostica o modelli del suolo avanzati.</td>
+</tr>
+<tr>
+<td>Umidità del substrato (dalla permittività)</td>
+<td>Converte la permittività di un SMT100 in modalità permittività nel contenuto d’acqua di un substrato (torba, fibra di cocco, lana di roccia, …) con punti di calibrazione. Firmware 2.4.0(231) e successivi, tipo 70. Vedi <a href="../crop-steering-it/#substrate-sensor">Crop Steering</a>.</td>
 </tr>
 <tr>
 <td>Truebner TH100 RS485 Modbus, modalità umidità</td>
@@ -471,7 +479,7 @@
 </tr>
 </tbody>
 </table>
-<p>Vedi <a href="../sensor-automation-it/#regolazioni-programma">Automazione sensori e monitor</a> per il modello funzionale e <a href="../pro-api-endpoints/">addendum API</a> per REST/MCP.</p>
+<p>Vedi <a href="../sensor-automation-it/#regolazioni-programma">Automazione sensori e monitor</a> per il modello funzionale e <a href="../pro-api-endpoints-it/">addendum API</a> per REST/MCP.</p>
 <h2 id="monitor-e-avvisi-locali">Monitor e avvisi locali</h2>
 <p><strong>Monitoring and Control</strong> crea regole di soglia e logica dai sensori. I monitor possono generare avvisi locali, alimentare notifiche e combinare condizioni come “suolo asciutto” e “fascia mattutina”.</p>
 <p><img alt="Monitoring and Control" class="mobile-screenshot" src="../assets/screenshots/pro/it/monitors.png" /></p>

@@ -61,7 +61,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
                   </li>
@@ -122,7 +126,7 @@
               
                 <h1 id="extension-opensprinklerpro">Extension OpenSprinklerPro</h1>
 <p>OpenSprinklerPro désigne l’ensemble étendu de fonctions pour les installations OpenSprinkler qui ont besoin d’intégrations radio modernes, de capteurs avancés, de mises à jour en ligne, d’un accès MCP/IA et d’une supervision plus riche. Les fonctions de base restent celles d’OpenSprinkler : zones, programmes, ajustement météo, journaux, accès distant et interface web/app.</p>
-<p>La ligne de firmware OpenSprinklerShop, y compris OpenSprinklerPro, utilise sa propre numérotation de version, indépendante du firmware OpenSprinkler amont. La version actuelle du firmware OpenSprinklerShop est <strong>2.4.0(230)</strong>.</p>
+<p>La ligne de firmware OpenSprinklerShop, y compris OpenSprinklerPro, utilise sa propre numérotation de version, indépendante du firmware OpenSprinkler amont. La version actuelle du firmware OpenSprinklerShop est <strong>2.4.0(231)</strong>.</p>
 <p>Cette page est autonome et renvoie aux documents locaux détaillés quand c’est utile.</p>
 <h2 id="vue-densemble">Vue d’ensemble</h2>
 <p>OpenSprinklerPro couvre notamment :</p>
@@ -222,6 +226,14 @@
 <td style="text-align: center;">✅ HTTPS</td>
 </tr>
 <tr>
+<td>Bilan hydrique, détection de fuites, Crop Steering (2.4.0(231))</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
 <td>MCP firmware intégré <code>/mcp</code></td>
 <td style="text-align: center;">✅ ESP32 + <code>USE_OTF</code></td>
 <td style="text-align: center;">✅ ESP32 + <code>USE_OTF</code></td>
@@ -246,7 +258,7 @@
 <li>Les points d’accès BLE exigent ESP32 et <code>OS_ENABLE_BLE</code>; ESP8266 ne prend pas en charge BLE.</li>
 <li>OSPi dispose des points d’accès REST, capteurs, FYTA et monitors communs, mais pas des points d’accès radio ESP32.</li>
 </ul>
-<p>Voir aussi : <a href="../pro-api-endpoints/">addendum API et plateformes</a>, <a href="../CHANGELOG/">CHANGELOG</a>.</p>
+<p>Voir aussi : <a href="../pro-api-endpoints-fr/">addendum API et plateformes</a>, <a href="../CHANGELOG/">CHANGELOG</a>.</p>
 <h2 id="noms-des-fonctions-ui-et-captures-mobiles">Noms des fonctions UI et captures mobiles</h2>
 <p>Les extensions OpenSprinklerPro se pilotent depuis l’interface web/app normale. Les endpoints REST servent surtout à l’automatisation, au diagnostic et aux intégrations; le parcours utilisateur commence dans ces fonctions UI.</p>
 <table>
@@ -542,7 +554,8 @@ Content-Type: application/json
 <h2 id="references-api-et-documentation">Références API et documentation</h2>
 <ul>
 <li><a href="../CHANGELOG/">CHANGELOG</a> — notes de version des fonctions Pro.</li>
-<li><a href="../pro-api-endpoints/">Addendum API et plateformes</a> — notes actuelles sur endpoints et plateformes.</li>
+<li><a href="../pro-api-endpoints-fr/">Addendum API et plateformes</a> — notes actuelles sur endpoints et plateformes.</li>
+<li><a href="../water-balance-fr/">Bilan hydrique par zone</a>, <a href="../crop-steering-fr/">Crop Steering</a>, <a href="../irrigation-extensions-fr/">Détection de fuites, statistiques de débit, Matter</a> — extensions d’irrigation de la 2.4.0(231).</li>
 <li><a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware/blob/master/docs/as_api_docs/mcp_firmware_api.md">API MCP firmware</a> — détails du <code>/mcp</code> intégré.</li>
 <li><a href="../mcp-server-fr/">Serveur MCP externe</a> — configuration Node.js MCP et liste d’outils.</li>
 <li><a href="../ai-programming-fr/">Création de programmes par IA</a> — programmer l’arrosage via MCP.</li>

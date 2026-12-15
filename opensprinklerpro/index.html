@@ -115,7 +115,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
                   </li>
@@ -177,7 +181,7 @@
               
                 <h1 id="opensprinklerpro-extension">OpenSprinklerPro Extension</h1>
 <p>OpenSprinklerPro is the extended OpenSprinkler feature set for installations that need modern radio integrations, richer sensors, online updates, AI/MCP access and advanced monitoring. It builds on the normal OpenSprinkler controller functions: zones, programs, weather adjustment, logs, remote access and the web/app UI.</p>
-<p>The OpenSprinklerShop firmware line, including OpenSprinklerPro, has its own firmware version numbering independent of upstream OpenSprinkler releases. The current OpenSprinklerShop firmware version is <strong>2.4.0(230)</strong>.</p>
+<p>The OpenSprinklerShop firmware line, including OpenSprinklerPro, has its own firmware version numbering independent of upstream OpenSprinkler releases. The current OpenSprinklerShop firmware version is <strong>2.4.0(231)</strong>.</p>
 <p>This page is standalone, but preserves references to the detailed local documentation where useful.</p>
 <h2 id="overview">Overview</h2>
 <p>OpenSprinklerPro adds these extension areas:</p>
@@ -275,6 +279,14 @@
 <td style="text-align: center;">✅ HTTPS</td>
 <td style="text-align: center;">✅ HTTP only</td>
 <td style="text-align: center;">✅ HTTPS</td>
+</tr>
+<tr>
+<td>Water balance, leak detection, crop steering (2.4.0(231))</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅</td>
 </tr>
 <tr>
 <td>Built-in firmware MCP <code>/mcp</code></td>
@@ -607,6 +619,7 @@ Content-Type: application/json
 <ul>
 <li><a href="../CHANGELOG/">CHANGELOG</a> — release notes for the Pro feature set.</li>
 <li><a href="../pro-api-endpoints/">API and platform addendum</a> — current REST endpoint/platform notes.</li>
+<li><a href="../water-balance/">Water balance per zone</a>, <a href="../crop-steering/">Crop steering</a>, <a href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a> — irrigation extensions of 2.4.0(231).</li>
 <li><a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware/blob/master/docs/as_api_docs/mcp_firmware_api.md">Firmware MCP API</a> — built-in <code>/mcp</code> protocol details.</li>
 <li><a href="../mcp-server/">External MCP server</a> — Node.js MCP setup and tool list.</li>
 <li><a href="../ai-programming/">AI-guided program creation</a> — create irrigation programs through MCP.</li>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://opensprinklershop.github.io/water-balance-de/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Wasserbilanz je Zone (FAO-56) - OpenSprinkler Shop Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Wasserbilanz je Zone (FAO-56)";
+        var mkdocs_page_input_path = "water-balance-de.md";
+        var mkdocs_page_url = "/water-balance-de/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> OpenSprinkler Shop Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Base Manual v2.2.1(4)</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../2.2.1/221_4_manual/">User Manual</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../2.2.1/221_4_api/">API Reference</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">OpenSprinklerPro Extensions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../opensprinklerpro/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../zigbee/">Zigbee Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../analog-sensor-config/">Analog Sensor Config</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">MCP and AI</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mcp-server/">MCP Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ai-programming/">AI Program Creation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../sensor-automation/">Sensor Automation</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../rainmaker-provisioning/">RainMaker Provisioning</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fyta-sensors/">FYTA Sensors</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Archived</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../archive/">Previous Manuals and API docs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../faq/">FAQ</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">OpenSprinkler Shop Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Wasserbilanz je Zone (FAO-56)</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware/edit/master/docs/water-balance-de.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="wasserbilanz-je-zone-fao-56">Wasserbilanz je Zone (FAO-56)</h1>
+<p>Ab Firmware 2.4.0(231), <strong>ESP32 (OpenSprinkler Pro) und OSPi/Linux</strong>. Nicht auf dem ESP8266 (OS 3.x).</p>
+<p>Die Wasserbilanz bewässert eine Zone nur dann, wenn ihr Boden wirklich Wasser braucht, und dann genau so viel, wie er verloren hat. Statt eine feste Laufzeit mit einem Wetter-Prozentwert zu skalieren, führt der Controller für jede verwaltete Zone täglich ein Konto über das Wasser im Wurzelraum: Verdunstung wird abgebucht, Regen und Bewässerung werden gutgeschrieben.</p>
+<div class="admonition note">
+<p class="admonition-title">Versionen</p>
+<p><strong>Firmware:</strong> ab 2.4.0(231). <strong>App:</strong> Die unten gezeigten Seiten kommen mit der App-Version, die auf 2.4.236 folgt. Sie erscheinen nur, wenn der Controller die Wasserbilanz unterstützt. Auf einem ESP32-C5 (OpenSprinkler Pro) getestet; OSPi wurde nur übersetzt.</p>
+</div>
+<p>Die Wasserbilanz ist <strong>aus, bis sie eingerichtet wird</strong>. Ohne Konfiguration verhält sich der Controller wie bisher.</p>
+<h2 id="1-so-funktioniert-es">1. So funktioniert es</h2>
+<p>Stellen Sie sich den Wurzelraum als Tank vor. Ist er voll, hält der Boden so viel Wasser, wie er kann (Feldkapazität). Pflanzen und Sonne leeren ihn Tag für Tag, Regen und Bewässerung füllen ihn wieder.</p>
+<table>
+<thead>
+<tr>
+<th>Begriff</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TAW</strong> (nutzbare Feldkapazität im Wurzelraum)</td>
+<td>Größe des Tanks in mm: das Wasser zwischen Feldkapazität und Welkepunkt über die Wurzeltiefe. TAW = (Feldkapazität − Welkepunkt) / 100 × Wurzeltiefe.</td>
+</tr>
+<tr>
+<td><strong>Defizit</strong></td>
+<td>Wie viel einem vollen Tank fehlt, in mm. 0 mm = Feldkapazität.</td>
+</tr>
+<tr>
+<td><strong>ET0</strong></td>
+<td>Referenz-Verdunstung in mm/Tag: so viel Wasser verliert eine kurze, gut versorgte Grasfläche durch Sonne, Wärme, Wind und trockene Luft.</td>
+</tr>
+<tr>
+<td><strong>Kc</strong></td>
+<td>Pflanzenkoeffizient: Wasserbedarf Ihrer Bepflanzung im Verhältnis zu ET0 (Rasen etwa 0,8).</td>
+</tr>
+<tr>
+<td><strong>MAD</strong> (zulässiges Defizit)</td>
+<td>Schwelle in Prozent der TAW. Darunter finden die Pflanzen noch genug Wasser, und die Zone wird ausgelassen.</td>
+</tr>
+</tbody>
+</table>
+<p>Jeden Tag um Mitternacht Ortszeit wird jede Zone abgerechnet:</p>
+<pre><code>Defizit(neu) = Defizit + ET0 × Kc − Regen × wirksamer Anteil − Bewässerung × Wirkungsgrad
+</code></pre>
+<p>begrenzt auf 0 … TAW. Regen über die Feldkapazität hinaus läuft ab oder versickert; er wird nicht gespeichert.</p>
+<p>Startet ein <strong>Programm mit eingeschalteter Wetteranpassung</strong>, wird jede von der Wasserbilanz verwaltete Zone einzeln entschieden:</p>
+<ul>
+<li>Defizit <strong>unter</strong> MAD × TAW → die Zone wird <strong>ausgelassen</strong>,</li>
+<li>sonst läuft sie <strong>Defizit / (Beregnungsrate × Wirkungsgrad)</strong>, damit der Tank wieder voll ist, höchstens <code>max</code> Prozent der für sie programmierten Zeit.</li>
+</ul>
+<p>Für diese Zonen ersetzt die Bilanz die prozentuale Skalierung (Wetter- und Sensor-Programmanpassung), damit Regen und Verdunstung nicht doppelt zählen. Eine Bewässerungsbeschränkung gilt weiter. Programme ohne Wetteranpassung, manuelle Läufe und Einmal-Programme bleiben unverändert. Zonen, die nicht in der Wasserbilanz sind, behalten die normale Wetteranpassung.</p>
+<div class="admonition warning">
+<p class="admonition-title">Die programmierte Zeit ist die Obergrenze</p>
+<p>Mit dem Standardwert <code>max</code> = 100 % läuft eine Zone nie länger als ihre programmierte Zeit. Stellen Sie im Programm die längste Laufzeit ein, die Sie zulassen würden, beim Rasen etwa 60 oder 90 Minuten, nicht die 20 Minuten, die Sie bisher täglich gegossen haben. Sonst kann die Bilanz das Defizit nicht in einem Lauf auffüllen und holt es über die folgenden Tage nach.</p>
+</div>
+<h2 id="2-datenquellen">2. Datenquellen</h2>
+<table>
+<thead>
+<tr>
+<th>Wert</th>
+<th>Quelle</th>
+<th>Ersatz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ET0</td>
+<td>ein Sensor, der ET0 in mm/Tag liefert, z. B. Sensortyp 109 <em>Wetterdienst ETO</em></td>
+<td>ohne ET0-Sensor: Tagesminimum und -maximum eines Lufttemperatursensors, ET0 nach Hargreaves-Samani (braucht den Gerätestandort für den Breitengrad); sonst ein fester Standard-ET0</td>
+</tr>
+<tr>
+<td>Regen</td>
+<td>ein Sensor, der den Niederschlag des Tages in mm liefert, z. B. Typ 106; der höchste Wert des Tages zählt</td>
+<td>von Hand für heute eingegeben</td>
+</tr>
+<tr>
+<td>Bewässerung</td>
+<td>Laufzeit × Beregnungsrate der Zone</td>
+<td>mit Fläche und Durchflusssensor: gemessene Liter / Fläche (1 l/m² = 1 mm)</td>
+</tr>
+<tr>
+<td>Bodenfeuchte (optional)</td>
+<td>VWC-Sensor in %, z. B. Truebner SMT100</td>
+<td>nur Modell</td>
+</tr>
+</tbody>
+</table>
+<p>Ein Bodenfeuchtesensor korrigiert das Modell: Aus dem Messwert ergibt sich das Defizit (Feldkapazität − VWC) / 100 × Wurzeltiefe, das nach seiner Gewichtung mit dem Modell gemischt wird (100 % = nur Sensor). Messwerte älter als 6 Stunden werden ignoriert. Direkt nach einem Neustart gilt das Defizit laut Modell, bis der Sensor wieder gelesen wurde.</p>
+<p>Die am Tag gesammelten Werte (ET0, Regen, Temperaturspanne) und das Defizit jeder Zone überstehen einen Neustart (Datei <code>irrigst.dat</code>).</p>
+<h2 id="3-einrichten-in-der-app">3. Einrichten in der App</h2>
+<ol>
+<li>Seitenmenü → <strong>Erweitert</strong> → <strong>Hauptfunktionen</strong>: <em>Wasserbilanz</em> auswählen. Damit wird die Wasserbilanz im Controller eingeschaltet (wie das Häkchen <em>Wasserbilanz einschalten</em> auf ihrer Seite) und auf der Startseite angezeigt. Dort lässt sich auch die Position auf der Startseite festlegen oder die Wasserbilanz als einzige Hauptfunktion wählen.</li>
+<li>
+<p>Seite <strong>Wasserbilanz</strong> öffnen (Startseite oder <em>Hauptfunktionen</em>). Unter <strong>Einstellungen</strong> die Datenquellen wählen:</p>
+<ul>
+<li><strong>ET0-Sensor (mm/Tag)</strong>, <strong>Regensensor (mm je Tag)</strong>,</li>
+<li><strong>Lufttemperatursensor (Ersatz)</strong> für Tage ohne ET0-Messwert,</li>
+<li><strong>Standard-ET0 (mm/Tag)</strong> für Tage ganz ohne Quelle (0 = an solchen Tagen keine Verdunstung),</li>
+<li><strong>Wirksamer Regenanteil (%)</strong>, Standard 80.</li>
+</ul>
+<p>Dann <strong>Speichern</strong>.
+3. <strong>Zone hinzufügen</strong> für jeden Bewässerungskreis, den die Bilanz steuern soll, und die Zonendaten eintragen (Abschnitt 4).
+4. Prüfen, dass die Programme, die diese Zonen bewässern, die <strong>Wetteranpassung</strong> eingeschaltet haben, und ihre Laufzeiten als Obergrenze einstellen (siehe Warnung oben).</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Seite</th>
+<th>Ansicht</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Wasserbilanz</strong>: Wetterdaten des Tages, je Zone Defizit mit Schwelle und TAW, Laufzeit zum Auffüllen, Einstellungen</td>
+<td><img alt="Wasserbilanz" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-water-balance.png" /></td>
+</tr>
+<tr>
+<td>Zone bearbeiten</td>
+<td><img alt="Zone bearbeiten" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-water-balance-zone.png" /></td>
+</tr>
+</tbody>
+</table>
+<p>Je Zone zeigt die Seite das Defizit als Balken mit Schwelle und TAW, ein Kennzeichen (<em>Bewässerung fällig</em> / <em>Genug Wasser</em>), das Defizit laut Modell, den Bodenfeuchtesensor und ob er verwendet wird, die <strong>Laufzeit zum Auffüllen jetzt</strong>, die letzte Bewässerung und die Zonendaten. <strong>Defizit setzen</strong> stellt das Defizit von Hand ein, etwa auf 0 nach einem kräftigen Durchnässen. <strong>ET0 und Regen eingeben</strong> gibt die Tageswerte von Hand vor (sie haben an diesem Tag Vorrang vor den Sensoren).</p>
+<h2 id="4-zonendaten-und-wie-man-gute-werte-findet">4. Zonendaten und wie man gute Werte findet</h2>
+<table>
+<thead>
+<tr>
+<th>Feld</th>
+<th>Standard</th>
+<th>Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pflanzenkoeffizient (Kc)</td>
+<td>1,0</td>
+<td>Wasserbedarf im Verhältnis zu ET0</td>
+</tr>
+<tr>
+<td>Beregnungsrate (mm/h)</td>
+<td>0</td>
+<td>wie viele mm pro Stunde die Zone ausbringt. <strong>Pflicht</strong>: ohne sie wird die Zone nicht verändert.</td>
+</tr>
+<tr>
+<td>Bewässerte Fläche (m²)</td>
+<td>0</td>
+<td>mit Fläche und Durchflusssensor wird die Beregnungshöhe gemessen statt berechnet</td>
+</tr>
+<tr>
+<td>Wurzeltiefe (mm)</td>
+<td>200</td>
+<td>Tiefe, aus der die Wurzeln Wasser holen</td>
+</tr>
+<tr>
+<td>Feldkapazität / Welkepunkt (% VWC)</td>
+<td>30 / 12</td>
+<td>Wassergehalt des Bodens, wenn er voll ist bzw. wenn Pflanzen welken</td>
+</tr>
+<tr>
+<td>Zulässiges Defizit (% der TAW)</td>
+<td>50</td>
+<td>MAD, Schwelle zum Auslassen</td>
+</tr>
+<tr>
+<td>Wirkungsgrad der Beregnung (%)</td>
+<td>80</td>
+<td>Anteil des ausgebrachten Wassers, der im Wurzelraum ankommt</td>
+</tr>
+<tr>
+<td>Laufzeitgrenze (% der Programmzeit, 0 = keine)</td>
+<td>100</td>
+<td>Obergrenze eines Laufs</td>
+</tr>
+<tr>
+<td>Bodenfeuchtesensor (VWC in %)</td>
+<td>keiner</td>
+<td>optionale Korrektur</td>
+</tr>
+<tr>
+<td>Gewichtung des Sensors (%)</td>
+<td>100</td>
+<td>Anteil des Sensors am Defizit</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Beregnungsrate.</strong> Am besten messen: einige gerade Becher oder Dosen auf den Rasen stellen, die Zone 15 Minuten laufen lassen, die Wasserhöhe in mm messen und mit 4 malnehmen. Mit Durchflusssensor: Liter pro Minute × 60 / Fläche in m² = mm/h. Übliche Werte sind 10–15 mm/h bei Versenkregnern und Sprühdüsen und 2–6 mm/h bei Tropfschläuchen, bezogen auf die Beetfläche. Ist die Fläche eingetragen und ein Durchflusssensor (SN1) vorhanden, ist die ausgebrachte Höhe die gemessene Menge geteilt durch die Fläche; die Beregnungsrate wird dann nur noch für die Laufzeit gebraucht.</p>
+<p><strong>Feldkapazität und Welkepunkt</strong> (Richtwerte in Vol.-%, FAO-56 Tabelle 19):</p>
+<table>
+<thead>
+<tr>
+<th>Boden</th>
+<th>Feldkapazität</th>
+<th>Welkepunkt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sand</td>
+<td>7–17</td>
+<td>2–7</td>
+</tr>
+<tr>
+<td>Lehmiger Sand</td>
+<td>11–19</td>
+<td>3–10</td>
+</tr>
+<tr>
+<td>Sandiger Lehm</td>
+<td>18–28</td>
+<td>6–16</td>
+</tr>
+<tr>
+<td>Lehm</td>
+<td>20–30</td>
+<td>7–17</td>
+</tr>
+<tr>
+<td>Schluffiger Lehm</td>
+<td>22–36</td>
+<td>9–21</td>
+</tr>
+<tr>
+<td>Ton</td>
+<td>32–40</td>
+<td>20–24</td>
+</tr>
+</tbody>
+</table>
+<p>Mit einem Bodenfeuchtesensor lässt sich die Feldkapazität selbst ablesen: kräftig wässern, einen Tag warten, VWC notieren.</p>
+<p><strong>Pflanzenkoeffizient, Wurzeltiefe, zulässiges Defizit</strong> (Richtwerte):</p>
+<table>
+<thead>
+<tr>
+<th>Bepflanzung</th>
+<th>Kc</th>
+<th>Wurzeltiefe</th>
+<th>Zulässiges Defizit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rasen</td>
+<td>0,8</td>
+<td>100–200 mm</td>
+<td>40–50 %</td>
+</tr>
+<tr>
+<td>Gemüsebeete</td>
+<td>0,7–1,05 (je nach Wachstum)</td>
+<td>200–400 mm</td>
+<td>30–50 %</td>
+</tr>
+<tr>
+<td>Eingewachsene Sträucher und Stauden</td>
+<td>0,5–0,7</td>
+<td>300–600 mm</td>
+<td>50–60 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Wirkungsgrad.</strong> Tropfbewässerung erreicht 85–90 %, Sprühdüsen und Versenkregner je nach Wind und Überdeckung 70–80 %.</p>
+<h2 id="5-beispiel">5. Beispiel</h2>
+<p>Rasen auf Lehm: Feldkapazität 30 %, Welkepunkt 12 %, Wurzeltiefe 150 mm, Kc 0,8, Beregnungsrate 15 mm/h, Wirkungsgrad 80 %, zulässiges Defizit 50 %.</p>
+<ul>
+<li>TAW = (30 − 12) / 100 × 150 = <strong>27 mm</strong>, Schwelle = 50 % = <strong>13,5 mm</strong>.</li>
+<li>Eine sonnige Woche mit ET0 = 4 mm/Tag: Der Rasen verbraucht 4 × 0,8 = 3,2 mm/Tag.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Morgen von Tag</th>
+<th>Defizit</th>
+<th>Programm um 06:00</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3,2 mm</td>
+<td>ausgelassen</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6,4 mm</td>
+<td>ausgelassen</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9,6 mm</td>
+<td>ausgelassen</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12,8 mm</td>
+<td>ausgelassen</td>
+</tr>
+<tr>
+<td>5</td>
+<td>16,0 mm</td>
+<td>läuft 16 / (15 × 0,8) h = <strong>80 min</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>3,2 mm</td>
+<td>ausgelassen</td>
+</tr>
+</tbody>
+</table>
+<p>Der Rasen wird einmal in fünf Tagen gründlich bewässert statt jeden Tag 20 Minuten. Für die 80 Minuten muss die Programmzeit dieser Zone mindestens 80 Minuten betragen (bei <code>max</code> = 100 %); bei 30 Minuten Programmzeit liefe die Zone 30 Minuten, und 10 mm Defizit blieben für die nächsten Tage. Regnet es an Tag 3 10 mm, zählen 8 mm (80 % wirksam), das Defizit sinkt auf 1,6 mm, und der nächste Lauf verschiebt sich um zwei bis drei Tage.</p>
+<h2 id="6-kontrolle-und-fehlersuche">6. Kontrolle und Fehlersuche</h2>
+<ul>
+<li><strong>Die Zone wird nie verändert</strong>: Beregnungsrate 0, Wasserbilanz ausgeschaltet oder das Programm hat keine Wetteranpassung.</li>
+<li><strong>Die Zone läuft immer die volle Programmzeit</strong>: Das Defizit braucht mehr Zeit als programmiert; Programmzeit oder <code>max</code> erhöhen.</li>
+<li><strong>ET0-Quelle „keine“</strong> unter Wetterdaten: kein ET0-Messwert, kein Temperatursensor und kein Standard-ET0. Ohne ET0 ändert sich das Defizit nur durch Regen und Bewässerung.</li>
+<li><strong>Laufzeit passt nicht</strong> zu dem, was Sie im Garten sehen: zuerst die Beregnungsrate prüfen (Bechertest), dann Feldkapazität, Wurzeltiefe und Wirkungsgrad.</li>
+<li><strong>Regen wird zu niedrig gezählt</strong>: Der Regensensor muss den Niederschlag des Tages (aufsummiert) liefern; verwendet wird der höchste Wert des Tages.</li>
+<li><strong>Sensor „nicht verwendet“</strong>: kein Messwert innerhalb von 6 Stunden oder nach einem Neustart noch keiner.</li>
+</ul>
+<h2 id="7-api-wb">7. API (<code>/wb</code>)</h2>
+<p>Alle Einstellungen gehen auch ohne App (<code>pw</code> = MD5-Hash des Gerätepassworts, <code>json</code> = URL-kodiertes JSON-Objekt, höchstens 6 kB). Die Antwort enthält immer Konfiguration und Stand.</p>
+<table>
+<thead>
+<tr>
+<th>Aufruf</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /wb?pw=...</code></td>
+<td>Konfiguration und Stand</td>
+</tr>
+<tr>
+<td><code>GET /wb?pw=...&amp;json={...}</code></td>
+<td>Konfiguration ersetzen</td>
+</tr>
+<tr>
+<td><code>GET /wb?pw=...&amp;et0=4.2&amp;rain=0</code></td>
+<td>Tageswerte von Hand (ein Tag, Vorrang vor den Sensoren)</td>
+</tr>
+<tr>
+<td><code>GET /wb?pw=...&amp;sid=0&amp;d=12.5</code></td>
+<td>Defizit einer Zone setzen</td>
+</tr>
+<tr>
+<td><code>GET /wb?pw=...&amp;step=1</code></td>
+<td>Tag sofort abschließen (Test)</td>
+</tr>
+</tbody>
+</table>
+<p>Globale Schlüssel: <code>en</code> (1 = ein), <code>et0</code> (Nummer des ET0-Sensors), <code>rain</code> (Nummer des Regensensors), <code>temp</code> (Temperatursensor für Hargreaves-Samani), <code>et0d</code> (Standard-ET0 mm/Tag, 0 = keiner), <code>reff</code> (wirksamer Regenanteil %, Standard 80), <code>zones</code> (Liste).</p>
+<p>Zonenschlüssel: <code>sid</code> (Stationsindex ab 0), <code>kc</code> (1.0), <code>pr</code> (mm/h), <code>area</code> (m²), <code>fc</code> / <code>wp</code> (30 / 12 % VWC), <code>root</code> (200 mm), <code>mad</code> (50 %), <code>eff</code> (80 %), <code>max</code> (100 %, 0 = keine Grenze), <code>sn</code> (Nummer des Bodenfeuchtesensors), <code>sw</code> (Gewichtung des Sensors, 100 %).</p>
+<p>Beispiel (Rasen, SMT100 als Sensor 3, ET0 von Sensor 10, Regen von Sensor 11):</p>
+<pre><code>GET /wb?pw=...&amp;json={&quot;en&quot;:1,&quot;et0&quot;:10,&quot;rain&quot;:11,&quot;zones&quot;:[{&quot;sid&quot;:0,&quot;kc&quot;:0.8,&quot;pr&quot;:15,&quot;fc&quot;:30,&quot;wp&quot;:12,&quot;root&quot;:150,&quot;sn&quot;:3}]}
+</code></pre>
+<p>Stand je Zone: <code>d</code> Defizit jetzt, <code>dm</code> Defizit laut Modell, <code>taw</code>, <code>raw</code> (Schwelle), <code>sok</code> (Sensor verwendet), <code>rt</code> (Laufzeit in Sekunden, die jetzt auffüllen würde), <code>lmm</code> / <code>lt</code> (letzte Bewässerung in mm und Zeitpunkt). Globaler Stand <code>st</code>: <code>et0</code>, <code>rain</code>, <code>src</code> des letzten Tagesschritts (0 keine, 1 Sensor, 2 Hargreaves, 3 manuell, 4 Standardwert), <code>cet0</code> / <code>crain</code> heute gesammelt (-1 = noch nichts).</p>
+<p>Siehe auch: <a href="../crop-steering-de/">Crop Steering</a> · <a href="../irrigation-extensions-de/">Leckerkennung, Durchfluss-Statistik, Matter</a> · <a href="../pro-api-endpoints-de/">API-Ergänzung</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../custom.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

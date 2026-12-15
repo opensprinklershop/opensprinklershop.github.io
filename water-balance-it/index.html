@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://opensprinklershop.github.io/water-balance-it/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Bilancio idrico per zona (FAO-56) - OpenSprinkler Shop Documentation</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../custom.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Bilancio idrico per zona (FAO-56)";
+        var mkdocs_page_input_path = "water-balance-it.md";
+        var mkdocs_page_url = "/water-balance-it/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> OpenSprinkler Shop Documentation
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Base Manual v2.2.1(4)</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../2.2.1/221_4_manual/">User Manual</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../2.2.1/221_4_api/">API Reference</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">OpenSprinklerPro Extensions</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../opensprinklerpro/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../zigbee/">Zigbee Configuration</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../analog-sensor-config/">Analog Sensor Config</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">MCP and AI</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../mcp-server/">MCP Server</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ai-programming/">AI Program Creation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../sensor-automation/">Sensor Automation</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../rainmaker-provisioning/">RainMaker Provisioning</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fyta-sensors/">FYTA Sensors</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../troubleshooting/">Troubleshooting</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Archived</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../archive/">Previous Manuals and API docs</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../faq/">FAQ</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">OpenSprinkler Shop Documentation</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Bilancio idrico per zona (FAO-56)</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware/edit/master/docs/water-balance-it.md" class="icon icon-github"> Edit on GitHub</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="bilancio-idrico-per-zona-fao-56">Bilancio idrico per zona (FAO-56)</h1>
+<p>Firmware 2.4.0(231) e successivi, <strong>ESP32 (OpenSprinkler Pro) e OSPi/Linux</strong>. Non disponibile su ESP8266 (OS 3.x).</p>
+<p>Il bilancio idrico irriga una zona solo quando il suolo ha davvero bisogno d’acqua, e allora esattamente nella quantità che ha perso. Invece di scalare un tempo di esecuzione fisso con una percentuale meteo, il controller tiene ogni giorno un conto dell’acqua nella zona radicale di ogni zona gestita: l’evaporazione viene addebitata, pioggia e irrigazione vengono accreditate.</p>
+<div class="admonition note">
+<p class="admonition-title">Versioni</p>
+<p><strong>Firmware:</strong> 2.4.0(231) e successivi. <strong>App:</strong> le pagine mostrate di seguito sono disponibili con la versione dell’app successiva alla 2.4.236. Compaiono solo se il controller supporta il bilancio idrico. Testato su un ESP32-C5 (OpenSprinkler Pro); OSPi è stato solo compilato.</p>
+</div>
+<p>Il bilancio idrico è <strong>disattivato finché non viene configurato</strong>. Senza configurazione il controller si comporta esattamente come prima.</p>
+<h2 id="1-come-funziona">1. Come funziona</h2>
+<p>Immaginate la zona radicale come un serbatoio. Quando è pieno, il suolo trattiene tutta l’acqua che può (capacità di campo). Piante e sole lo svuotano giorno dopo giorno; pioggia e irrigazione lo riempiono di nuovo.</p>
+<table>
+<thead>
+<tr>
+<th>Termine</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TAW</strong> (acqua totale disponibile)</td>
+<td>Dimensione del serbatoio in mm: l’acqua tra capacità di campo e punto di appassimento entro la profondità radicale. TAW = (capacità di campo − punto di appassimento) / 100 × profondità radicale.</td>
+</tr>
+<tr>
+<td><strong>Esaurimento (depletion)</strong></td>
+<td>Quanto manca a un serbatoio pieno, in mm. 0 mm = capacità di campo.</td>
+</tr>
+<tr>
+<td><strong>ET0</strong></td>
+<td>Evapotraspirazione di riferimento in mm/giorno: quanta acqua perde una superficie erbosa bassa e ben irrigata a causa di sole, calore, vento e aria secca.</td>
+</tr>
+<tr>
+<td><strong>Kc</strong></td>
+<td>Coefficiente colturale: il consumo idrico della vostra coltura rispetto all’ET0 (prato circa 0,8).</td>
+</tr>
+<tr>
+<td><strong>MAD</strong> (esaurimento ammesso)</td>
+<td>Soglia in percentuale della TAW. Al di sotto di essa le piante trovano ancora acqua a sufficienza e la zona viene saltata.</td>
+</tr>
+</tbody>
+</table>
+<p>Ogni giorno a mezzanotte locale ogni zona viene conteggiata:</p>
+<pre><code>depletion(new) = depletion + ET0 × Kc − rain × effective share − irrigation × efficiency
+</code></pre>
+<p>limitato a 0 … TAW. La pioggia oltre la capacità di campo defluisce o drena e non viene accumulata.</p>
+<p>Quando parte un <strong>programma con regolazione meteo attiva</strong>, ogni zona gestita dal bilancio idrico viene decisa singolarmente:</p>
+<ul>
+<li>esaurimento <strong>inferiore</strong> a MAD × TAW → la zona viene <strong>saltata</strong>,</li>
+<li>altrimenti viene eseguita per <strong>esaurimento / (intensità di precipitazione × efficienza)</strong>, in modo che il serbatoio sia di nuovo pieno, al massimo per <code>max</code> percento del tempo programmato.</li>
+</ul>
+<p>Per queste zone il bilancio sostituisce la scalatura percentuale (regolazione di programma tramite meteo e sensori), così pioggia ed evaporazione non vengono contate due volte. Una restrizione di irrigazione continua ad applicarsi. I programmi senza regolazione meteo, le esecuzioni manuali e i programmi di esecuzione singola non vengono modificati. Le zone che non fanno parte del bilancio idrico mantengono la normale regolazione meteo.</p>
+<div class="admonition warning">
+<p class="admonition-title">Il tempo programmato è il limite superiore</p>
+<p>Con il valore predefinito <code>max</code> = 100 % una zona non viene mai eseguita più a lungo del tempo programmato. Impostate nel programma il tempo dell’esecuzione più lunga che accettereste, ad esempio 60 o 90 minuti per un prato, e non i 20 minuti con cui irrigate ogni giorno. Altrimenti il bilancio non può colmare il deficit in una sola esecuzione e recupera nei giorni successivi.</p>
+</div>
+<h2 id="2-fonti-dei-dati">2. Fonti dei dati</h2>
+<table>
+<thead>
+<tr>
+<th>Valore</th>
+<th>Fonte</th>
+<th>Alternativa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ET0</td>
+<td>un sensore che fornisce l’ET0 in mm/giorno, ad es. sensore di tipo 109 <em>Weather service ETO</em></td>
+<td>senza sensore ET0: minimo e massimo giornalieri di un sensore di temperatura dell’aria, ET0 secondo Hargreaves-Samani (richiede la posizione del dispositivo per la latitudine); altrimenti un’ET0 predefinita fissa</td>
+</tr>
+<tr>
+<td>Pioggia</td>
+<td>un sensore che fornisce la pioggia del giorno in mm, ad es. tipo 106; conta il valore più alto del giorno</td>
+<td>inserita a mano per oggi</td>
+</tr>
+<tr>
+<td>Irrigazione</td>
+<td>tempo di esecuzione × intensità di precipitazione della zona</td>
+<td>con superficie e sensore di flusso: litri misurati / superficie (1 l/m² = 1 mm)</td>
+</tr>
+<tr>
+<td>Umidità del suolo (opzionale)</td>
+<td>sensore VWC in %, ad es. Truebner SMT100</td>
+<td>solo modello</td>
+</tr>
+</tbody>
+</table>
+<p>Un sensore di umidità del suolo corregge il modello: l’esaurimento viene calcolato dalla lettura come (capacità di campo − VWC) / 100 × profondità radicale e mescolato al modello secondo il suo peso (100 % = solo sensore). Le letture più vecchie di 6 ore vengono ignorate. Subito dopo un riavvio si usa l’esaurimento modellato finché il sensore non è stato letto di nuovo.</p>
+<p>I valori raccolti durante il giorno (ET0, pioggia, intervallo di temperatura) e l’esaurimento di ogni zona sopravvivono a un riavvio (file <code>irrigst.dat</code>).</p>
+<h2 id="3-configurazione-nellapp">3. Configurazione nell’app</h2>
+<ol>
+<li>Menu laterale → <strong>Avanzato</strong> → <strong>Funzioni principali</strong>: selezionate <em>Bilancio idrico</em>. Questo attiva il bilancio idrico nel controller (come la casella <em>Attiva bilancio idrico</em> nella sua pagina) e lo mostra nella pagina iniziale. Potete anche scegliere la posizione nella pagina iniziale o renderlo l’unica funzione principale.</li>
+<li>
+<p>Aprite la pagina <strong>Bilancio idrico</strong> (pagina iniziale o <em>Funzioni principali</em>). In <strong>Impostazioni</strong> scegliete le fonti dei dati:</p>
+<ul>
+<li><strong>Sensore ET0 (mm/giorno)</strong>, <strong>Sensore di pioggia (mm al giorno)</strong>,</li>
+<li><strong>Sensore di temperatura dell’aria (alternativo)</strong> per i giorni senza valore del sensore ET0,</li>
+<li><strong>ET0 predefinita (mm/giorno)</strong> per i giorni senza alcuna fonte (0 = nessuna evaporazione in tali giorni),</li>
+<li><strong>Pioggia efficace (%)</strong>, predefinito 80.</li>
+</ul>
+<p>Poi <strong>Salva</strong>.
+3. <strong>Aggiungi zona</strong> per ogni stazione che il bilancio deve gestire e compilate i dati della zona (sezione 4).
+4. Verificate che i programmi che irrigano queste zone abbiano la <strong>regolazione meteo</strong> attivata e impostate i loro tempi di esecuzione come limite superiore (vedi l’avviso sopra).</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Pagina</th>
+<th>Vista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bilancio idrico</strong>: dati meteo del giorno, esaurimento per zona con soglia e TAW, tempo di esecuzione per ricaricare, impostazioni</td>
+<td><img alt="Bilancio idrico" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-water-balance.png" /></td>
+</tr>
+<tr>
+<td>Modifica di una zona</td>
+<td><img alt="Editor della zona" class="mobile-screenshot" src="../assets/screenshots/pro/de/irrigation-water-balance-zone.png" /></td>
+</tr>
+</tbody>
+</table>
+<p>Le schermate mostrano l’interfaccia in tedesco.</p>
+<p>Per ogni zona la pagina mostra l’esaurimento come barra con soglia e TAW, un badge (<em>Irrigazione necessaria</em> / <em>Acqua sufficiente</em>), l’esaurimento modellato, il sensore del suolo e se viene usato, il <strong>tempo di esecuzione per ricaricare ora</strong>, l’ultima irrigazione e i dati della zona. <strong>Imposta esaurimento</strong> imposta l’esaurimento a mano, ad esempio a 0 dopo un’irrigazione abbondante. <strong>Inserisci ET0 e pioggia</strong> inserisce a mano i valori di oggi (sostituiscono i sensori per quel giorno).</p>
+<h2 id="4-dati-della-zona-e-come-trovare-buoni-valori">4. Dati della zona e come trovare buoni valori</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Predefinito</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coefficiente colturale (Kc)</td>
+<td>1,0</td>
+<td>consumo idrico rispetto all’ET0</td>
+</tr>
+<tr>
+<td>Intensità di precipitazione (mm/h)</td>
+<td>0</td>
+<td>quanti mm all’ora applica la zona. <strong>Obbligatorio</strong>: senza di essa la zona non viene modificata.</td>
+</tr>
+<tr>
+<td>Superficie irrigata (m²)</td>
+<td>0</td>
+<td>con superficie e sensore di flusso l’altezza d’irrigazione viene misurata invece che calcolata</td>
+</tr>
+<tr>
+<td>Profondità radicale (mm)</td>
+<td>200</td>
+<td>profondità da cui le radici prelevano acqua</td>
+</tr>
+<tr>
+<td>Capacità di campo / punto di appassimento (% VWC)</td>
+<td>30 / 12</td>
+<td>contenuto d’acqua del suolo a pieno e quando le piante appassiscono</td>
+</tr>
+<tr>
+<td>Esaurimento ammesso (% di TAW)</td>
+<td>50</td>
+<td>MAD, soglia di salto</td>
+</tr>
+<tr>
+<td>Efficienza di applicazione (%)</td>
+<td>80</td>
+<td>quota dell’acqua applicata che raggiunge la zona radicale</td>
+</tr>
+<tr>
+<td>Limite del tempo di esecuzione (% del tempo del programma, 0 = nessuno)</td>
+<td>100</td>
+<td>limite superiore di un’esecuzione</td>
+</tr>
+<tr>
+<td>Sensore di umidità del suolo (VWC in %)</td>
+<td>nessuno</td>
+<td>correzione opzionale</td>
+</tr>
+<tr>
+<td>Peso del sensore (%)</td>
+<td>100</td>
+<td>quota del sensore nell’esaurimento</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Intensità di precipitazione.</strong> Misuratela: mettete alcune tazze o lattine a pareti dritte sul prato, eseguite la zona per 15 minuti, misurate l’altezza dell’acqua in mm e moltiplicate per 4. Con un sensore di flusso: litri al minuto × 60 / superficie in m² = mm/h. Valori tipici sono 10–15 mm/h per irrigatori a turbina e spruzzatori e 2–6 mm/h per le ali gocciolanti riferite alla superficie dell’aiuola. Se inserite la superficie e avete un sensore di flusso (SN1), l’altezza applicata è il volume misurato diviso per la superficie, quindi l’intensità di precipitazione serve solo per calcolare il tempo di esecuzione.</p>
+<p><strong>Capacità di campo e punto di appassimento</strong> (valori indicativi in % in volume, FAO-56 tabella 19):</p>
+<table>
+<thead>
+<tr>
+<th>Suolo</th>
+<th>Capacità di campo</th>
+<th>Punto di appassimento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sabbia</td>
+<td>7–17</td>
+<td>2–7</td>
+</tr>
+<tr>
+<td>Sabbia franca</td>
+<td>11–19</td>
+<td>3–10</td>
+</tr>
+<tr>
+<td>Franco sabbioso</td>
+<td>18–28</td>
+<td>6–16</td>
+</tr>
+<tr>
+<td>Franco</td>
+<td>20–30</td>
+<td>7–17</td>
+</tr>
+<tr>
+<td>Franco limoso</td>
+<td>22–36</td>
+<td>9–21</td>
+</tr>
+<tr>
+<td>Argilla</td>
+<td>32–40</td>
+<td>20–24</td>
+</tr>
+</tbody>
+</table>
+<p>Con un sensore di umidità del suolo potete leggere voi stessi la capacità di campo: irrigate abbondantemente, attendete un giorno, annotate il VWC.</p>
+<p><strong>Coefficiente colturale, profondità radicale, esaurimento ammesso</strong> (valori indicativi):</p>
+<table>
+<thead>
+<tr>
+<th>Coltura</th>
+<th>Kc</th>
+<th>Profondità radicale</th>
+<th>Esaurimento ammesso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prato</td>
+<td>0,8</td>
+<td>100–200 mm</td>
+<td>40–50 %</td>
+</tr>
+<tr>
+<td>Aiuole di ortaggi</td>
+<td>0,7–1,05 (con la crescita)</td>
+<td>200–400 mm</td>
+<td>30–50 %</td>
+</tr>
+<tr>
+<td>Arbusti e perenni affermati</td>
+<td>0,5–0,7</td>
+<td>300–600 mm</td>
+<td>50–60 %</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Efficienza.</strong> L’irrigazione a goccia raggiunge l’85–90 %, spruzzatori e irrigatori a turbina il 70–80 % a seconda di vento e sovrapposizione.</p>
+<h2 id="5-esempio">5. Esempio</h2>
+<p>Prato su terreno franco: capacità di campo 30 %, punto di appassimento 12 %, profondità radicale 150 mm, Kc 0,8, intensità di precipitazione 15 mm/h, efficienza 80 %, esaurimento ammesso 50 %.</p>
+<ul>
+<li>TAW = (30 − 12) / 100 × 150 = <strong>27 mm</strong>, soglia = 50 % = <strong>13,5 mm</strong>.</li>
+<li>Una settimana soleggiata con ET0 = 4 mm/giorno: il prato consuma 4 × 0,8 = 3,2 mm/giorno.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Mattina del giorno</th>
+<th>Esaurimento</th>
+<th>Programma alle 06:00</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3,2 mm</td>
+<td>saltato</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6,4 mm</td>
+<td>saltato</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9,6 mm</td>
+<td>saltato</td>
+</tr>
+<tr>
+<td>4</td>
+<td>12,8 mm</td>
+<td>saltato</td>
+</tr>
+<tr>
+<td>5</td>
+<td>16,0 mm</td>
+<td>eseguito 16 / (15 × 0,8) h = <strong>80 min</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>3,2 mm</td>
+<td>saltato</td>
+</tr>
+</tbody>
+</table>
+<p>Il prato viene irrigato una volta ogni cinque giorni, in profondità, invece di 20 minuti ogni giorno. Per gli 80 minuti il tempo di programma di questa zona deve essere di almeno 80 minuti (con <code>max</code> = 100 %); con un tempo di programma di 30 minuti la zona verrebbe eseguita 30 minuti e lascerebbe 10 mm di esaurimento per i giorni successivi. Se il giorno 3 piovono 10 mm, ne contano 8 (80 % efficace), l’esaurimento scende a 1,6 mm e l’esecuzione successiva slitta di due o tre giorni.</p>
+<h2 id="6-verifica-e-risoluzione-dei-problemi">6. Verifica e risoluzione dei problemi</h2>
+<ul>
+<li><strong>La zona non viene mai modificata</strong>: intensità di precipitazione 0, bilancio idrico disattivato, oppure il programma non ha la regolazione meteo.</li>
+<li><strong>La zona esegue sempre l’intero tempo di programma</strong>: il deficit richiede più tempo di quello programmato; aumentate il tempo di programma o <code>max</code>.</li>
+<li><strong>Fonte ET0 “none”</strong> nei dati meteo: nessun valore del sensore ET0, nessun sensore di temperatura e nessuna ET0 predefinita. Senza ET0 l’esaurimento cambia solo con pioggia e irrigazione.</li>
+<li><strong>Il tempo di esecuzione è troppo lungo o troppo corto</strong> rispetto a quanto osservate: controllate prima l’intensità di precipitazione (prova con le tazze), poi capacità di campo, profondità radicale ed efficienza.</li>
+<li><strong>La pioggia viene conteggiata troppo bassa</strong>: il sensore di pioggia deve fornire la pioggia del giorno (cumulativa); si usa il valore più alto del giorno.</li>
+<li><strong>Sensore segnato come “non usato”</strong>: nessuna lettura nelle ultime 6 ore, oppure nessuna lettura ancora dopo un riavvio.</li>
+</ul>
+<h2 id="7-api-wb">7. API (<code>/wb</code>)</h2>
+<p>Tutte le impostazioni sono disponibili anche senza app (<code>pw</code> = hash MD5 della password del dispositivo, <code>json</code> = oggetto JSON codificato come URL, al massimo 6 kB). La risposta contiene sempre configurazione e stato.</p>
+<table>
+<thead>
+<tr>
+<th>Chiamata</th>
+<th>Effetto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /wb?pw=...</code></td>
+<td>configurazione e stato</td>
+</tr>
+<tr>
+<td><code>GET /wb?pw=...&amp;json={...}</code></td>
+<td>sostituisce la configurazione</td>
+</tr>
+<tr>
+<td><code>GET /wb?pw=...&amp;et0=4.2&amp;rain=0</code></td>
+<td>valori di oggi a mano (un giorno, sostituiscono i sensori)</td>
+</tr>
+<tr>
+<td><code>GET /wb?pw=...&amp;sid=0&amp;d=12.5</code></td>
+<td>imposta l’esaurimento di una zona</td>
+</tr>
+<tr>
+<td><code>GET /wb?pw=...&amp;step=1</code></td>
+<td>chiude subito il giorno (test)</td>
+</tr>
+</tbody>
+</table>
+<p>Chiavi globali: <code>en</code> (1 = attivo), <code>et0</code> (numero del sensore ET0), <code>rain</code> (numero del sensore di pioggia), <code>temp</code> (sensore di temperatura per Hargreaves-Samani), <code>et0d</code> (ET0 predefinita mm/giorno, 0 = nessuna), <code>reff</code> (quota di pioggia efficace %, predefinito 80), <code>zones</code> (elenco).</p>
+<p>Chiavi della zona: <code>sid</code> (indice della stazione, da 0), <code>kc</code> (1.0), <code>pr</code> (mm/h), <code>area</code> (m²), <code>fc</code> / <code>wp</code> (30 / 12 % VWC), <code>root</code> (200 mm), <code>mad</code> (50 %), <code>eff</code> (80 %), <code>max</code> (100 %, 0 = nessun limite), <code>sn</code> (numero del sensore di umidità del suolo), <code>sw</code> (peso del sensore, 100 %).</p>
+<p>Esempio (prato, SMT100 come sensore 3, ET0 dal sensore 10, pioggia dal sensore 11):</p>
+<pre><code>GET /wb?pw=...&amp;json={&quot;en&quot;:1,&quot;et0&quot;:10,&quot;rain&quot;:11,&quot;zones&quot;:[{&quot;sid&quot;:0,&quot;kc&quot;:0.8,&quot;pr&quot;:15,&quot;fc&quot;:30,&quot;wp&quot;:12,&quot;root&quot;:150,&quot;sn&quot;:3}]}
+</code></pre>
+<p>Stato per zona: <code>d</code> esaurimento attuale, <code>dm</code> esaurimento modellato, <code>taw</code>, <code>raw</code> (soglia), <code>sok</code> (sensore usato), <code>rt</code> (tempo di esecuzione in secondi che ricaricherebbe ora), <code>lmm</code> / <code>lt</code> (ultima irrigazione in mm e ora). Stato globale <code>st</code>: <code>et0</code>, <code>rain</code>, <code>src</code> dell’ultimo passo giornaliero (0 nessuna, 1 sensore, 2 Hargreaves, 3 manuale, 4 predefinita), <code>cet0</code> / <code>crain</code> raccolti oggi (-1 = ancora nulla).</p>
+<p>Vedi anche: <a href="../crop-steering-it/">Crop Steering</a> · <a href="../irrigation-extensions-it/">Rilevamento perdite, statistiche di flusso, Matter</a> · <a href="../pro-api-endpoints-it/">Addendum API</a></p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../custom.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

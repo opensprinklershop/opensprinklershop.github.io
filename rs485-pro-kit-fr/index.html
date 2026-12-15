@@ -61,7 +61,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
                   </li>
@@ -280,6 +284,14 @@ a besoin de sa propre adresse. Plan recommandé :</p>
 <li>Saisissez la nouvelle adresse dans <strong>ID Modbus (Modbus ID)</strong> et appuyez sur <strong>Définir l'ID Modbus SMT100 (Set SMT100 Modbus ID)</strong>. Confirmez.</li>
 <li>Étiquetez le câble du capteur avec l'adresse, raccordez le capteur suivant et recommencez.</li>
 </ol>
+<div class="admonition tip">
+<p class="admonition-title">Firmware 2.4.0(231) et ultérieur : changer l'adresse d'un seul capteur</p>
+<p>Un capteur dont l'adresse actuelle est connue peut recevoir une nouvelle adresse pendant que les autres capteurs
+restent raccordés : avec l'<strong>Assistant de capteur</strong> de l'app (option <em>Le capteur a une adresse connue</em>) ou
+<code>/sa?pw=...&amp;nr=&lt;sensor&gt;&amp;id=&lt;new&gt;&amp;from=&lt;current&gt;</code>. Seule la diffusion (broadcast) pour un capteur à l'état d'usine
+ou d'adresse inconnue exige encore qu'il soit seul sur le bus. Pour un SMT100 dans un
+substrat, l'assistant crée aussi le capteur d'humidité du substrat, voir <a href="../crop-steering-fr/">Crop Steering</a>.</p>
+</div>
 <h3 id="52-creer-les-capteurs">5.2 Créer les capteurs</h3>
 <table>
 <thead>

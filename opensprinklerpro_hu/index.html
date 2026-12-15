@@ -61,7 +61,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
                   </li>
@@ -122,7 +126,7 @@
               
                 <h1 id="opensprinklerpro-kiterjesztesek">OpenSprinklerPro kiterjesztések</h1>
 <p>Az OpenSprinklerPro egy kibővített funkciókészlet az OpenSprinkler öntözésvezérlőkhöz, amelyek modern rádiós integrációkat, fejlettebb érzékelőket, online frissítéseket, valamint AI/MCP hozzáférést és komplex eszköz-felügyeletet igényelnek. Az alapvető OpenSprinkler funkciókra épül: zónák, programok, időjáráshoz való igazítás (Weather Adjustment), naplózás és távoli elérés az applikáción/böngészőn keresztül.</p>
-<p>Az OpenSprinklerShop saját szoftverága (Firmware), amely tartalmazza az OpenSprinklerPro kiterjesztéseket is, az upstream verzióktól független verziószámozást használ. A jelenlegi OpenSprinklerShop firmware verzió: <strong>2.4.0(230)</strong>.</p>
+<p>Az OpenSprinklerShop saját szoftverága (Firmware), amely tartalmazza az OpenSprinklerPro kiterjesztéseket is, az upstream verzióktól független verziószámozást használ. A jelenlegi OpenSprinklerShop firmware verzió: <strong>2.4.0(231)</strong>.</p>
 <h2 id="attekintes">Áttekintés</h2>
 <p>Az OpenSprinklerPro a következő területeken kínál kiegészítő funkciókat:</p>
 <ul>
@@ -241,7 +245,7 @@
 - Az ESP32-C5 Zigbee és Matter változatok különálló firmware-ek. A Zigbee és a Matter rádiócsatornák nem futhatnak egyidejűleg ugyanazon az ESP32-C5 chipen.
 - A Zigbee végpontokhoz ESP32-C5 és <code>OS_ENABLE_ZIGBEE</code> opció szükséges.
 - A BLE végpontokhoz ESP32 és <code>OS_ENABLE_BLE</code> szükséges; az ESP8266 nem támogatja a BLE-t.</p>
-<p>Lásd még: <a href="pro-api-endpoints-hu.md">API kiegészítések</a> (opcionális), <a href="../CHANGELOG/">CHANGELOG</a>.</p>
+<p>Lásd még: <a href="../pro-api-endpoints/">API kiegészítések</a> (opcionális), <a href="../CHANGELOG/">CHANGELOG</a>.</p>
 <h2 id="felhasznaloi-felulet-ui-es-mobil-kepernyofotok">Felhasználói felület (UI) és mobil képernyőfotók</h2>
 <p>Az OpenSprinklerPro kiterjesztéseit a normál webes/appos felhasználói felületről vezérelheti. A REST API végpontok elsősorban integrációkra és diagnosztikára szolgálnak; a felhasználói beállítások az alábbi menükből érhetők el.</p>
 <table>

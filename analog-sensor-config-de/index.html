@@ -61,7 +61,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
                   </li>
@@ -191,6 +195,10 @@
 <tr>
 <td>Truebner SMT100 RS485 Modbus, Permittivitätsmodus</td>
 <td>Liest die dielektrische Permittivität des SMT100 für Diagnose oder erweiterte Bodenmodelle.</td>
+</tr>
+<tr>
+<td>Substratfeuchte (aus der Permittivität)</td>
+<td>Rechnet die Permittivität eines SMT100 im Permittivitätsmodus in den Wassergehalt eines Substrats um (Torf, Kokos, Steinwolle, …), mit Kalibrierpunkten. Ab Firmware 2.4.0(231), Typ 70. Siehe <a href="../crop-steering-de/#substrate-sensor">Crop Steering</a>.</td>
 </tr>
 <tr>
 <td>Truebner TH100 RS485 Modbus, Feuchtemodus</td>

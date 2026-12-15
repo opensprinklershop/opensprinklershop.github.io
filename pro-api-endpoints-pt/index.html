@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://opensprinklershop.github.io/pro-api-endpoints-pt/" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Adendo de API e Plataformas OpenSprinklerPro - OpenSprinkler Shop Documentation</title>
+    <title>Adendo de API e plataformas do OpenSprinklerPro - OpenSprinkler Shop Documentation</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -13,7 +13,7 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "Adendo de API e Plataformas OpenSprinklerPro";
+        var mkdocs_page_name = "Adendo de API e plataformas do OpenSprinklerPro";
         var mkdocs_page_input_path = "pro-api-endpoints-pt.md";
         var mkdocs_page_url = "/pro-api-endpoints-pt/";
       </script>
@@ -61,7 +61,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
                   </li>
@@ -110,7 +114,7 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">Adendo de API e Plataformas OpenSprinklerPro</li>
+      <li class="breadcrumb-item active">Adendo de API e plataformas do OpenSprinklerPro</li>
     <li class="wy-breadcrumbs-aside">
           <a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware/edit/master/docs/pro-api-endpoints-pt.md" class="icon icon-github"> Edit on GitHub</a>
     </li>
@@ -120,15 +124,15 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="adendo-de-api-e-plataformas-opensprinklerpro">Adendo de API e Plataformas OpenSprinklerPro</h1>
-<p>Este documento contém a descrição técnica de endpoints HTTP adicionais adicionados após as especificações básicas de hardware.</p>
-<p>The OpenSprinklerShop firmware, including OpenSprinklerPro, uses its own firmware version numbering independent of upstream OpenSprinkler releases. Current OpenSprinklerShop firmware version: <strong>2.4.0(230)</strong>.</p>
-<h2 id="correcoes-de-plataforma">Correções de Plataforma</h2>
+                <h1 id="adendo-de-api-e-plataformas-do-opensprinklerpro">Adendo de API e plataformas do OpenSprinklerPro</h1>
+<p>Este adendo documenta endpoints do firmware e detalhes de plataforma que foram adicionados depois das páginas originais do manual 2.2.1.</p>
+<p>O firmware da OpenSprinklerShop, incluindo o OpenSprinklerPro, usa a sua própria numeração de versões, independente dos lançamentos do OpenSprinkler original. Versão atual do firmware da OpenSprinklerShop: <strong>2.4.0(231)</strong>.</p>
+<h2 id="correcoes-de-plataforma">Correções de plataforma</h2>
 <table>
 <thead>
 <tr>
 <th>Endpoint</th>
-<th>Plataformas Suportadas</th>
+<th>Plataformas suportadas</th>
 <th>Notas</th>
 </tr>
 </thead>
@@ -136,17 +140,27 @@
 <tr>
 <td><code>/uc</code>, <code>/uu</code>, <code>/us</code>, <code>/ub</code></td>
 <td>ESP32, ESP8266</td>
-<td>Endpoints de atualizações online (FOTA) e backups completos de configuração. Não disponíveis em builds OSPi/Linux.</td>
+<td>Endpoints de atualização online do firmware e de backup completo. Não disponíveis em compilações OSPi/Linux.</td>
 </tr>
 <tr>
 <td><code>/sx</code></td>
 <td>ESP32, ESP8266, OSPi</td>
-<td>Backups de configurações de sensores.</td>
+<td>Backup/importação somente da configuração de sensores. Distinto de <code>/ub</code>.</td>
+</tr>
+<tr>
+<td><code>/ul</code>, <code>/uf</code>, <code>/ui/*</code></td>
+<td>ESP32, OSPi</td>
+<td>Interface web no dispositivo: estado/instalação, envio de pacote (somente ESP32, porta 8080), arquivos estáticos da UI. Não no ESP8266 (sem espaço).</td>
 </tr>
 <tr>
 <td><code>/jw</code></td>
 <td>ESP32, ESP8266, OSPi</td>
-<td>Relatórios mensais de consumo e fluxo de água.</td>
+<td>Dados mensais de consumo de água.</td>
+</tr>
+<tr>
+<td><code>/db?lp=1\|2\|3</code></td>
+<td>ESP32</td>
+<td>Diagnóstico: profiler do laço principal (<code>lp=1</code> ler, <code>lp=2</code> ler e zerar, <code>lp=3</code> benchmark do sistema de arquivos, bloqueia 1–3 s). Sem <code>lp</code>, o objeto de diagnóstico <code>/db</code> habitual.</td>
 </tr>
 <tr>
 <td><code>/tg</code>, <code>/tl</code>, <code>/ta</code>, <code>/tc</code>, <code>/tx</code></td>
@@ -156,28 +170,106 @@
 <tr>
 <td><code>/rk</code>, <code>/rp</code>, <code>/ru</code></td>
 <td>ESP32 com <code>ENABLE_RAINMAKER</code></td>
-<td>Status e provisionamento na nuvem ESP RainMaker.</td>
+<td>Estado do ESP RainMaker, provisionamento e fluxos de desvinculação/reset.</td>
 </tr>
 <tr>
 <td><code>/jm</code>, <code>/mm</code></td>
 <td>ESP32 com <code>ENABLE_MATTER</code></td>
-<td>Emparelhamento do protocolo Matter.</td>
+<td>Informações de pareamento Matter e janela de comissionamento. <code>/jm</code> também lê e define as opções de apresentação <code>stn</code>, <code>flow</code>, <code>irr</code>.</td>
+</tr>
+<tr>
+<td><code>/wb</code>, <code>/lk</code>, <code>/cg</code>, <code>/fs</code></td>
+<td>ESP32, OSPi</td>
+<td>Balanço hídrico por zona, detecção de vazamentos, Crop Steering, estatísticas de vazão por estação. Não no ESP8266. Ver <a href="../water-balance-pt/">Balanço hídrico</a>, <a href="../crop-steering-pt/">Crop Steering</a> e <a href="../irrigation-extensions-pt/">Detecção de vazamentos, estatísticas de vazão, Matter</a>.</td>
 </tr>
 <tr>
 <td><code>/bd</code>, <code>/bs</code>, <code>/bc</code></td>
 <td>ESP32 com <code>OS_ENABLE_BLE</code></td>
-<td>Controles de scanners Bluetooth Low Energy (BLE).</td>
+<td>Varredura BLE e gerenciamento de dispositivos descobertos.</td>
 </tr>
 <tr>
 <td><code>/ir</code>, <code>/iw</code>, <code>/zj</code>, <code>/zs</code>, <code>/zg</code>, <code>/zd</code>, <code>/zo</code>, <code>/zc</code></td>
-<td>ESP32-C5 com suporte Zigbee/IEEE 802.15.4</td>
-<td>Chaveamento de rádio e comunicação do gateway/cliente Zigbee.</td>
+<td>ESP32-C5 com suporte a Zigbee/IEEE 802.15.4</td>
+<td>Modo de rádio e endpoints de gateway/cliente Zigbee.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="balanco-hidrico-detecao-de-fugas-crop-steering-consumo-por-estacao-a-partir-do-firmware-240231-esp32-e-ospi">Balanço hídrico, deteção de fugas, crop steering, consumo por estação (a partir do firmware 2.4.0(231), ESP32 e OSPi)</h2>
-<p>Endpoints <code>/wb</code>, <code>/lk</code>, <code>/cg</code> e <code>/fs</code>, sexto campo (volume de água) nos registos de estação de <code>/jl</code> e opções Matter <code>stn</code>, <code>flow</code>, <code>irr</code> de <code>/jm</code>: ver <a href="../irrigation-extensions/">a página em inglês</a>. Não disponível no ESP8266, exceto o campo em <code>/jl</code>.</p>
-<h2 id="atualizacao-online-e-backup">Atualização Online e Backup</h2>
+<h2 id="conformidade-com-a-en-18031-1-opcao-de-compilacao-en18031_compliance-padrao-ligada-no-esp32">Conformidade com a EN 18031-1 (opção de compilação <code>EN18031_COMPLIANCE</code>, padrão ligada no ESP32)</h2>
+<p>Medidas exigidas pela RED 2014/53/UE art. 3.3 d (EN 18031-1). Desative com <code>-D EN18031_COMPLIANCE=0</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Comportamento</th>
+<th>Plataformas</th>
+<th>Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opção "Ignorar senha" forçada como desligada</td>
+<td>ESP32</td>
+<td><code>ipas</code> em <code>/jo</code> é sempre 0 e <code>/co?ipas=1</code> não tem efeito. Toda chamada de API precisa de <code>pw</code>.</td>
+</tr>
+<tr>
+<td>Senha de dispositivo gerada</td>
+<td>ESP32</td>
+<td>Ao iniciar o AP de configuração WiFi, é gerada uma senha aleatória de 12 caracteres. Ela é exibida no display (linha <code>PW:</code>) e na página de configuração; <code>/jsap</code> a retorna como <code>"gpw"</code>. Permanece válida até ser alterada com <code>/sp</code>; uma redefinição de fábrica emite uma nova na próxima inicialização do AP.</td>
+</tr>
+<tr>
+<td>Campo <code>pwdef</code> em <code>/jo</code></td>
+<td>ESP32</td>
+<td><code>1</code> enquanto a senha padrão de fábrica (<code>opendoor</code>) ainda estiver ativa (dispositivos atualizados de um firmware mais antigo). A UI deve pedir ao usuário que defina uma nova senha.</td>
+</tr>
+<tr>
+<td>Limite de tentativas de login</td>
+<td>ESP32</td>
+<td>5 verificações de senha malsucedidas em 5 minutos bloqueiam a API e <code>/update</code> por 30 segundos (resultado 2, não autorizado).</td>
+</tr>
+<tr>
+<td>Banda do AP de configuração</td>
+<td>ESP32-C5</td>
+<td>O AP de configuração é sempre de 2,4 GHz (canal 1); o modo estação pode usar 2,4 GHz e 5 GHz. Código de país WiFi <code>DE</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="balanco-hidrico-deteccao-de-vazamentos-crop-steering-estatisticas-de-vazao-firmware-240231-e-posterior-esp32-e-ospi">Balanço hídrico, detecção de vazamentos, Crop Steering, estatísticas de vazão (firmware 2.4.0(231) e posterior, ESP32 e OSPi)</h2>
+<p>Todos os quatro ficam desligados até serem configurados; chaves, padrões e campos de estado estão descritos em <a href="../water-balance-pt/">Balanço hídrico</a>, <a href="../crop-steering-pt/">Crop Steering</a> e <a href="../irrigation-extensions-pt/">Detecção de vazamentos, estatísticas de vazão, Matter</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /wb?pw=...</code></td>
+<td>Balanço hídrico (FAO-56): configuração e estado por zona. <code>&amp;json={...}</code> substitui a configuração, <code>&amp;et0=x&amp;rain=y</code> fornece os valores de hoje em mm, <code>&amp;sid=n&amp;d=x</code> define o esgotamento de uma zona, <code>&amp;step=1</code> encerra o dia agora.</td>
+</tr>
+<tr>
+<td><code>GET /lk?pw=...</code></td>
+<td>Detecção de vazamentos: limiares, atrasos, ações e estado do alarme. <code>&amp;json={...}</code> substitui a configuração, <code>&amp;clr=1</code> apaga o alarme e o bloqueio.</td>
+</tr>
+<tr>
+<td><code>GET /cg?pw=...</code></td>
+<td>Crop Steering por VWC/EC: zonas, fases e contadores de pulsos. <code>&amp;json={...}</code> substitui a configuração. <code>&amp;sid=n&amp;shot=1</code> pulso agora, <code>&amp;pause=&lt;minuto do dia&gt;</code> / <code>pause=-1</code> pausar e retomar, <code>&amp;fill=1</code> / <code>fill=0</code> preencher até o alvo, <code>&amp;trace=1</code> curva do dia e histórico de 7 dias de uma bancada.</td>
+</tr>
+<tr>
+<td><code>GET /fs?pw=...&amp;hist=n</code> ou <code>&amp;start=..&amp;end=..[&amp;sid=n]</code></td>
+<td>Execuções, tempo de execução, volume de água e vazão média por estação no período, somados a partir do registro de estações.</td>
+</tr>
+<tr>
+<td><code>GET /jl?pw=...</code></td>
+<td>Os registros de estação trazem o volume medido da execução como sexto campo quando há um sensor de vazão configurado (todas as plataformas).</td>
+</tr>
+<tr>
+<td><code>GET /jm?pw=...&amp;stn=0\|1&amp;flow=0\|1&amp;irr=0\|1</code></td>
+<td>Variante Matter: estações como On/Off Plug-in Unit em vez de Water Valve, endpoint Flow Sensor, endpoint Irrigation System (Matter 1.5). Informado como <code>opts</code>; ativo após uma reinicialização.</td>
+</tr>
+</tbody>
+</table>
+<p><code>json</code> é um único objeto JSON codificado em URL de no máximo 6 kB; um objeto inválido responde com o resultado 18 (erro de formato) e não altera nada. Uma chamada bem-sucedida não responde <code>{"result":1}</code>, mas sempre retorna o objeto da seção.</p>
+<h2 id="atualizacao-online-e-backup">Atualização online e backup</h2>
 <table>
 <thead>
 <tr>
@@ -188,22 +280,80 @@
 <tbody>
 <tr>
 <td><code>GET /uc?pw=...</code></td>
-<td>Verifica o manifesto de atualização e relata se um firmware mais recente está disponível.</td>
+<td>Verifica o manifesto de atualização e informa se há um firmware mais recente disponível.</td>
 </tr>
 <tr>
 <td><code>GET /uu?pw=...</code></td>
-<td>Inicia o processo de atualização do firmware. Parâmetros avançados permitem substituir URLs e hashes: <code>zu</code>, <code>mu</code>, <code>fu</code>, <code>zs</code>, <code>ms</code>; <code>vt</code> seleciona <code>zigbee</code> ou <code>matter</code>.</td>
+<td>Inicia a atualização do firmware. Parâmetros avançados podem substituir URLs e hashes: <code>zu</code>, <code>mu</code>, <code>fu</code>, <code>zs</code>, <code>ms</code>; <code>vt</code> seleciona <code>zigbee</code> ou <code>matter</code>.</td>
 </tr>
 <tr>
 <td><code>GET /us?pw=...</code></td>
-<td>Lê o status da atualização e o progresso.</td>
+<td>Lê o estado e o progresso da atualização.</td>
 </tr>
 <tr>
 <td><code>GET /ub?pw=...</code></td>
-<td>Exporta a configuração completa do controlador para backup antes da atualização.</td>
+<td>Exporta a configuração completa do controlador para backup no app antes da atualização.</td>
 </tr>
 </tbody>
 </table>
+<h2 id="interface-web-no-dispositivo-firmware-240231-e-posterior-esp32-e-ospi">Interface web no dispositivo (firmware 2.4.0(231) e posterior, ESP32 e OSPi)</h2>
+<p>A interface web pode ser armazenada no controlador e servida pelo próprio
+controlador (ESP32: LittleFS externo, OSPi: <code>&lt;data dir&gt;/ui/</code>). Um pacote de UI
+(<code>ui.tar</code>, criado por <code>tools/mkuipack.py</code>, assinado com ECDSA P-256) é instalado por
+versão de firmware em <code>/ui/&lt;version&gt;/</code>; a cópia local só é usada quando a sua
+versão é igual à do firmware em execução. Ela é a alternativa para operação offline / em
+ilha: sem acesso à Internet, o dispositivo ainda serve a sua própria UI.</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Objetivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /ul?pw=...</code></td>
+<td>Estado: <code>fw</code>, <code>installed</code> (versão servida localmente), <code>exact</code>, <code>use</code>, <code>stale</code>, <code>src</code> (0 dispositivo/automático, 1 somente dispositivo, 2 externo), <code>fb</code> (alternativa), <code>versions</code>, <code>state</code> (0 ocioso, 1 baixando, 2 verificando, 3 ativando, 4 concluído, 5 erro), <code>progress</code>, <code>received</code>, <code>total</code>, <code>free</code>, <code>fs</code>, <code>busy</code>, <code>url</code> (URL do pacote de arquivo para este firmware), <code>msg</code>.</td>
+</tr>
+<tr>
+<td><code>GET /ul?pw=...&amp;install=1[&amp;url=...]</code></td>
+<td>Baixa <code>&lt;url&gt;</code> e <code>&lt;url&gt;.sig</code> (padrão: <code>upgrade/archive/v&lt;fw&gt;_&lt;minor&gt;/ui.tar</code>) em uma tarefa em segundo plano, verifica a assinatura e ativa. <code>action</code> na resposta é 1 quando a tarefa foi iniciada.</td>
+</tr>
+<tr>
+<td><code>GET /ul?pw=...&amp;remove=1[&amp;ver=x.y.z.n]</code></td>
+<td>Remove uma ou todas as versões de UI instaladas; a página inicial recorre à URL externa.</td>
+</tr>
+<tr>
+<td><code>GET /ul?pw=...&amp;check=1</code></td>
+<td>Dispara agora a verificação automática de instalação (caso contrário 2 min após a inicialização, depois com recuo de 1 h / 6 h / 24 h).</td>
+</tr>
+<tr>
+<td><code>POST :8080/uf</code> (multipart <code>file</code>, campos <code>pw</code>, <code>sig</code>)</td>
+<td>Envia um pacote para dispositivos sem acesso à Internet. <code>sig</code> é a assinatura em base64 (<code>ui.tar.sig</code>). Pacotes sem assinatura ou de terceiros são rejeitados. Somente ESP32.</td>
+</tr>
+<tr>
+<td><code>GET /ui/...</code></td>
+<td>Arquivos estáticos da versão ativa da UI (<code>/ui/js/home.js</code>, <code>/ui/versions.json</code>, <code>/ui/&lt;version&gt;/js/...</code>), servidos codificados em gzip com cache imutável para caminhos versionados.</td>
+</tr>
+<tr>
+<td><code>GET /su</code>, <code>GET /cu?pw=...&amp;uis=0|2&amp;uifb=0|1&amp;jsp=...</code></td>
+<td>Página de configurações própria do firmware e seu destino de formulário: origem da UI, alternativa, URL externa, URL meteorológica.</td>
+</tr>
+</tbody>
+</table>
+<p>A UI externa é mais rápida, por isso continua sendo o padrão: no modo 0, a página
+inicial carrega o carregador externo com um tratador de erros e um watchdog e se
+recarrega como <code>/?ui=local</code> (cópia do dispositivo) quando o carregador falha ou não
+foi executado após <code>uifb</code> segundos; <code>/?ui=ext</code> força o carregador externo. Opções relacionadas (<code>/jo</code>,
+<code>/co</code>): <code>uisr</code> (0 externa primeiro / cópia do dispositivo quando offline, 1 sempre a cópia
+do dispositivo, 2 somente externa, nenhum pacote instalado), <code>uifb</code> (segundos antes de o
+navegador mudar para a cópia do dispositivo, padrão 6, 0 = somente em caso de erro de carregamento). <code>/jo</code> também informa <code>uiv</code> (versão instalada
+servida localmente), <code>uia</code> (1 = a página inicial usa a cópia local) e <code>uist</code> (1 = uma
+versão local mais antiga é servida no modo "somente dispositivo"). Na primeira inicialização após
+a atualização, uma URL <code>jsp</code> personalizada mantém a origem externa (<code>uisr=2</code>), a URL
+padrão muda para a cópia do dispositivo (<code>uisr=0</code>). A atualização OTA instala o pacote
+correspondente ao final da fase 2; <code>manifest.json</code> carrega <code>ui_url</code>, <code>ui_version</code>,
+<code>ui_size</code>, <code>ui_sha256</code>, <code>ui_sig</code>.</p>
 <h2 id="certificados-https-e-acme">Certificados HTTPS e ACME</h2>
 <table>
 <thead>
@@ -219,19 +369,19 @@
 </tr>
 <tr>
 <td><code>POST /tl?pw=...</code></td>
-<td>Envia um certificado personalizado PEM e chave privada. Reinicia em seguida.</td>
+<td>Envia um certificado PEM personalizado e a chave. Reinicie em seguida.</td>
 </tr>
 <tr>
 <td><code>GET /ta?pw=...</code></td>
-<td>Lê a configuração e o status do ACME (Let's Encrypt).</td>
+<td>Lê a configuração e o estado do ACME.</td>
 </tr>
 <tr>
 <td><code>POST /tc?pw=...</code></td>
-<td>Salva as configurações do ACME e solicita um certificado opcionalmente.</td>
+<td>Salva as configurações do ACME e, opcionalmente, solicita um certificado.</td>
 </tr>
 <tr>
 <td><code>GET /tx?pw=...</code></td>
-<td>Exclui dados do ACME e retorna para o certificado interno padrão.</td>
+<td>Exclui os dados do ACME e volta ao certificado interno.</td>
 </tr>
 </tbody>
 </table>
@@ -246,7 +396,7 @@
 <tbody>
 <tr>
 <td><code>GET /rk?pw=...</code></td>
-<td>Lê o status do ESP RainMaker. Parâmetros opcionais <code>reset_mapping=1</code> ou <code>factory_reset=1</code> realizam ações de manutenção.</td>
+<td>Lê o estado do RainMaker. <code>reset_mapping=1</code> ou <code>factory_reset=1</code> opcionais executam ações de manutenção.</td>
 </tr>
 <tr>
 <td><code>GET /rp?pw=...&amp;uid=...&amp;key=...</code></td>
@@ -254,19 +404,19 @@
 </tr>
 <tr>
 <td><code>GET /ru?pw=...</code></td>
-<td>Desvincula a conta RainMaker e aciona comportamentos de redefinição / reinicialização.</td>
+<td>Desvincula a conta RainMaker e dispara o comportamento de reset/reinicialização.</td>
 </tr>
 <tr>
 <td><code>GET /jm?pw=...</code></td>
-<td>Lê o estado de comissionamento do Matter, URL do QR Code e código manual de pareamento.</td>
+<td>Lê o estado de comissionamento Matter, a URL do código QR e o código de pareamento manual.</td>
 </tr>
 <tr>
 <td><code>GET /mm?pw=...&amp;t=300</code></td>
-<td>Abre a janela de pareamento do Matter; <code>t</code> é o tempo limite opcional em segundos, máximo <code>900</code>.</td>
+<td>Abre a janela de comissionamento Matter; <code>t</code> é o tempo limite opcional em segundos, máx. <code>900</code>.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="uso-de-agua-e-sensores">Uso de Água e Sensores</h2>
+<h2 id="consumo-de-agua-e-sensores">Consumo de água e sensores</h2>
 <table>
 <thead>
 <tr>
@@ -277,25 +427,29 @@
 <tbody>
 <tr>
 <td><code>GET /jw?pw=...</code></td>
-<td>Lê o uso mensal de água: taxa de pulso, mês atual e registros salvos.</td>
+<td>Lê o consumo mensal de água: taxa de pulsos, mês atual e registros armazenados.</td>
 </tr>
 <tr>
 <td><code>GET /sf?pw=...</code></td>
-<td>Lista os tipos de sensores suportados pela build atual.</td>
+<td>Lista os tipos de sensor suportados pela compilação atual.</td>
 </tr>
 <tr>
 <td><code>GET /sx?pw=...</code></td>
-<td>Exporta ou importa apenas a configuração de sensores.</td>
+<td>Exporta/importa somente a configuração de sensores.</td>
 </tr>
 <tr>
 <td><code>GET /mc</code>, <code>/ml</code>, <code>/mt</code></td>
-<td>Configura, lista e descobre tipos de monitoramento.</td>
+<td>Configuram, listam e descobrem tipos de monitor.</td>
+</tr>
+<tr>
+<td><code>GET /mc?type=5&amp;monitor=N&amp;master=1\|2</code></td>
+<td>Monitor tipo 5 <em>SET MASTER</em> (troca da fonte de água, 2.4.0(231)): enquanto o monitor <code>N</code> estiver ativo, as estações vinculadas a <code>master</code> funcionam com a outra mestra. Informado por <code>/ml</code> como <code>monitor</code>/<code>master</code>; <code>master</code> fora de 1..2 é rejeitado (resultado 18). O redirecionamento ativo está em <code>/jc</code> como <code>masrd</code> (0/1/2). Todas as plataformas.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="api-de-sensores-expandida-compativel-com-o-firmware-oficial-2215">API de sensores expandida (compatível com o firmware oficial 2.2.1(5))</h2>
-<p>O firmware oficial OpenSprinkler 2.2.1(5) introduziu uma API "Expanded Sensor". O firmware OpenSprinklerShop a partir da versão 2.4.0(230) disponibiliza os mesmos endpoints como fachada sobre o seu próprio sistema de sensores: existe apenas um armazenamento de sensores, o <code>uuid</code> oficial é o número de sensor OpenSprinklerShop <code>nr</code>, e o app oficial OpenSprinkler assim como clientes de terceiros escritos para a API oficial funcionam sem alterações. Os endpoints OpenSprinklerShop (<code>/sl</code>, <code>/sc</code>, <code>/so</code>, <code>/se</code>, ...) continuam a trabalhar sobre os mesmos dados.</p>
-<p>Disponível em ESP32, ESP8266 e OSPi. As chaves dos endpoints têm três letras.</p>
+<p>O firmware oficial do OpenSprinkler 2.2.1(5) introduziu uma API de "sensores expandida" (Expanded Sensor). O firmware da OpenSprinklerShop 2.4.0(230) e posterior implementa os mesmos endpoints como uma fachada sobre o seu próprio sistema de sensores: há um único armazenamento de sensores, o <code>uuid</code> original é o <code>nr</code> do sensor da OpenSprinklerShop, e o app oficial do OpenSprinkler, bem como clientes de terceiros escritos para a API oficial, funcionam sem alterações. Os endpoints da OpenSprinklerShop (<code>/sl</code>, <code>/sc</code>, <code>/so</code>, <code>/se</code>, ...) continuam funcionando sobre os mesmos dados.</p>
+<p>Disponível no ESP32, ESP8266 e OSPi. As chaves dos endpoints têm três letras.</p>
 <table>
 <thead>
 <tr>
@@ -310,7 +464,7 @@
 </tr>
 <tr>
 <td><code>GET /csn?pw=...&amp;uuid=-1&amp;type=...</code></td>
-<td>Adiciona (<code>uuid=-1</code> ou <code>sid=-1</code>) ou modifica um sensor. Parâmetros comuns: <code>name</code>, <code>min</code>, <code>max</code>, <code>interval</code>, <code>unit</code>, <code>flag</code>. Parâmetros por tipo: <code>children</code>/<code>action</code> (Aggregate), <code>pin</code>/<code>subtype</code>/<code>scale</code>/<code>offset</code>/<code>points</code> (ADS1115), <code>action</code> (Weather), <code>metric</code> (System Internal), <code>input</code> (Onboard Digital), <code>ntype</code> (tipo 5, veja abaixo).</td>
+<td>Adiciona (<code>uuid=-1</code> ou <code>sid=-1</code>) ou modifica um sensor. Parâmetros comuns: <code>name</code>, <code>min</code>, <code>max</code>, <code>interval</code>, <code>unit</code>, <code>flag</code>. Parâmetros por tipo: <code>children</code>/<code>action</code> (Aggregate), <code>pin</code>/<code>subtype</code>/<code>scale</code>/<code>offset</code>/<code>points</code> (ADS1115), <code>action</code> (Weather), <code>metric</code> (System Internal), <code>input</code> (Onboard Digital), <code>ntype</code> (tipo 5, ver abaixo).</td>
 </tr>
 <tr>
 <td><code>GET /dsn?pw=...&amp;uuid=...</code></td>
@@ -318,31 +472,31 @@
 </tr>
 <tr>
 <td><code>GET /jsd?pw=...</code></td>
-<td>Descrições de sensores para editores orientados por esquema: <code>sensors[]</code> (índice = <code>type</code>), <code>units[]</code>, <code>enums</code>, <code>as</code>, <code>flags</code>.</td>
+<td>Descrições de sensores para editores guiados por esquema: <code>sensors[]</code> (índice = <code>type</code>), <code>units[]</code>, <code>enums</code>, <code>as</code>, <code>flags</code>.</td>
 </tr>
 <tr>
 <td><code>GET /jsl?pw=...</code></td>
-<td>Log de sensores: <code>[[uuid,ts,value],...]</code>; <code>fmt=csv</code> ou <code>fmt=binary</code>; filtros <code>uuid</code>/<code>sid</code>, <code>before</code>, <code>after</code>, <code>count</code>, <code>cursor</code>; <code>page=1</code> ativa a paginação por slot com os cabeçalhos de resposta <code>X-OS-*</code>.</td>
+<td>Registro de sensores: <code>[[uuid,ts,value],...]</code>; <code>fmt=csv</code> ou <code>fmt=binary</code>; filtros <code>uuid</code>/<code>sid</code>, <code>before</code>, <code>after</code>, <code>count</code>, <code>cursor</code>; <code>page=1</code> ativa a paginação por slots com os cabeçalhos de resposta <code>X-OS-*</code>.</td>
 </tr>
 <tr>
 <td><code>GET /dsl?pw=...&amp;uuid=...</code></td>
-<td>Exclui os registros de log de um sensor (<code>uuid=-1</code>: log inteiro). <code>page=1</code> devolve o objeto JSON de progresso; a exclusão termina em uma única requisição (<code>done=1</code>).</td>
+<td>Exclui registros de log de um sensor (<code>uuid=-1</code>: o log inteiro). <code>page=1</code> retorna o objeto JSON de progresso; a exclusão termina em uma única requisição (<code>done=1</code>).</td>
 </tr>
 <tr>
 <td><code>GET /jpa?pw=...</code></td>
-<td>Fatores de ajuste de clima (<code>wa</code>), sensor (<code>sa</code>) e total (<code>ta</code>) por programa, mais <code>maxrt</code>.</td>
+<td>Fatores de ajuste por programa: meteorológico (<code>wa</code>), de sensor (<code>sa</code>) e total (<code>ta</code>), mais <code>maxrt</code>.</td>
 </tr>
 <tr>
 <td><code>GET /jp</code></td>
-<td>Cada entrada de programa carrega o objeto de ajuste de sensor <code>{flag,uuid,splits[]}</code> como 8º elemento (<code>{}</code> quando não há).</td>
+<td>Cada entrada de programa carrega o objeto de ajuste por sensor <code>{flag,uuid,splits[]}</code> como 8.º elemento (<code>{}</code> quando não há).</td>
 </tr>
 <tr>
 <td><code>GET /cp?...&amp;snadj=flag,uuid,x0,y0,...</code></td>
-<td>Define o ajuste de sensor do programa; <code>snadj=0,0</code> o remove. <code>v</code> continua obrigatório.</td>
+<td>Define o ajuste por sensor do programa; <code>snadj=0,0</code> o remove. <code>v</code> continua sendo obrigatório.</td>
 </tr>
 <tr>
 <td><code>GET /mp?...&amp;usa=0|1</code></td>
-<td>Início manual de programa com (<code>1</code>) ou sem (<code>0</code>) o ajuste de sensor. Sem <code>usa</code> o comportamento OpenSprinklerShop é mantido e o ajuste é aplicado.</td>
+<td>Início manual do programa com (<code>1</code>) ou sem (<code>0</code>) o ajuste por sensor. Sem <code>usa</code>, mantém-se o comportamento da OpenSprinklerShop e o ajuste é aplicado.</td>
 </tr>
 </tbody>
 </table>
@@ -350,26 +504,26 @@
 <table>
 <thead>
 <tr>
-<th>type</th>
+<th>tipo</th>
 <th>Nome oficial</th>
-<th>Sensores OpenSprinklerShop</th>
+<th>Sensores da OpenSprinklerShop</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>0</td>
 <td>Aggregate</td>
-<td>Grupos de sensores MIN/MAX/AVG/SUM e os novos MEDIAN (1004) / RANGE (1005). <code>children</code> são os membros do grupo; <code>scale</code>/<code>offset</code> dos filhos devem ser <code>1</code>/<code>0</code>.</td>
+<td>Grupos de sensores MIN/MAX/AVG/SUM e os novos MEDIAN (1004) / RANGE (1005). <code>children</code> são os membros do grupo; <code>scale</code>/<code>offset</code> do filho devem ser <code>1</code>/<code>0</code>.</td>
 </tr>
 <tr>
 <td>1</td>
 <td>ADS1115</td>
-<td>Tipos Analog Sensor Board (10, 11, 12 por partes, 15-18, 30-32, 49) e tipos ADC OSPi (50-53). <code>pin</code> 1-16 = endereço da placa 0x48-0x4B x canal 0-3. Subtipos: 0 linear, 1 por partes (novo tipo 12), 10/11 SMT50, 12/13 SMT100 analógico, 15 VH400, 16 THERM200, 17 AquaPlumb. <code>scale</code>/<code>offset</code> são aplicados após a conversão.</td>
+<td>Tipos da Analog Sensor Board (10, 11, 12 por trechos, 15-18, 30-32, 49) e tipos ADC do OSPi (50-53). <code>pin</code> 1-16 = endereço da placa 0x48-0x4B × canal 0-3. Subtipos: 0 Linear, 1 Por trechos (novo tipo 12), 10/11 SMT50, 12/13 SMT100 analógico, 15 VH400, 16 THERM200, 17 AquaPlumb. <code>scale</code>/<code>offset</code> são aplicados após a conversão.</td>
 </tr>
 <tr>
 <td>2</td>
 <td>Weather</td>
-<td>Sensores do serviço meteorológico (101-110); <code>action</code> indexa <code>enums.WeatherAction</code>.</td>
+<td>Sensores de serviço meteorológico (101-110); <code>action</code> indexa <code>enums.WeatherAction</code>.</td>
 </tr>
 <tr>
 <td>3</td>
@@ -383,19 +537,19 @@
 </tr>
 <tr>
 <td>5</td>
-<td>Sensor OpenSprinklerShop</td>
-<td>Todos os demais tipos (RS485, MQTT, Zigbee, BLE, FYTA, Gardena, remoto, medidor de fluxo, ...). <code>extra.ntype</code> é o tipo OpenSprinklerShop; as configurações específicas do tipo são editadas com <code>/sc</code>.</td>
+<td>Sensor da OpenSprinklerShop</td>
+<td>Todos os outros tipos (RS485, MQTT, Zigbee, BLE, FYTA, Gardena, remoto, medidor de vazão, ...). <code>extra.ntype</code> é o tipo da OpenSprinklerShop; as configurações específicas do tipo são editadas com <code>/sc</code>.</td>
 </tr>
 </tbody>
 </table>
 <p>Notas de comportamento:</p>
 <ul>
-<li><code>min</code>/<code>max</code> limitam a saída do sensor quando enviados com <code>/csn</code> (guardados como <code>cmin</code>/<code>cmax</code>/<code>clamp</code> em <code>sensors.json</code>); <code>status</code> reporta os bits 3/4 quando um valor foi limitado. Sensores criados com <code>/sc</code> não são limitados e reportam a sua faixa natural.</li>
-<li><code>interval</code> é em minutos; o <code>ri</code> OpenSprinklerShop é em segundos e é arredondado para minutos inteiros em <code>/jsn</code>.</li>
-<li>Subtipos pré-definidos reportam a sua unidade nativa; outra unidade do mesmo grupo (p. ex. Fahrenheit) é rejeitada porque o firmware não converte unidades.</li>
-<li>Ajustes de programa: uma curva <code>snadj</code> com dois pontos torna-se um ajuste <code>PROG_LINEAR</code>, um degrau de dois pontos torna-se <code>PROG_DIGITAL_MIN</code>, outras curvas usam o novo tipo de ajuste <code>PROG_PIECEWISE</code> (5). <code>/jp</code> reporta o primeiro ajuste de um programa; ajustes adicionais definidos com <code>/sb</code> continuam a ser aplicados pelo agendador.</li>
+<li><code>min</code>/<code>max</code> limitam a saída do sensor quando são enviados com <code>/csn</code> (armazenados como <code>cmin</code>/<code>cmax</code>/<code>clamp</code> em <code>sensors.json</code>); <code>status</code> informa o bit 3/4 quando um valor foi limitado. Sensores criados com <code>/sc</code> não são limitados e informam a sua faixa natural.</li>
+<li><code>interval</code> é em minutos; <code>ri</code> da OpenSprinklerShop é em segundos e é arredondado para minutos inteiros em <code>/jsn</code>.</li>
+<li>Subtipos fixos informam a sua unidade nativa; uma unidade diferente do mesmo grupo (p. ex. Fahrenheit) é rejeitada porque o firmware não converte unidades.</li>
+<li>Ajustes de programa: uma curva <code>snadj</code> com dois pontos torna-se um ajuste <code>PROG_LINEAR</code>, um degrau de dois pontos torna-se <code>PROG_DIGITAL_MIN</code>, outras curvas usam o novo tipo de ajuste <code>PROG_PIECEWISE</code> (5). <code>/jp</code> informa o primeiro ajuste de um programa; ajustes adicionais definidos com <code>/sb</code> continuam sendo aplicados pelo agendador.</li>
 </ul>
-<p>A referência legacy completa da API pode ser encontrada em <a href="../2.2.1/221_4_api_pt/">Referência da API do Firmware 2.2.1</a>.</p>
+<p>Para a referência completa da API legada, consulte a <a href="../2.2.1/221_4_api_pt/">Referência da API do firmware 2.2.1</a>.</p>
               
             </div>
           </div><footer>

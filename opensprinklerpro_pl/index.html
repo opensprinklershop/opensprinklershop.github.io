@@ -61,7 +61,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
                   </li>
@@ -122,7 +126,7 @@
               
                 <h1 id="rozszerzenia-opensprinklerpro">Rozszerzenia OpenSprinklerPro</h1>
 <p>OpenSprinklerPro to rozszerzony zestaw funkcji dla sterowników OpenSprinkler, zaprojektowany dla instalacji wymagających nowoczesnej integracji radiowej, zaawansowanych czujników, aktualizacji online, dostępu do asystentów AI (poprzez protokół MCP) oraz kompleksowego monitorowania urządzeń. Rozszerzenie bazuje na standardowych funkcjach nawadniania: sekcjach (strefach), harmonogramach (programach), korektach pogodowych, historii pracy i zdalnym dostępie (przeglądarka / aplikacja mobilna).</p>
-<p>Oprogramowanie OpenSprinklerShop (w tym rozszerzenia OpenSprinklerPro) posiada własną, niezależną numerację wersji firmware od głównej gałęzi (upstream). Obecna stabilna wersja firmware OpenSprinklerShop to <strong>2.4.0(230)</strong>.</p>
+<p>Oprogramowanie OpenSprinklerShop (w tym rozszerzenia OpenSprinklerPro) posiada własną, niezależną numerację wersji firmware od głównej gałęzi (upstream). Obecna stabilna wersja firmware OpenSprinklerShop to <strong>2.4.0(231)</strong>.</p>
 <h2 id="przeglad-funkcji">Przegląd funkcji</h2>
 <p>OpenSprinklerPro dodaje kluczowe rozszerzenia w następujących obszarach:</p>
 <ul>
@@ -241,7 +245,7 @@
 - Warianty ESP32-C5 Zigbee oraz Matter to dwa różne pliki oprogramowania układowego (firmware). Zigbee i Matter nie mogą działać równolegle na tym samym układzie radiowym ESP32-C5.
 - Obsługa Zigbee wymaga kontrolera ESP32-C5 oraz włączonej flagi <code>OS_ENABLE_ZIGBEE</code>.
 - Czujniki BLE wymagają ESP32 oraz flagi <code>OS_ENABLE_BLE</code>; starszy układ ESP8266 nie obsługuje technologii Bluetooth.</p>
-<p>Zobacz również: <a href="pro-api-endpoints-pl.md">Dodatek techniczny API</a> (opcjonalny), <a href="../CHANGELOG/">CHANGELOG</a>.</p>
+<p>Zobacz również: <a href="../pro-api-endpoints/">Dodatek techniczny API</a> (opcjonalny), <a href="../CHANGELOG/">CHANGELOG</a>.</p>
 <h2 id="interfejs-uzytkownika-i-zrzuty-ekranu-screenshots">Interfejs użytkownika i zrzuty ekranu (Screenshots)</h2>
 <p>Rozszerzenia OpenSprinklerPro są w pełni obsługiwane z poziomu standardowego interfejsu aplikacji mobilnej i przeglądarki internetowej. Poniższa lista zawiera opis ścieżek dostępu.</p>
 <table>

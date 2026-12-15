@@ -61,7 +61,11 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rs485-pro-kit/">RS485 Sensor Kit (Assembly)</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Water balance, leak detection, crop steering</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../water-balance/">Water balance</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../crop-steering/">Crop steering</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../irrigation-extensions/">Leak detection, flow statistics, Matter</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../pro-api-endpoints/">API and platform addendum</a>
                   </li>
@@ -122,7 +126,7 @@
               
                 <h1 id="extensao-opensprinklerpro">Extensão OpenSprinklerPro</h1>
 <p>O OpenSprinklerPro é de um conjunto estendido de funções do OpenSprinkler para instalações que necessitam de integrações modernas de rádio, sensores enriquecidos, atualizações online, acesso a IA/MCP e monitoramento avançado. Ele se baseia nas funções de irrigação existentes: zonas, programas, ajuste de clima, logs, acesso remoto e interface gráfica web/app.</p>
-<p>A linha de firmware OpenSprinklerShop (incluindo o OpenSprinklerPro) usa sua própria versão independente. A versão de firmware atual é <strong>2.4.0(230)</strong>.</p>
+<p>A linha de firmware OpenSprinklerShop (incluindo o OpenSprinklerPro) usa sua própria versão independente. A versão de firmware atual é <strong>2.4.0(231)</strong>.</p>
 <p>Esta página é autônoma, mas faz referências a manuais mais detalhados se necessário.</p>
 <h2 id="visao-geral">Visão Geral</h2>
 <p>O OpenSprinklerPro adiciona estas extensões:</p>
@@ -219,6 +223,14 @@
 <td style="text-align: center;">✅ HTTPS</td>
 <td style="text-align: center;">✅ apenas HTTP</td>
 <td style="text-align: center;">✅ HTTPS</td>
+</tr>
+<tr>
+<td>Balanço hídrico, detecção de vazamentos, crop steering (2.4.0(231))</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅</td>
 </tr>
 <tr>
 <td>MCP integrado <code>/mcp</code></td>
@@ -409,6 +421,18 @@
 <h2 id="diagnosticos-de-sistema-e-de-fluxo">Diagnósticos de Sistema e de Fluxo</h2>
 <p>A tela lateral de <strong>Diagnóstico do Sistema</strong> reúne informações técnicas em tempo real (como tempo de boot ativo, causa de reboots físicos, espaço em disco e memória livre do chip, status de conexões com os servidores de previsão meteorológica, integrador do InfluxDB e status da nuvem do OTC).</p>
 <p><img alt="Diagnóstico do Sistema" class="mobile-screenshot" src="../assets/screenshots/pro/pt/system-diagnostics.png" /></p>
+<h2 id="referencias-de-api-e-documentacao">Referências de API e documentação</h2>
+<ul>
+<li><a href="../CHANGELOG/">CHANGELOG</a> — notas de versão do conjunto de funções Pro.</li>
+<li><a href="../pro-api-endpoints-pt/">Adendo de API e plataforma</a> — notas atuais sobre endpoints REST e plataformas.</li>
+<li><a href="../water-balance-pt/">Balanço hídrico por zona</a>, <a href="../crop-steering-pt/">Crop Steering</a>, <a href="../irrigation-extensions-pt/">Detecção de vazamentos, estatísticas de vazão, Matter</a> — extensões de irrigação da versão 2.4.0(231).</li>
+<li><a href="https://github.com/opensprinklershop/OpenSprinkler-Firmware/blob/master/docs/as_api_docs/mcp_firmware_api.md">API MCP do firmware</a> — detalhes do protocolo <code>/mcp</code> integrado.</li>
+<li><a href="../mcp-server-pt/">Servidor MCP externo</a> — configuração do MCP em Node.js e lista de ferramentas.</li>
+<li><a href="../ai-programming-pt/">Programação com IA</a> — criar programas de irrigação via MCP.</li>
+<li><a href="../sensor-automation-pt/">Automação de sensores</a> — ajustes de programa e monitores via MCP.</li>
+<li><a href="../rainmaker-provisioning-pt/">Provisionamento RainMaker</a> — reivindicação por BLE e provisionamento na rede.</li>
+<li><a href="../fyta-sensors-pt/">Sensores FYTA</a> — configuração e solução de problemas da FYTA.</li>
+</ul>
               
             </div>
           </div><footer>
